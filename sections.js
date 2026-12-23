@@ -8,6 +8,12 @@
       ['miyog', 'MIYOG', 'Inventing invention', 'Research into one question: can the act of inventing be built like a machine?', 'curves'],
       ['theask', 'The Ask', 'Question everything', 'An open library of big ideas where nothing is taken on faith.', 'questions'],
     ] },
+    { id: 'tests', name: 'Tests of you', who: 'For people who are curious about themselves.', guess: /\b(iq|intelligence|personality|creativity|handwriting|test of)\b/i, rows: [
+      ['novum', 'Novum', 'Unknown intelligence', 'An intelligence test with no questions.', 'angle'],
+      ['fulgurite', 'Fulgurite', 'Struck glass', 'A creativity test where you hide the pattern.', 'circles'],
+      ['unsaid', 'Unsaid', 'Emotional intelligence', 'An emotional intelligence test, with feelings drawn as moving air.', 'eyes'],
+      ['longhand', 'Longhand', 'Handwriting reader', 'Put your handwriting on a light table and see what it gives away.', 'slant'],
+    ] },
     { id: 'earth', name: 'Earth and life', who: 'For people who want to push nature and see what gives.', guess: /\b(climate|weather|monsoon|rain|ocean|cells?|species|animals?|evolution|ecosystem|food web|forest|biology|geology|body)\b/i, rows: [
       ['cell-city', 'Cell city', 'Living town', 'One of your cells, running as a town you can walk into. Cut its power.'],
       ['monsoon-machine', 'Monsoon machine', 'Moving rain', 'Paint heat onto the ocean and watch India’s rain move.'],
@@ -39,12 +45,6 @@
       ['second-look', 'Second Look', 'Thought lab', 'Play with six pictures and see how a painful thought works.', 'tangle'],
       ['keystone-habits', 'Keystone', 'Habit playground', 'Learn how habits work by playing with them.', 'bricks'],
       ['exam-anxiety-trainer', 'Exam Anxiety Trainer', 'Exam nerves', 'Have your worst exam on purpose, so the real one can’t surprise you.'],
-    ] },
-    { id: 'tests', name: 'Tests of you', who: 'For people who are curious about themselves.', guess: /\b(iq|intelligence|personality|creativity|handwriting|test of)\b/i, rows: [
-      ['novum', 'Novum', 'Unknown intelligence', 'An intelligence test with no questions.', 'angle'],
-      ['fulgurite', 'Fulgurite', 'Struck glass', 'A creativity test where you hide the pattern.', 'circles'],
-      ['unsaid', 'Unsaid', 'Emotional intelligence', 'An emotional intelligence test, with feelings drawn as moving air.', 'eyes'],
-      ['longhand', 'Longhand', 'Handwriting reader', 'Put your handwriting on a light table and see what it gives away.', 'slant'],
     ] },
     { id: 'learn', name: 'Memory and learning', short: 'Memory', who: 'For students, teachers and anyone who forgets.', guess: /\b(memory|memor\w+|learn\w*|teach\w*|stud(y|ent|ents|ying)|exams?|textbooks?|tutor|school|recall|forget\w*|quiz)\b/i, rows: [
       ['skill-tree-of-everything', 'Skill Tree of Everything', 'Pull roots', '115,000 ideas on one tree. Pull a leaf to see what to learn first.'],
