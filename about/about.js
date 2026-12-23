@@ -146,6 +146,7 @@
     const d = await Data.detail(id), t = Repos.tiles(repos, d ? { [id]: d } : Data.savedDetails()).find(t => t.id === id);
 
     document.title = `${t.title}: ${t.words.toLowerCase()}`;
+    setTimeout(() => window.Amogh && Amogh.refresh(), 100);
     const h = make('h1'), name = make('span', t.title + ': ', 'hidden'), go = make('p', '', 'go'), open = anchor('Open ' + t.title, t.url);
     h.append(name, t.words); open.className = 'open';
     go.append(open);

@@ -115,7 +115,6 @@
   }
   const light = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
   function look() {
-    if (document.hidden) return;
     const y = innerHeight - EDGE - R; let busy = false, paper = null;
     for (const far of [R, 60, 180]) {
       const x = clamp(right ? innerWidth - EDGE - far : EDGE + far, 0, innerWidth - 1); let found = null;
@@ -229,7 +228,7 @@
     if (!calm.matches) { angle = Math.PI / 2; vs = 9; state = 'landed'; last = performance.now(); requestAnimationFrame(step); }
     addEventListener('resize', () => { if (state === 'home' || state === 'landed') { const h = home(); x = h.x; y = h.y; paint(); } look(); tuck(); });
     addEventListener('scroll', tuck, { passive: true });
-    setTimeout(look, 400); setInterval(look, 1500);
+    setTimeout(look, 400); setInterval(() => { if (!document.hidden) look(); }, 1500);
   }
   window.Amogh = { spring, throw: release, tuck(on = true) { tucked = !!on; tuck(); }, refresh: look };
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
