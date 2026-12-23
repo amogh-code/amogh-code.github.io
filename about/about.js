@@ -17,10 +17,10 @@
   }
   const folds = make('div', '', 'folds');
   const paras = v => lines(v).map(x => make('p', x));
-  const first = text => (text.match(/^.*?[.!?](?=\s+["“‘(]?\p{Lu}|\s*$)/u) || [text])[0].trim();
+  const { first } = Repos;
 
   // Sites elsewhere that allow being shown in a window. theask.club refuses, so it gets its drawing.
-  const FRAMES = ['miyog.si'];
+  const FRAMES = ['miyog.si', 'destroyherbalifeindia.online'];
 
   // The project itself, running in a small window. It only plays in full when opened.
   function live(t, d) {

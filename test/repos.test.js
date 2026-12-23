@@ -23,47 +23,53 @@ test('a link to our own Pages waits until Pages is on', () => {
   const h = { homepage: 'https://amogh-code.github.io/Keystone-habits/' };
   assert.equal(R.link(repo('keystone-habits', h)), null);
   assert.equal(R.link(repo('keystone-habits', { ...h, has_pages: true })), 'https://amogh-code.github.io/Keystone-habits/');
-  assert.deepEqual(R.tiles(R.FALLBACK).filter(own).map(t => t.id), ['foley', 'livestage']);
 });
-test('projects that got their own name keep their tile', () => {
-  const names = { countercheck: 'seesaw', 'keystone-habits': 'bricks', 'second-look': 'tangle', ebb: 'cards', unsaid: 'eyes', 'negotiation-gym': 'tug' };
-  const t = R.tiles(Object.keys(names).map(n => repo(n, { homepage: 'https://x.com' })));
-  for (const [n, art] of Object.entries(names)) assert.equal(t.find(x => x.id === n).art, art);
-  assert.equal(t.filter(x => !x.url).length, 4);
+test('without GitHub every listed project still shows, each with two words and one short line', () => {
+  const t = R.tiles(R.FALLBACK), rows = R.SECTIONS.flatMap(s => s.rows);
+  assert.deepEqual(t.map(x => x.id), rows.map(r => r[0])); assert.equal(new Set(t.map(x => x.id)).size, t.length);
+  for (const x of t) { assert.equal(x.words.split(' ').length, 2, x.id); assert.notEqual(x.words.toLowerCase(), x.title.toLowerCase()); assert.ok(x.line.length > 20 && x.line.length <= 90, x.id + ' ' + x.line.length); assert.match(x.line, /[.?]$/); }
+  assert.deepEqual(t.slice(0, 3).map(x => x.id), ['reddy-anna-is-coming', 'miyog', 'theask']); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
 });
 test('sites with their own address are always listed, and only once', () => {
-  assert.deepEqual(R.tiles([]).filter(t => t.url).map(t => [t.id, t.words]), [['theask', 'Question everything'], ['miyog', 'Inventing invention']]);
+  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['miyog', 'Inventing invention'], ['theask', 'Question everything'], ['destroyherbalifeindia', 'Proof first']]);
   assert.equal(R.tiles([repo('miyog', { homepage: 'miyog.si' })]).filter(t => /miyog/.test(t.url)).length, 1);
 });
-test('newest first, and art never repeats side by side', () => {
-  const list = ['one', 'two', 'three', 'four', 'five'].map((n, i) => repo(n, { homepage: 'https://x.com', created_at: `2027-01-0${i + 1}T00:00:00Z` }));
-  const t = R.tiles(list).filter(own);
-  assert.deepEqual(t.map(x => x.id), ['five', 'four', 'three', 'two', 'one']);
-  t.slice(1).forEach((x, i) => assert.notEqual(x.art, t[i].art));
+const x = { homepage: 'https://x.com' }, where = (r, d) => R.tiles([r], d ? { [r.name]: d } : {}).find(t => t.id === r.name).section;
+test('a new project picks its section: project.json, then a topic, then its description', () => {
+  assert.equal(where(repo('a', { ...x, description: 'Find planets in telescope data' })), 'space');
+  assert.equal(where(repo('a', { ...x, description: 'Find planets', topics: ['in-maths'] })), 'maths');
+  assert.equal(where(repo('a', { ...x, topics: ['in-maths'] }), { section: 'sound' }), 'sound');
+  assert.equal(where(repo('a', { ...x }), { what: 'Tariffs ripple through trade.' }), 'power');
+  assert.equal(where(repo('a', { ...x, description: 'Zzz' })), 'new');
+  assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'top' }), 'new', 'only this site decides the top');
+  assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'nonsense' }), 'new');
+});
+test('wow decides how high a new project stands, newest first among equals', () => {
+  const list = ['old', 'mid', 'big', 'new'].map((n, i) => repo(n, { ...x, created_at: `2027-01-0${i + 1}T00:00:00Z` }));
+  const d = { old: { section: 'space' }, mid: { section: 'space', wow: 1 }, big: { section: 'space', wow: 3 }, new: { section: 'space' } };
+  assert.deepEqual(R.tiles(list, d).filter(own).map(t => t.id), ['big', 'new', 'old', 'mid']);
+  const s = R.tiles([...R.FALLBACK, ...list], d).filter(t => t.section === 'space').map(t => t.id);
+  assert.deepEqual(s, ['mission-architect', 'big', 'panchang', 'new', 'old', 'mid']);
+});
+test('the line: project.json first, then ours, then the first sentence, then the description', () => {
+  const line = (r, d) => R.tiles([r], { [r.name]: d }).find(t => t.id === r.name).line;
+  assert.equal(line(repo('foley', x), { line: 'Mine.', what: 'No. Not this.' }), 'Mine.');
+  assert.match(line(repo('foley', x), { what: 'No. Not this.' }), /^Record any sound/);
+  assert.equal(line(repo('a', x), { what: ['First bit. Second bit.'] }), 'First bit.');
+  assert.equal(line(repo('a', { ...x, description: 'Said on GitHub' }), {}), 'Said on GitHub');
+});
+test('the same drawing never repeats within three tiles', () => {
+  const t = R.tiles([...R.FALLBACK, ...Array.from({ length: 12 }, (_, i) => repo('n' + i, { ...x, topics: ['in-mind'] }))]);
+  t.forEach((a, i) => t.slice(i + 1, i + 3).forEach(b => assert.notEqual(a.art, b.art, a.id + ' ' + b.id)));
 });
 test('always exactly two words', () => {
   const cases = { 'Board-Exam-Countdown': 'Does literally what it says it will do', hackathon: 'green calculator', x: '', RideConnect: null, 'price-watch': 'A tool that tracks onion prices across Indian markets.', solo: 'solo' };
   for (const [n, d] of Object.entries(cases)) { const w = R.twoWords(repo(n, { description: d })); console.log(n, '=>', w); assert.equal(w.split(' ').length, 2); }
   assert.equal(R.twoWords(repo('q', { description: 'Something long', topics: ['is-exam-countdown'] })), 'Exam countdown');
 });
-test('a finished project replaces its coming-soon tile', () => {
-  const t = R.tiles([repo('inkling', { homepage: 'https://x.com', description: 'Upload a page of handwriting and get a detailed report' })]);
-  assert.equal(t[0].art, 'slant'); assert.equal(t[0].title, 'Inkling'); assert.equal(t[0].words, 'Reads handwriting');
-  assert.equal(t.filter(x => x.art === 'slant').length, 1);
-  const all = R.tiles([
-    repo('iq', { homepage: 'https://x.com', description: 'An intelligence test nobody has seen', created_at: '2027-01-01' }),
-    repo('eq', { homepage: 'https://x.com', description: 'An emotional intelligence test', created_at: '2027-01-02' }),
-    repo('cq', { homepage: 'https://x.com', description: 'A creative intelligence test', created_at: '2027-01-03' })]);
-  assert.deepEqual(all.slice(0, 3).map(x => x.art), ['circles', 'eyes', 'angle']);
-});
-test('similar projects do not steal a coming-soon tile', () => {
-  const names = ['forgetting-map', 'memory-palace-3d', 'lifelong-recall', 'bias-arcade', 'confidence-calibrator', 'cue-lab', 'attention-fitness'];
-  const t = R.tiles(names.map(n => repo(n, { homepage: 'https://x.com', description: 'Spaced repetition for memory, habits, decisions and cognitive bias. A test.' })));
-  assert.equal(t.filter(x => !x.url).length, 10);
-});
 test('project.json sets the title and words, but only if there are exactly two', () => {
   const r = [repo('gym', { homepage: 'https://x.com', description: 'A negotiation gym' })];
-  assert.equal(R.tiles(r)[0].art, 'tug');
-  assert.deepEqual((({ title, words }) => [title, words])(R.tiles(r, { gym: { title: 'Haggle', words: 'talk tough' } })[0]), ['Haggle', 'Talk tough']);
-  assert.equal(R.tiles(r, { gym: { words: 'far too many words' } })[0].words, 'Haggling gym');
+  const get = d => { const { title, words } = R.tiles(r, { gym: d }).find(t => t.id === 'gym'); return [title, words]; };
+  assert.deepEqual(get({ title: 'Haggle', words: 'talk tough' }), ['Haggle', 'Talk tough']);
+  assert.equal(get({ words: 'far too many words' })[1].split(' ').length, 2);
 });

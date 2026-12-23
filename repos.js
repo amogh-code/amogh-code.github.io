@@ -10,39 +10,22 @@
   // Never shown. (3dprintsindia: its link was dead on 2026-12-23.)
   const HIDDEN = [USER + '.github.io', '3dprintsindia'];
 
-  // Projects that live on their own address and have no public repo here. Their write-ups are in sites/.
-  // The date only decides where they sit in the list.
+  // Projects that live on their own address. Their write-ups are in sites/.
   const SITES = [
-    { name: 'theask', homepage: 'https://www.theask.club/', created_at: '2026-11-02T00:00:00Z' },
-    { name: 'miyog', homepage: 'https://miyog.si/', created_at: '2026-11-01T00:00:00Z' },
+    { name: 'theask', homepage: 'https://www.theask.club/' },
+    { name: 'miyog', homepage: 'https://miyog.si/' },
+    { name: 'destroyherbalifeindia', homepage: 'https://destroyherbalifeindia.online/' },
   ];
 
-  // Hand-picked titles, words and art. `match` is tested against "name description".
-  // Keep these narrow: other repos talk about memory, decisions and tests too.
-  const KNOWN = [
-    { match: /^foley\b/i, title: 'Foley', words: 'Noise orchestra', art: 'strings' },
-    { match: /^livestage\b/i, title: 'LiveStage', words: 'Spoken slides', art: 'doodles' },
-    { match: /^theask\b/i, title: 'The Ask', words: 'Question everything', art: 'questions' },
-    { match: /^miyog\b/i, title: 'MIYOG', words: 'Inventing invention', art: 'curves' },
-    { match: /handwrit|grapholog/i, title: 'Handwriting', words: 'Reads handwriting', art: 'slant', soon: true },
-    { match: /^unsaid\b|emotional.intelligence/i, title: 'Emotional', words: 'Feelings test', art: 'eyes', soon: true },
-    { match: /creative.intelligence/i, title: 'Creative', words: 'Imagination test', art: 'circles', soon: true },
-    { match: /\bintelligence.test|\biq\b/i, title: 'Intelligence', words: 'Thinking test', art: 'angle', soon: true },
-    { match: /bangalore|bengaluru/i, title: 'Bangalore', words: 'Traffic comedy', art: 'traffic', soon: true },
-    { match: /negotiation.?gym|negotiation/i, title: 'Negotiation', words: 'Haggling gym', art: 'tug', soon: true },
-    { match: /^keystone\b|habit.?architect/i, title: 'Habit', words: 'Habit builder', art: 'bricks', soon: true },
-    { match: /^second-look\b|thought.?record/i, title: 'Thought', words: 'Untangles thoughts', art: 'tangle', soon: true },
-    { match: /^countercheck\b|decision.{0,12}audit/i, title: 'Decision', words: 'Bias checker', art: 'seesaw', soon: true },
-    { match: /^ebb\b|memory.?coach/i, title: 'Memory', words: 'Memory coach', art: 'cards', soon: true },
-  ];
+  const SECTIONS = typeof module !== 'undefined' ? require('./sections.js') : root.SECTIONS;
+  const LISTED = new Map(SECTIONS.flatMap(s => s.rows.map(([name, title, words, line, art], i) => [name, { section: s.id, i, of: s.rows.length, title, words, line, art }])));
 
-  // Art for everything else, dealt out in the order the repos were created.
+  // Art for everything else, dealt down the page.
   const ART = ['dots', 'echo', 'bricks', 'slices', 'needles', 'tug', 'cards', 'seesaw'];
 
-  // Shown when GitHub can't be reached and nothing is cached.
-  const FALLBACK = ['foley', 'livestage'].map((name, i) => ({
-    name, description: '', homepage: `https://${USER}.github.io/${name}/`,
-    has_pages: true, created_at: `2026-12-23T07:2${i ? 2 : 3}:00Z`, topics: [],
+  // Shown at once, and kept if GitHub can't be reached: everything in sections.js.
+  const FALLBACK = [...LISTED.keys()].filter(n => !SITES.some(s => s.name === n)).map(name => ({
+    name, description: '', homepage: `https://${USER}.github.io/${name}/`, has_pages: true, created_at: PAGES_COUNT_FROM, topics: [],
   }));
 
   const STOP = new Set(('a an the and or but of for to in on at by with from into onto your you my our their his her its it i we they ' +
@@ -102,7 +85,29 @@
     return null;
   }
 
-  // GitHub's list in, tiles out: live projects newest first, then the ones being built.
+  const first = text => (text.match(/^.*?[.!?](?=\s+["“‘(]?\p{Lu}|\s*$)/u) || [text])[0].trim();
+  const same = (a, b) => a.trim().toLowerCase() === b.toLowerCase(); // two words that only repeat the name say nothing new
+  const text = v => (typeof v === 'string' && v.trim() && !CREDIT.test(v) ? v.trim() : '');
+
+  // One sentence that says what the thing is.
+  function oneLine(repo, d, k) {
+    const own = text(d.line); if (own) return own.slice(0, 140);
+    return (k && k.line) || first(text([].concat(d.what)[0]) || text(repo.description));
+  }
+
+  // Which section, and how high in it. A repo says so itself with "section" and "wow" (1 to 3) in project.json,
+  // or with topics such as `in-space` and `wow-3`. If it says nothing, its description decides.
+  function placed(repo, d, k) {
+    const topics = repo.topics || [], pick = id => SECTIONS.find(s => s.id === id && s.id !== 'top');
+    const asked = pick(text(d.section).toLowerCase()) || pick((topics.find(t => /^in-/.test(t)) || '').slice(3));
+    const about = [repo.name.replace(/[-_]/g, ' '), repo.description, d.words, text([].concat(d.what)[0])].filter(Boolean).join(' ');
+    const section = k ? k.section : (asked || SECTIONS.find(s => s.guess && s.guess.test(about)) || pick('new')).id;
+    // Listed projects count as 3, 2 or 1 by where they stand, so a new one can slot in between.
+    const says = Number(d.wow) || Number((topics.find(t => /^wow-[123]$/.test(t)) || '').slice(4)) || 2;
+    return { section, wow: k ? 3 - Math.floor(k.i * 3 / k.of) : Math.min(3, Math.max(1, Math.round(says))), i: k ? k.i : Infinity };
+  }
+
+  // GitHub's list in, tiles out, in the order they stand on the page.
   // `details` maps a repo name to its project.json, where there is one.
   function tiles(repos, details = {}) {
     const live = repos
@@ -110,30 +115,28 @@
       .map(r => ({ repo: r, url: link(r) }))
       .filter(x => x.url);
     const host = u => new URL(u).hostname.replace(/^www\./, '');
-    for (const s of SITES) if (!live.some(x => x.repo.name === s.name || host(x.url) === host(s.homepage))) live.push({ repo: s, url: s.homepage });
-    live
-      .sort((a, b) => (a.repo.created_at < b.repo.created_at ? -1 : 1));
+    for (const s of SITES) if (!live.some(x => x.repo.name === s.name || host(x.url) === host(s.homepage))) live.push({ repo: { created_at: '', ...s }, url: s.homepage });
 
-    const taken = new Set();
-    let dealt = 0;
-    const out = live.map(({ repo, url }) => {
-      const k = KNOWN.find(k => !taken.has(k) && k.match.test(`${repo.name} ${(repo.description || '')}`));
-      if (k) taken.add(k);
-      const d = details[repo.name] || {}, chosen = (repo.topics || []).some(t => /^is-/.test(t));
+    const at = id => SECTIONS.findIndex(s => s.id === id), dealt = [];
+    return live.map(({ repo, url }) => {
+      const d = details[repo.name] || {}, k = LISTED.get(repo.name), chosen = (repo.topics || []).some(t => /^is-/.test(t));
       return {
-        id: repo.name, url,
-        title: typeof d.title === 'string' && d.title.trim() ? d.title.trim().slice(0, 40) : k && !k.soon ? k.title : title(repo.name),
-        words: isTwo(d.words) ? cap(d.words.trim()) : k && !chosen ? k.words : twoWords(repo),
-        art: k ? k.art : ART[dealt++ % ART.length],
+        id: repo.name, url, born: repo.created_at, ...placed(repo, d, k),
+        title: text(d.title).slice(0, 40) || (k ? k.title : title(repo.name)),
+        words: isTwo(d.words) && !(k && same(d.words, k.title)) ? cap(d.words.trim()) : k && !chosen ? k.words : twoWords(repo),
+        line: oneLine(repo, d, k), art: k && k.art,
       };
-    }).reverse();
-
-    for (const k of KNOWN) {
-      if (k.soon && !taken.has(k)) out.push({ id: k.title, url: null, title: k.title, words: 'Coming soon', art: k.art });
-    }
-    return out;
+    }).sort((a, b) => at(a.section) - at(b.section) || b.wow - a.wow || a.i - b.i || (a.born < b.born ? 1 : -1))
+      .map(({ id, url, section, title, words, line, art }) => {
+        const near = dealt.slice(-3), next = art || ART.find(x => !near.includes(x) && !dealt.slice(-ART.length + 1).includes(x)) || ART.find(x => !near.includes(x));
+        dealt.push(next);
+        return { id, url, section, title, words, line, art: next };
+      });
   }
 
-  const api = { USER, SITES, CREDIT, FALLBACK, tiles, twoWords, title, link };
+  // The same tiles, grouped for the page. Empty sections stay away.
+  const grouped = list => SECTIONS.map(s => ({ ...s, tiles: list.filter(t => t.section === s.id) })).filter(s => s.tiles.length);
+
+  const api = { USER, SITES, SECTIONS, CREDIT, FALLBACK, tiles, grouped, twoWords, title, link, first };
   if (typeof module !== 'undefined') module.exports = api; else root.Repos = api;
 })(this);

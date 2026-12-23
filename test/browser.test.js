@@ -27,11 +27,13 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c
   // Independent scenes run side by side.
   await Promise.all([(async () => {
     let p = await open({ viewport: { width: 1280, height: 900 } });
-  const words = () => p.$$eval('article h2', e => e.map(x => x.lastChild.textContent));
-  ok((await p.$$('a.art')).length === 4, 'two repos and two sites are live'); ok((await p.$$('.soon')).length === 10, 'ten coming soon');
+  const words = () => p.$$eval('article h3', e => e.map(x => x.lastChild.textContent));
+  ok((await p.$$('a.art')).length === 5, 'two repos and three sites are live');
+  ok((await p.$$eval('article p', e => e.filter(x => x.textContent.length > 20).length)) === 5, 'each says what it is in a line');
+  ok((await p.$$eval('#jump a', e => e.map(x => x.textContent).join())) === 'Music,Help', 'the bar lists the sections that have something in them');
   ok((await words()).every(w => w.split(' ').length === 2), 'every caption is two words: ' + (await words()).join(', '));
-  await shot(p, 'desktop.png', { fullPage: true }); await shot(p, '../card.png', { clip: { x: 40, y: 0, width: 1200, height: 630 } });
-  for (const [i, n] of [[2, 'questions'], [3, 'curves'], [4, 'slant'], [5, 'eyes']]) { const t = (await p.$$('.art'))[i]; await t.scrollIntoViewIfNeeded(); const r = await t.boundingBox(); await p.mouse.move(r.x + r.width * .3, r.y + r.height * .5); await p.mouse.move(r.x + r.width * .62, r.y + r.height * .55, { steps: 12 }); await p.waitForTimeout(500); if (out) await t.screenshot({ path: path.join(out, 'hover-' + n + '.png') }); }
+  await shot(p, 'desktop.png', { fullPage: true });
+  for (const [i, n] of [[0, 'curves'], [1, 'questions'], [2, 'strings'], [3, 'doodles']]) { const t = (await p.$$('.art'))[i]; await t.scrollIntoViewIfNeeded(); const r = await t.boundingBox(); await p.mouse.move(r.x + r.width * .3, r.y + r.height * .5); await p.mouse.move(r.x + r.width * .62, r.y + r.height * .55, { steps: 12 }); await p.waitForTimeout(500); if (out) await t.screenshot({ path: path.join(out, 'hover-' + n + '.png') }); }
   await p.evaluate(() => scrollTo(0, 0)); await p.mouse.move(5, 5);
   const at = () => p.$eval('#ball', e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + scrollY + r.height / 2]; });
   const h = await at(); await p.mouse.move(...h); await p.mouse.down(); await p.mouse.move(h[0] + 60, h[1] + 10, { steps: 4 }); await p.mouse.up();
@@ -41,7 +43,7 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c
 
   p.repos = [...repos, ...more];
   await p.reload(); await p.waitForTimeout(3600);
-  ok((await p.$$('a.art')).length === 8, 'new repos appear on reload: ' + (await words()).join(', ')); await shot(p, 'new.png', { fullPage: true });
+  ok((await p.$$('a.art')).length === 9, 'new repos appear on reload: ' + (await words()).join(', ')); await shot(p, 'new.png', { fullPage: true });
   })(),
   ...[['foley', 'Research behind it'], ['livestage', 'What to say'], ['onion-watch', 'Tracks onion prices'], ['theask', 'nothing is taken on faith'], ['miyog', 'like a machine']].map(async ([n, want]) => {
     const p = await open({ viewport: { width: 1280, height: 900 }, path: 'about/?' + n, repos: [...repos, ...more] }), txt = await p.textContent('main');
@@ -60,7 +62,11 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c
   p = await open({ viewport: { width: 390, height: 844 }, isMobile: true, path: 'about/?foley' }); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'story fits a phone'); await shot(p, 'about-phone.png');
   p = await open({ viewport: { width: 1280, height: 900 }, path: 'about/?harsh-bday' }); ok((await p.innerText('main')).includes('Nothing here'), 'a repo that is not listed gets no page');
   p = await open({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }); await shot(p, 'phone.png'); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'fits a phone'); ok(!p.errs.length, 'no errors on phone ' + p.errs);
-  p = await open({ viewport: { width: 1280, height: 900 } }, 403); ok((await p.$$('a.art')).length === 4, 'GitHub refusing still shows projects');
+  p = await open({ viewport: { width: 1280, height: 900 } }, 403); const all = (await p.$$('a.art')).length; ok(all > 45, 'GitHub refusing still shows every project: ' + all); await shot(p, 'all.png', { fullPage: true }); await shot(p, '../card.png', { clip: { x: 40, y: 0, width: 1200, height: 630 } });
+  await p.click('#jump a[href="#mind"]'); await p.waitForTimeout(1600);
+  ok((await p.$eval('#jump [aria-current]', a => a.textContent)) === 'Psychology', 'the bar says where you are'); ok(await p.$eval('#mind h2', h => { const r = h.getBoundingClientRect(); return r.top > document.getElementById('jump').getBoundingClientRect().bottom && r.top < 200; }), 'the heading lands below the bar');
+  ok(await p.$$eval('.grid', g => g.every(x => { const last = x.lastElementChild.getBoundingClientRect(), b = x.getBoundingClientRect(); return Math.abs(last.right - b.right) < 2; })), 'no section ends with a hole');
+  p = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, path: '#space' }, 403); ok(await p.$eval('#space h2', h => { const t = h.getBoundingClientRect().top; return t > 40 && t < 200; }), 'a link to a section opens there'); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'every project fits a phone');
   p = await open({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); await shot(p, 'calm.png', { fullPage: true });
   })()]);
   await b.close(); srv.close(); process.exit(fail ? 1 : 0);

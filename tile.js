@@ -4,9 +4,8 @@
   const live = [];
 
   function build(p) {
-    const box = document.createElement(p.url ? 'a' : 'div'), canvas = document.createElement('canvas');
-    box.className = p.url ? 'art' : 'art soon';
-    if (p.url) { box.href = p.url; box.setAttribute('aria-label', `Open ${p.title}`); }
+    const box = document.createElement('a'), canvas = document.createElement('canvas');
+    box.className = 'art'; box.href = p.url; box.setAttribute('aria-label', `Open ${p.title}`);
     canvas.setAttribute('aria-hidden', 'true');
     box.append(canvas);
 
@@ -33,8 +32,7 @@
     });
     const leave = () => { ptr.in = false; ptr.vx = ptr.vy = 0; };
     box.addEventListener('pointerleave', leave); box.addEventListener('pointercancel', leave);
-    if (!p.url) box.addEventListener('click', e => toy.poke(...local(e.clientX, e.clientY)));
-    if (p.url) box.addEventListener('focus', () => { if (!calm.matches) toy.poke(W / 2, H / 2); });
+    box.addEventListener('focus', () => { if (!calm.matches) toy.poke(W / 2, H / 2); });
     o.hit = (x, y) => toy.poke(...local(x - scrollX, y - scrollY));
     o.awake = () => o.seen && (!calm.matches || ptr.in);
     if (calm.matches) o.t = toy.still === undefined ? 0.01 : toy.still;

@@ -2,7 +2,7 @@
 
 Built by Amogh Sai Krishnan. Open it: https://amogh-code.github.io/
 
-The page asks GitHub for my public repos each time it opens. A repo with a working link gets a tile, two words, and its own page. Nothing here needs editing when a new project goes up.
+The page asks GitHub for my public repos each time it opens. A repo with a working link gets a tile, two words, one line, a section, and its own page. Nothing here needs editing when a new project goes up.
 
 ## Getting on the page
 
@@ -18,6 +18,9 @@ Add a `project.json` to the repo's root to fill in its page. Without one, the pa
 {
   "title": "Foley",
   "words": "Noise orchestra",
+  "line": "Record any sound and get 15 seconds of music made only from it.",
+  "section": "sound",
+  "wow": 2,
   "what": ["What it is, who it is for, what is unusual about it."],
   "pictures": [{ "src": "shots/spoon.png", "say": "A few words" }],
   "use": ["First step.", "Second step."],
@@ -33,11 +36,39 @@ The page opens with the project running in a small window. Only first sentences 
 
 `words` must be exactly two words. If it's missing, two words are picked from the repo's description. A topic such as `is-exam-countdown` also sets them.
 
+## Sections and order
+
+`section` is one of these. Pick the one a visitor would look in first.
+
+| `section` | Heading | Goes here |
+| --- | --- | --- |
+| `earth` | Earth and life | nature, climate, animals, the body |
+| `space` | Space | planets, stars, satellites, the sky |
+| `india` | How India works | trains, rivers, food, scripts, anything about how the country runs |
+| `power` | Money and power | economics, elections, governing, bargaining |
+| `mind` | Psychology | biases, habits, attention, feelings, decisions |
+| `tests` | Tests of you | the visitor finds out something about themselves |
+| `learn` | Memory and learning | remembering, studying, teaching |
+| `maths` | Maths and science | proofs, physics, experiments, computers |
+| `sound` | Music, talk and history | music, voice, language, stories, the past |
+| `tools` | Real-world help | useful for a real problem today |
+
+`wow` is how high the project stands in its section. Be strict, most things are a 2.
+
+- `3`: a whole world or a real simulation, runs on real data, and makes people say "how is this in a browser?"
+- `2`: a strong, polished thing with one great idea
+- `1`: small, quick or plain
+
+`line` is one sentence, under 90 characters, that tells a stranger what the thing is and what they do in it. "Take one species out of a real food web and watch what falls with it." Not a slogan, and not the name again.
+
+Topics work too: `in-sound` and `wow-2`. With neither, the description decides, and if that says nothing the project waits in "Just landed". The three at the top of the page, and the order of everything listed so far, are set by hand in `sections.js`.
+
 ## Files
 
 | File | Job |
 | --- | --- |
-| `repos.js` | Which repos appear, their words, and which drawing they get |
+| `sections.js` | The sections, who each is for, and the order. Move a row to move a project |
+| `repos.js` | Which repos appear, their words and line, and where a new one lands |
 | `data.js` | Fetches the repo list, `project.json` and README, and remembers them in the browser |
 | `toys.js` | The drawings. Each is a small canvas toy that reacts to the pointer |
 | `tile.js` | Puts a toy on the page and runs it only while it is on screen |
