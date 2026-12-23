@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull the cell through the gap</title>
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="stylesheet" href="world.css">
+<style>
+@font-face{font-family:Grand;font-weight:400 800;src:url(../fonts/grand.woff2)}
+body{background:#ffd9e2;color:#6b0f2b;font:600 1.4rem/1.4 Grand,sans-serif}
+h1{font-weight:800;font-size:clamp(2.1rem,7.4vmin + .5rem,5.6rem);line-height:.98;letter-spacing:-.02em;padding:1.5rem 1.6rem;max-width:9em}
+now-you-know{background:#ffb3c4;font-size:clamp(1.3rem,3vmin + .5rem,2.1rem);line-height:1.35}
+now-you-know h2{font-weight:800;font-size:2em;line-height:1}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" role="img" aria-label="A soft red blood cell in a vessel with a narrow gap. Left and right arrow keys push it."></canvas><h1>Pull the cell through the gap.</h1></main>
+<now-you-know>
+<p>A red blood cell is about 8 thousandths of a millimetre wide.</p>
+<p>Your narrowest blood vessels are thinner than that, so it folds up, squeezes through and springs back.</p>
+<p>It does this for about 120 days, then your body recycles it.</p>
+</now-you-know>
+<script src="world.js"></script>
+<script>
+const N = 44, TAU = Math.PI * 2;
+let P = null, r, rest, full, posts, lane, push = 0, dots = [], through = 0, sideWas = -1;
+const centre = () => { let x = 0, y = 0; for (const p of P) { x += p.x; y += p.y; } return [x / N, y / N]; };
+
+World({
+  layout(w) {
+    r = w.wide ? Math.min(w.H * 0.15, w.W * 0.11) : Math.min(w.W * 0.17, w.H * 0.12);
+    lane = w.wide ? w.H * 0.6 : w.H * 0.56; const gap = r * 0.62, big = r * 2.1, x = w.wide ? w.W * 0.68 : w.W * 0.6;
+    posts = [[x, lane - gap - big, big], [x, lane + gap + big, big]];
+    rest = TAU * r / N; full = Math.PI * r * r;
+    const x0 = w.wide ? w.W * 0.27 : w.W * 0.22;
+    P = [...Array(N)].map((_, i) => ({ x: x0 + Math.cos(i / N * TAU) * r, y: lane + Math.sin(i / N * TAU) * r, vx: 0, vy: 0 }));
+    dots = [...Array(26)].map((_, i) => ({ x: (i * 0.618) % 1 * w.W, y: lane + ((i * 0.755) % 1 - 0.5) * r * 5, s: 0.3 + (i % 5) * 0.12 }));
+  },
+  grab(x, y) { const [a, b] = centre(); return Math.hypot(x - a, y - b) < r * 1.8; },
+  move() {},
+  key(k) { const d = { ArrowRight: 1, ArrowLeft: -1 }[k]; if (!d) return false; push = d * 0.35; return true; },
+  draw(w, dt) {
+    const { g } = w, n = 10, s = dt / n;
+    for (let k = 0; k < n; k++) {
+      let area = 0; for (let i = 0; i < N; i++) { const a = P[i], b = P[(i + 1) % N]; area += a.x * b.y - b.x * a.y; } area /= 2;
+      const press = (full - area) / full * 5200, [cx, cy] = centre(); push = Math.max(0, Math.abs(push) - s) * Math.sign(push);
+      for (let i = 0; i < N; i++) {
+        const p = P[i], a = P[(i + N - 1) % N], b = P[(i + 1) % N]; let fx = 0, fy = 0;
+        for (const q of [a, b]) { const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, f = (d - rest) * 2600; fx += dx / d * f; fy += dy / d * f; }
+        fx += ((a.x + b.x) / 2 - p.x) * 900; fy += ((a.y + b.y) / 2 - p.y) * 900;          // the skin resists sharp folds
+        const tx = b.x - a.x, ty = b.y - a.y, t = Math.hypot(tx, ty) || 1; fx += ty / t * press; fy -= tx / t * press; // the inside resists being squashed
+        if (w.held) { const dx = w.hx - cx, dy = w.hy - cy, d = Math.hypot(dx, dy) || 1, pull = Math.min(d, r * 2.4) * 15, near = 0.55 + 0.9 * Math.max(0, ((p.x - cx) * dx + (p.y - cy) * dy) / (d * r)); fx += dx / d * pull * near; fy += dy / d * pull * near; }
+        else { fy += (lane - cy) * 5; fx += push * 9000; }
+        p.vx += (fx - p.vx * 2.6) * s; p.vy += (fy - p.vy * 2.6) * s;
+      }
+      // Neighbours share some speed, so the cell wobbles as one thing and settles.
+      const mx = P.reduce((q, p) => q + p.vx, 0) / N, my = P.reduce((q, p) => q + p.vy, 0) / N;
+      for (const p of P) {
+        p.vx += (mx - p.vx) * s * 5; p.vy += (my - p.vy) * s * 5; p.x += p.vx * s; p.y += p.vy * s;
+        for (const [x, y, q] of posts) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy); if (d < q) { const nx = dx / d, ny = dy / d, into = p.vx * nx + p.vy * ny; p.x = x + nx * q; p.y = y + ny * q; if (into < 0) { p.vx -= into * nx; p.vy -= into * ny; } } }
+        if (p.x < 6) { p.x = 6; p.vx = Math.abs(p.vx) * 0.4; } if (p.x > w.W - 6) { p.x = w.W - 6; p.vx = -Math.abs(p.vx) * 0.4; }
+        if (p.y < 6) { p.y = 6; p.vy = Math.abs(p.vy) * 0.4; } if (p.y > w.H - 6) { p.y = w.H - 6; p.vy = -Math.abs(p.vy) * 0.4; }
+      }
+    }
+    const [cx, cy] = centre();
+    const side = cx > posts[0][0] + r * 0.9 ? 1 : cx < posts[0][0] - r * 0.9 ? -1 : 0; if (side && side !== sideWas) { sideWas = side; through++; }
+
+    // Plasma drifting past, faster where the vessel is narrow.
+    g.fillStyle = '#fff'; for (const d of dots) { const narrow = 1 + 1.6 * Math.exp(-(((d.x - posts[0][0]) / (r * 1.6)) ** 2)); if (!w.calm) d.x += r * d.s * narrow * dt; if (d.x > w.W + 10) d.x = -10; const y = lane + (d.y - lane) / (narrow * narrow * 0.9 + 0.1); g.beginPath(); g.arc(d.x, y, 2 + d.s * 5, 0, TAU); g.fill(); }
+    for (const [x, y, q] of posts) { g.fillStyle = '#f58fa8'; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.strokeStyle = '#ffb9c8'; g.lineWidth = q * 0.09; g.beginPath(); g.arc(x, y, q * 0.8, 0, TAU); g.stroke(); g.lineWidth = q * 0.05; g.beginPath(); g.arc(x, y, q * 0.55, 0, TAU); g.stroke(); }
+
+    const shape = f => { g.beginPath(); for (let i = 0; i <= N; i++) { const a = P[i % N], b = P[(i + 1) % N], x = cx + (a.x - cx) * f, y = cy + (a.y - cy) * f, x2 = cx + (b.x - cx) * f, y2 = cy + (b.y - cy) * f; if (i) g.quadraticCurveTo(x, y, (x + x2) / 2, (y + y2) / 2); else g.moveTo((x + x2) / 2, (y + y2) / 2); } g.closePath(); };
+    g.lineJoin = 'round';
+    shape(1); g.fillStyle = '#e0173f'; g.fill(); shape(0.96); g.strokeStyle = '#ff5b78'; g.lineWidth = r * 0.07; g.stroke();
+    // The dent in the middle, which is what lets it fold.
+    shape(0.56); g.fillStyle = '#b80d33'; g.fill(); shape(0.36); g.fillStyle = '#a00a2b'; g.fill();
+    if (w.held) { const d = Math.hypot(w.hx - cx, w.hy - cy); if (d > r * 1.1) { g.strokeStyle = '#6b0f2b'; g.lineWidth = 3; g.setLineDash([1, 9]); g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(w.hx, w.hy); g.stroke(); g.setLineDash([]); } }
+  },
+});
+</script>
+<script src="../../signature.js" defer></script>
+</body>
+</html>

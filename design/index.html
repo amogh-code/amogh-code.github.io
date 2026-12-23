@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Throw the orange dot</title>
+<meta name="description" content="Five things every project by Amogh Sai Krishnan shares, so that everything else can be different.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="Throw the orange dot">
+<meta property="og:description" content="Five things every project by Amogh Sai Krishnan shares, so that everything else can be different.">
+<meta property="og:url" content="https://amogh-code.github.io/design/">
+<meta property="og:image" content="https://amogh-code.github.io/design/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<header>
+<h1><span data-solid>Throw</span> <span data-solid>the</span> <span data-solid>orange</span> <span data-solid>dot.</span></h1>
+<p>It’s bottom left, on everything I make.</p>
+</header>
+
+<main>
+<h2 class="big">Every world is new.</h2>
+<div id="worlds"></div>
+
+<h2 class="big">Five things stay.</h2>
+
+<section class="mark">
+<svg class="demo" viewBox="0 0 480 300" role="img" aria-label="The dot is 26 pixels wide and sits 18 pixels from the bottom and left edges."><path d="M60 0V240H480" fill="none" stroke="#000" stroke-width="6"/><circle cx="165" cy="135" r="65" fill="#FF5A1F"/><g fill="none" stroke="#000" stroke-width="2.5"><path d="M63 135h37M165 200v37M100 50h130M100 40v20M230 40v20"/></g><g font-family="ui" font-weight="600" font-size="24"><text x="165" y="32" text-anchor="middle">26 px</text><text x="82" y="165" text-anchor="middle">18</text><text x="178" y="227">18</text><text x="262" y="144" font-size="34">#FF5A1F</text></g></svg>
+<div><h3>The dot</h3><p>Grab it. Throw it. It comes home.</p></div>
+</section>
+
+<section class="mark">
+<p class="demo name"><i></i><span>Built by Amogh Sai Krishnan<br><u>All my cool projects</u></span></p>
+<div><h3>The name</h3><p>Always beside the dot.</p></div>
+</section>
+
+<section class="mark">
+<div class="demo words"><s>An interactive platform for exploring tidal dynamics</s><strong>Pull the moon.</strong></div>
+<div><h3>One big sentence</h3><p>It asks you to touch something.</p></div>
+</section>
+
+<section class="mark">
+<canvas id="weights" class="demo" tabindex="0" role="img" aria-label="Three weights on equal springs. Pull one down and let go. Press 1, 2 or 3 to bounce them."></canvas>
+<div><h3>Weight</h3><p>Pull one. Heavy things take their time.</p></div>
+</section>
+
+<section class="mark">
+<div class="demo ending"><strong>Now you know:</strong><ul><li>One true thing.</li><li>One surprising thing.</li><li>One thing to tell a friend.</li></ul></div>
+<div><h3>The ending</h3><p>Three plain lines, every time.</p></div>
+</section>
+
+<h2 class="big">Add it to a project.</h2>
+<div class="code"><pre><code id="line">&lt;script src="https://amogh-code.github.io/signature.js" defer&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="line" data-touch>Copy</button></div>
+<div class="code"><pre><code id="end">&lt;now-you-know&gt;
+  &lt;p&gt;One true thing.&lt;/p&gt;
+  &lt;p&gt;One surprising thing.&lt;/p&gt;
+  &lt;p&gt;One thing to tell a friend.&lt;/p&gt;
+&lt;/now-you-know&gt;</code></pre><button type="button" data-copy="end" data-touch>Copy</button></div>
+<details><summary>More options</summary>
+<dl>
+<div><dt>data-solid</dt><dd>On any element: the dot bounces off it.</dd></div>
+<div><dt>data-touch</dt><dd>On any element: it squashes when pressed and springs back.</dd></div>
+<div><dt>Amogh.tuck()</dt><dd>In a game: hides the name during play. <code>Amogh.tuck(false)</code> brings it back.</dd></div>
+<div><dt>Amogh.spring({ from, to, onUpdate })</dt><dd>Moves any number with weight.</dd></div>
+<div><dt>data-ink, data-corner, data-credit</dt><dd>On the script line: <code>light</code> or <code>dark</code> text, the <code>right</code> corner, or <code>off</code> when the page already shows the name.</dd></div>
+</dl>
+</details>
+
+<now-you-know>
+<p>Five small things repeat on every project.</p>
+<p>Everything else is new each time.</p>
+<p>If there’s an orange dot, bottom left, it’s mine.</p>
+</now-you-know>
+</main>
+<script src="design.js"></script>
+<script src="../signature.js" defer></script>
+</body>
+</html>

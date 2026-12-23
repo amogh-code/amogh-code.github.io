@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hit the tabla</title>
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="stylesheet" href="world.css">
+<style>
+@font-face{font-family:Rakkas;src:url(../fonts/rakkas.woff2)}
+body{background:#d3006c;color:#fff;font:1.6rem/1.35 Rakkas,serif}
+h1{font-weight:400;font-size:clamp(3.4rem,15vmin + .5rem,10rem);line-height:.8;padding:2.4rem 1.6rem;color:#ffc21a;text-shadow:.045em .045em 0 #00664a}
+now-you-know{background:#00664a;color:#fff;font-size:clamp(1.4rem,3.4vmin + .5rem,2.3rem);line-height:1.3}
+now-you-know h2{font-weight:400;font-size:2.2em;line-height:1;color:#ffc21a}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" role="img" aria-label="Two tabla drums seen from above. Keys 1, 2 and 3 play the small drum, 4 and 5 play the big one."></canvas><h1>Hit the tabla.</h1></main>
+<now-you-know>
+<p>Most drums only thud. A tabla sings a note.</p>
+<p>The black patch is the reason: its weight pulls the drum’s overtones into tune with each other.</p>
+<p>C. V. Raman worked this out in 1920, ten years before his Nobel Prize.</p>
+</now-you-know>
+<script src="world.js"></script>
+<script>
+const TAU = Math.PI * 2;
+// Each drum: where it is, how hard it is still ringing, and its colours.
+const D = [{ k: 'small', ring: 0, vr: 0, z: 0, spin: 0 }, { k: 'big', ring: 0, vr: 0, z: 0, spin: 0 }];
+let words = [], petals = [], audio = null;
+
+function sound(kind) {
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+  audio = audio || new C(); if (audio.state === 'suspended') audio.resume();
+  const t = audio.currentTime + 0.005, out = audio.createGain(); out.gain.value = 0.5; out.connect(audio.destination);
+  const tone = (f, level, length, bend) => { const o = audio.createOscillator(), a = audio.createGain(); o.frequency.setValueAtTime(f, t); if (bend) { o.frequency.setValueAtTime(f * 0.86, t); o.frequency.linearRampToValueAtTime(f * bend, t + 0.16); o.frequency.linearRampToValueAtTime(f, t + 0.5); } a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(level, t + 0.003); a.gain.exponentialRampToValueAtTime(0.0001, t + length); o.connect(a).connect(out); o.start(t); o.stop(t + length + 0.02); };
+  const tap = (f, level) => { const n = audio.createBufferSource(), b = audio.createBuffer(1, 1200, audio.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 160); n.buffer = b; const q = audio.createBiquadFilter(); q.type = 'bandpass'; q.frequency.value = f; n.connect(q); const a = audio.createGain(); a.gain.value = level; q.connect(a).connect(out); n.start(t); };
+  // The small drum's overtones sit at whole multiples of one note, as Raman measured. Where you hit decides which ones ring.
+  const S = 294, mix = { Na: [0.05, 0.12, 0.42, 0.16, 0.1], Tin: [0.1, 0.42, 0.14, 0.06, 0.03], Tun: [0.6, 0.06, 0.04, 0, 0] }[kind];
+  if (mix) { mix.forEach((l, i) => l && tone(S * (i + 1) / (kind === 'Tun' ? 1 : 2), l, (kind === 'Na' ? 1.1 : 1.5) / (1 + i * 0.25))); tap(kind === 'Tun' ? 900 : 3200, kind === 'Tun' ? 0.5 : 0.9); }
+  else if (kind === 'Ge') { tone(88, 0.95, 1.1, 1.28); tone(176, 0.2, 0.5, 1.2); tap(400, 0.7); } else { tap(700, 1.6); tone(150, 0.25, 0.07); }
+}
+function hit(d, x, y, kind, w) {
+  d.vr += 26; d.vz = (d.vz || 0) - 9; sound(kind);
+  words.push({ text: kind, x: d.x, y: d.y - d.r * 0.2, vy: -d.r * 2.3, t: 0, tilt: Math.random() * 0.5 - 0.25, size: d.r * 0.55 }); if (words.length > 6) words.shift();
+  if (!w.calm) for (let i = 0; i < 14; i++) { const a = Math.random() * TAU, s = d.r * (1.6 + Math.random() * 2.4); petals.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - d.r * 1.5, a, va: Math.random() * 10 - 5, t: 0, c: ['#ffc21a', '#fff', '#ff7bb8'][i % 3], r: d.r * (0.07 + Math.random() * 0.06) }); }
+  if (petals.length > 140) petals.splice(0, petals.length - 140);
+}
+const zone = (x, y) => { for (const d of D) { const q = Math.hypot(x - d.x, y - d.y) / d.r; if (q < 1.1) return { d, kind: d.k === 'small' ? (q < 0.42 ? 'Tun' : q < 0.72 ? 'Tin' : 'Na') : (q < 0.8 ? 'Ge' : 'Ke') }; } };
+
+const world = World({
+  layout(w) {
+    const u = w.wide ? Math.min(w.H * 0.24, w.W * 0.17) : Math.min(w.W * 0.27, w.H * 0.17);
+    Object.assign(D[0], w.wide ? { x: w.W * 0.52 + u * 1.95, y: w.H * 0.66, r: u * 0.72 } : { x: w.W * 0.72, y: w.H * 0.7, r: u * 0.74 });
+    Object.assign(D[1], w.wide ? { x: w.W * 0.52 - u * 0.5, y: w.H * 0.58, r: u } : { x: w.W * 0.37, y: w.H * 0.46, r: u });
+  },
+  grab(x, y, w, look) { const z = zone(x, y); if (z && !look) hit(z.d, x, y, z.kind, w); return !!z; },
+  move() {},
+  key(k, w) { const n = { 1: [0, 'Tun'], 2: [0, 'Tin'], 3: [0, 'Na'], 4: [1, 'Ge'], 5: [1, 'Ke'] }[k]; if (!n) return false; hit(D[n[0]], D[n[0]].x, D[n[0]].y, n[1], w); return true; },
+  draw(w, dt) {
+    const { g } = w;
+    // Painted border, the way a truck wears one.
+    const step = 34, band = 13;
+    g.fillStyle = '#00664a'; g.fillRect(0, 0, w.W, band);
+    for (let x = step / 2, i = 0; x < w.W + step; x += step, i++) { g.fillStyle = i % 2 ? '#ffc21a' : '#fff'; g.beginPath(); g.arc(x, band, 11, 0, Math.PI); g.fill(); g.fillStyle = '#d3006c'; g.beginPath(); g.arc(x, band + 4, 3.5, 0, TAU); g.fill(); }
+
+    for (const d of D) {
+      d.vr += (-d.ring * 900 - d.vr * 9) * dt; d.ring += d.vr * dt;
+      d.vz = (d.vz || 0) + (-d.z * 420 - (d.vz || 0) * 15) * dt; d.z += d.vz * dt; if (!w.calm) d.spin += dt * (0.05 + Math.min(1.5, Math.abs(d.ring) * 3));
+      const r = d.r * (1 + d.z * 0.35), big = d.k === 'big';
+      g.save(); g.translate(d.x, d.y);
+      // Lotus behind the drum.
+      for (const [n, len, c, off] of [[16, 1.44, '#ffc21a', 0], [16, 1.33, '#00664a', TAU / 32], [16, 1.22, '#fff', 0]]) { g.fillStyle = c; for (let i = 0; i < n; i++) { g.save(); g.rotate(d.spin * (big ? 1 : -1) + off + i / n * TAU); g.beginPath(); g.moveTo(-r * 0.19, -r * 0.9); g.quadraticCurveTo(-r * 0.21, -r * (len - 0.13), 0, -r * len); g.quadraticCurveTo(r * 0.21, -r * (len - 0.13), r * 0.19, -r * 0.9); g.fill(); g.restore(); } }
+      g.fillStyle = '#6d1f12'; g.beginPath(); g.arc(0, 0, r * 1.08, 0, TAU); g.fill();
+      g.strokeStyle = '#ffc21a'; g.lineWidth = r * 0.045; g.setLineDash([r * 0.1, r * 0.065]); g.beginPath(); g.arc(0, 0, r * 1.02, 0, TAU); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#ffe9b8'; g.beginPath(); g.arc(0, 0, r * 0.96, 0, TAU); g.fill();
+      g.strokeStyle = '#e8c583'; g.lineWidth = r * 0.2; g.beginPath(); g.arc(0, 0, r * 0.86, 0, TAU); g.stroke();
+      // The skin carries the ring of the last hit.
+      const px = big ? -r * 0.24 : 0, py = big ? -r * 0.12 : 0;
+      if (Math.abs(d.ring) > 0.01) { g.strokeStyle = '#d3006c'; g.lineWidth = r * 0.03; for (let i = 0; i < 3; i++) { g.beginPath(); for (let j = 0; j <= 60; j++) { const a = j / 60 * TAU, q = r * (0.5 + i * 0.13) * (1 + d.ring * 0.07 * Math.cos(a * (i + 2))); g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.stroke(); } }
+      g.fillStyle = '#000'; g.beginPath(); g.arc(px, py, r * (big ? 0.36 : 0.4) * (1 + d.ring * 0.05), 0, TAU); g.fill();
+      g.strokeStyle = '#4a3a38'; g.lineWidth = 1.2; for (let i = 1; i < 4; i++) { g.beginPath(); g.arc(px, py, r * (big ? 0.36 : 0.4) * i / 4, 0, TAU); g.stroke(); }
+      g.restore();
+    }
+    petals = petals.filter(p => p.t < 1.4);
+    for (const p of petals) { p.t += dt; p.vy += 1500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.beginPath(); g.ellipse(0, 0, p.r * 1.5, p.r * 0.75, 0, 0, TAU); g.fill(); g.restore(); }
+    words = words.filter(p => p.t < 0.95); g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const p of words) { p.t += dt; p.vy *= Math.exp(-dt * 5); p.y += p.vy * dt; const s = Math.min(1, p.t * 9) * (p.t > 0.75 ? (0.95 - p.t) * 5 : 1); g.save(); g.translate(p.x, p.y); g.rotate(p.tilt); g.scale(s, s); g.font = `${p.size * 1.5}px Rakkas`; g.lineJoin = 'round'; g.lineWidth = p.size * 0.22; g.strokeStyle = '#00664a'; g.strokeText(p.text, 0, 0); g.fillStyle = '#fff'; g.fillText(p.text, 0, 0); g.restore(); }
+  },
+});
+</script>
+<script src="../../signature.js" defer></script>
+</body>
+</html>

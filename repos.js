@@ -10,21 +10,30 @@
   // Never shown. (3dprintsindia: its link was dead on 2026-12-23.)
   const HIDDEN = [USER + '.github.io', '3dprintsindia'];
 
+  // Projects that live on their own address and have no public repo here. Their write-ups are in sites/.
+  // The date only decides where they sit in the list.
+  const SITES = [
+    { name: 'theask', homepage: 'https://www.theask.club/', created_at: '2026-11-02T00:00:00Z' },
+    { name: 'miyog', homepage: 'https://miyog.si/', created_at: '2026-11-01T00:00:00Z' },
+  ];
+
   // Hand-picked titles, words and art. `match` is tested against "name description".
   // Keep these narrow: other repos talk about memory, decisions and tests too.
   const KNOWN = [
     { match: /^foley\b/i, title: 'Foley', words: 'Noise orchestra', art: 'strings' },
     { match: /^livestage\b/i, title: 'LiveStage', words: 'Spoken slides', art: 'doodles' },
+    { match: /^theask\b/i, title: 'The Ask', words: 'Question everything', art: 'questions' },
+    { match: /^miyog\b/i, title: 'MIYOG', words: 'Inventing invention', art: 'curves' },
     { match: /handwrit|grapholog/i, title: 'Handwriting', words: 'Reads handwriting', art: 'slant', soon: true },
-    { match: /emotional.intelligence/i, title: 'Emotional', words: 'Feelings test', art: 'eyes', soon: true },
+    { match: /^unsaid\b|emotional.intelligence/i, title: 'Emotional', words: 'Feelings test', art: 'eyes', soon: true },
     { match: /creative.intelligence/i, title: 'Creative', words: 'Imagination test', art: 'circles', soon: true },
     { match: /\bintelligence.test|\biq\b/i, title: 'Intelligence', words: 'Thinking test', art: 'angle', soon: true },
     { match: /bangalore|bengaluru/i, title: 'Bangalore', words: 'Traffic comedy', art: 'traffic', soon: true },
     { match: /negotiation.?gym|negotiation/i, title: 'Negotiation', words: 'Haggling gym', art: 'tug', soon: true },
-    { match: /habit.?architect/i, title: 'Habit', words: 'Habit builder', art: 'bricks', soon: true },
-    { match: /thought.?record/i, title: 'Thought', words: 'Untangles thoughts', art: 'tangle', soon: true },
-    { match: /decision.{0,12}audit/i, title: 'Decision', words: 'Bias checker', art: 'seesaw', soon: true },
-    { match: /memory.?coach/i, title: 'Memory', words: 'Memory coach', art: 'cards', soon: true },
+    { match: /^keystone\b|habit.?architect/i, title: 'Habit', words: 'Habit builder', art: 'bricks', soon: true },
+    { match: /^second-look\b|thought.?record/i, title: 'Thought', words: 'Untangles thoughts', art: 'tangle', soon: true },
+    { match: /^countercheck\b|decision.{0,12}audit/i, title: 'Decision', words: 'Bias checker', art: 'seesaw', soon: true },
+    { match: /^ebb\b|memory.?coach/i, title: 'Memory', words: 'Memory coach', art: 'cards', soon: true },
   ];
 
   // Art for everything else, dealt out in the order the repos were created.
@@ -33,7 +42,7 @@
   // Shown when GitHub can't be reached and nothing is cached.
   const FALLBACK = ['foley', 'livestage'].map((name, i) => ({
     name, description: '', homepage: `https://${USER}.github.io/${name}/`,
-    created_at: `2026-12-23T07:2${i ? 2 : 3}:00Z`, topics: [],
+    has_pages: true, created_at: `2026-12-23T07:2${i ? 2 : 3}:00Z`, topics: [],
   }));
 
   const STOP = new Set(('a an the and or but of for to in on at by with from into onto your you my our their his her its it i we they ' +
@@ -83,6 +92,9 @@
     if (site) {
       try {
         const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(site) ? site : 'https://' + site);
+        // The Website field is often filled in before Pages is switched on. Until then the link is dead.
+        const own = url.hostname === `${USER}.github.io` && url.pathname.split('/')[1].toLowerCase() === repo.name.toLowerCase();
+        if (own && !repo.has_pages) return null;
         if (/^https?:$/.test(url.protocol)) return url.href;
       } catch (e) { /* not a usable address */ }
     }
@@ -96,7 +108,10 @@
     const live = repos
       .filter(r => !r.fork && !r.archived && !r.private && !HIDDEN.includes(r.name) && !(r.topics || []).includes('hide'))
       .map(r => ({ repo: r, url: link(r) }))
-      .filter(x => x.url)
+      .filter(x => x.url);
+    const host = u => new URL(u).hostname.replace(/^www\./, '');
+    for (const s of SITES) if (!live.some(x => x.repo.name === s.name || host(x.url) === host(s.homepage))) live.push({ repo: s, url: s.homepage });
+    live
       .sort((a, b) => (a.repo.created_at < b.repo.created_at ? -1 : 1));
 
     const taken = new Set();
@@ -119,6 +134,6 @@
     return out;
   }
 
-  const api = { USER, CREDIT, FALLBACK, tiles, twoWords, title, link };
+  const api = { USER, SITES, CREDIT, FALLBACK, tiles, twoWords, title, link };
   if (typeof module !== 'undefined') module.exports = api; else root.Repos = api;
 })(this);

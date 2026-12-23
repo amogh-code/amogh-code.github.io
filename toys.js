@@ -535,5 +535,46 @@
     };
   }
 
-  window.Toys = { W, H, make: { strings, doodles, slant, angle, eyes, circles, traffic, tug, bricks, tangle, seesaw, cards, dots, echo, needles, slices } };
+  // The Ask: a field of questions. Come close and they stand up straight and become answers.
+  function questions(title) {
+    const f = fit(title, 'bowlby', 330, 96), Q = [];
+    scratch.font = f.font; const half = Math.max(...f.rows.map(r => scratch.measureText(r.text).width)) / 2 + 13, tall = f.size * 0.36 * f.rows.length + 15;
+    for (let y = 22, r = 0; y < H; y += 34, r++) for (let x = 14 + (r % 2) * 17; x < W; x += 34) if (Math.abs(x - W / 2) > half || Math.abs(y - H / 2) > tall) Q.push({ x, y, a: rnd(-0.9, 0.9), rest: rnd(-0.9, 0.9), v: 0, up: 0 });
+    return {
+      poke: (x, y) => Q.forEach(q => { q.up = Math.max(q.up, 1.6 * Math.exp(-Math.hypot(q.x - x, q.y - y) / 90)); q.v += rnd(-9, 9); }),
+      draw(ctx, t, dt, p) {
+        const px = p.in ? p.x : 240 + 260 * Math.cos(t * 0.45), py = p.in ? p.y : 90 + 80 * Math.sin(t * 0.9);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const q of Q) {
+          const near = Math.hypot(q.x - px, q.y - py) < 62; q.up = clamp(q.up + (near ? 5 : -0.8) * dt, 0, 1.6);
+          const sure = q.up > 0.5; q.v += (((sure ? 0 : q.rest) - q.a) * 160 - q.v * 9) * dt; q.a += q.v * dt;
+          ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a); ctx.font = `700 ${sure ? 32 : 23}px ui`; ctx.fillText(sure ? '!' : '?', 0, 0); ctx.restore();
+        }
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 20; print(ctx, f, 'strokeText'); print(ctx, f); ctx.strokeStyle = '#000';
+      },
+    };
+  }
+
+  // MIYOG: every S-curve grows out of the one before it, and each climbs higher.
+  function curves(title) {
+    const f = fit(title, 'dela', 300, 74), N = 7; let far = 0, v = 0, kick = 0;
+    const at = (i, u) => { const x0 = -30 + i * 62, h = 34 + i * 13, y0 = 172 - i * 13; return [x0 + u * 150, y0 - h / (1 + Math.exp(-(u - 0.5) * 11))]; };
+    return {
+      poke: () => { kick = 1; },
+      draw(ctx, t, dt, p) {
+        const want = p.in ? clamp(p.x / W, 0, 1) * (N + 0.4) : (N + 0.4) * (0.5 - 0.5 * Math.cos(t * 0.5));
+        kick *= Math.exp(-dt * 2); v += ((want - far) * 60 - v * 10) * dt; far += v * dt;
+        ctx.lineCap = ctx.lineJoin = 'round';
+        for (let i = 0; i < N; i++) {
+          const grown = clamp(far - i, 0, 1); ctx.lineWidth = 2; ctx.globalAlpha = 0.18; ctx.beginPath(); for (let u = 0; u <= 1.001; u += 0.04) ctx.lineTo(...at(i, u)); ctx.stroke(); ctx.globalAlpha = 1;
+          if (!grown) continue;
+          ctx.lineWidth = 5; ctx.beginPath(); for (let u = 0; u <= grown + 0.001; u += 0.02) { const [x, y] = at(i, u); ctx.lineTo(x, y + kick * 7 * Math.sin(u * 14 + t * 22)); } ctx.stroke();
+          if (grown < 1) { const [x, y] = at(i, grown); ctx.beginPath(); ctx.arc(x, y, 7, 0, TAU); ctx.fill(); }
+        }
+        ctx.save(); ctx.translate(-68, -42); ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 18; print(ctx, f, 'strokeText'); print(ctx, f); ctx.restore();
+      },
+    };
+  }
+
+  window.Toys = { W, H, make: { strings, doodles, slant, angle, eyes, circles, traffic, tug, bricks, tangle, seesaw, cards, dots, echo, needles, slices, questions, curves } };
 })();

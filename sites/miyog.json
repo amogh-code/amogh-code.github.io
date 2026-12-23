@@ -1,0 +1,20 @@
+{
+  "title": "MIYOG",
+  "words": "Inventing invention",
+  "what": [
+    "Can the act of inventing be built like a machine?",
+    "MIYOG is an independent research effort. Writing, printing and computing each spread along an S-curve. MIYOG asks whether invention itself could spread the same way: an S-curve that creates S-curves."
+  ],
+  "use": [
+    "Read the thesis.",
+    "Touch the drawing. It moves.",
+    "Download the PDF."
+  ],
+  "research": [
+    {
+      "text": "The first preprint, published on 7 November 2026.",
+      "source": "MIYOG: A Trust-Separated Architecture for Computational Discovery in Finite Formal Worlds, 2026",
+      "url": "https://zenodo.org/records/24042688"
+    }
+  ]
+}

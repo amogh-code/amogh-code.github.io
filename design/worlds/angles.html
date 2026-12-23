@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag a corner</title>
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="stylesheet" href="world.css">
+<style>
+@font-face{font-family:Jost;font-weight:400 800;src:url(../fonts/jost.woff2)}
+body{background:#ffcf1a;color:#000;font:500 1.5rem/1.4 Jost,sans-serif}
+h1{font-weight:800;font-size:clamp(3rem,13vmin + .6rem,9.5rem);line-height:.82;letter-spacing:-.045em;padding:1.5rem 1.4rem;max-width:4em}
+now-you-know{background:#1a47b8;color:#fff;font-size:clamp(1.4rem,3.4vmin + .5rem,2.3rem);line-height:1.25}
+now-you-know h2{font-weight:800;font-size:2em;line-height:1;letter-spacing:-.04em}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" role="img" aria-label="A triangle whose three corners always fit together into a straight line. Arrow keys move the top corner."></canvas><h1>Drag a corner.</h1></main>
+<now-you-know>
+<p>The three corners of a flat triangle always make a straight line: 180 degrees.</p>
+<p>Any four-sided shape is two triangles, so its corners make 360.</p>
+<p>On a ball the rule breaks. A triangle from the North Pole to the equator can have three right angles.</p>
+</now-you-know>
+<script src="world.js"></script>
+<script>
+const FILL = ['#e5232e', '#1a47b8', '#fff'], INK = ['#fff', '#fff', '#000'];
+let P = null, area, half, which = -1;
+const near = (x, y) => P.findIndex(p => Math.hypot(x - p.x.x, y - p.y.x) < 36);
+
+World({
+  layout(w) {
+    area = w.wide ? { x: w.W * 0.44, y: w.H * 0.08, w: w.W * 0.5, h: w.H * 0.5 } : { x: w.W * 0.1, y: w.H * 0.3, w: w.W * 0.8, h: w.H * 0.28 };
+    half = w.wide ? { x: w.W * 0.69, y: w.H * 0.93, r: Math.min(w.W * 0.2, w.H * 0.27) } : { x: w.W / 2, y: w.H * 0.83, r: Math.min(w.W * 0.36, w.H * 0.18) };
+    const at = [[0.68, 0.02], [0.98, 0.95], [0.06, 0.8]];
+    if (!P) P = at.map(() => ({ x: Weight(area.x + area.w / 2, 190, 11), y: Weight(area.y + area.h / 2, 190, 11) }));
+    P.forEach((p, i) => { p.x.to = area.x + area.w * at[i][0]; p.y.to = area.y + area.h * at[i][1]; });
+  },
+  grab(x, y, w, look) { const i = near(x, y); if (!look) which = i; return i >= 0; },
+  move(x, y, w) { P[which].x.to = Math.max(20, Math.min(w.W - 20, x)); P[which].y.to = Math.max(20, Math.min(half.y - half.r - 24, y)); },
+  key(k) { const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[k]; if (!d) return false; P[0].x.to += d[0]; P[0].y.to += d[1]; return true; },
+  draw(w, dt) {
+    const { g } = w, q = P.map(p => (w.calm ? [p.x.x = p.x.to, p.y.x = p.y.to] : [p.x.step(dt), p.y.step(dt)]));
+    g.lineJoin = 'round';
+    g.fillStyle = '#000'; g.beginPath(); q.forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill(); g.lineWidth = 14; g.stroke();
+
+    // Each corner is a coloured wedge. The same three wedges sit side by side in the half circle below.
+    const angle = i => { const a = q[i], b = q[(i + 1) % 3], c = q[(i + 2) % 3]; const s = Math.atan2(b[1] - a[1], b[0] - a[0]), e = Math.atan2(c[1] - a[1], c[0] - a[0]); let d = Math.atan2(Math.sin(e - s), Math.cos(e - s)); return { s, d }; };
+    const A = [0, 1, 2].map(angle), deg = A.map(a => Math.round(Math.abs(a.d) * 180 / Math.PI)); deg[2] = 180 - deg[0] - deg[1];
+    const side = Math.min(...q.map((p, i) => Math.hypot(p[0] - q[(i + 1) % 3][0], p[1] - q[(i + 1) % 3][1]))), wedge = Math.max(16, Math.min(side * 0.42, half.r * 0.5));
+    g.save(); g.beginPath(); q.forEach(p => g.lineTo(p[0], p[1])); g.clip();
+    A.forEach((a, i) => { g.fillStyle = FILL[i]; g.beginPath(); g.moveTo(...q[i]); g.arc(q[i][0], q[i][1], wedge, a.s, a.s + a.d, a.d < 0); g.fill(); });
+    g.restore();
+    q.forEach((p, i) => { g.fillStyle = FILL[i]; g.strokeStyle = '#000'; g.lineWidth = 5; g.beginPath(); g.arc(p[0], p[1], 14, 0, 7); g.fill(); g.stroke(); });
+
+    let from = Math.PI; g.textAlign = 'center'; g.textBaseline = 'middle';
+    A.forEach((a, i) => {
+      const d = Math.abs(a.d), mid = from + d / 2; g.fillStyle = FILL[i]; g.beginPath(); g.moveTo(half.x, half.y); g.arc(half.x, half.y, half.r, from, from + d); g.fill();
+      const size = Math.min(half.r * 0.26, d * half.r * 0.5);
+      if (size > 9) { g.fillStyle = INK[i]; g.font = `800 ${size}px Jost`; g.fillText(deg[i] + '°', half.x + Math.cos(mid) * half.r * 0.7, half.y + Math.sin(mid) * half.r * 0.7 + size * 0.05); }
+      from += d;
+    });
+    g.fillStyle = '#000'; g.fillRect(half.x - half.r * 1.12, half.y, half.r * 2.24, 7);
+  },
+});
+</script>
+<script src="../../signature.js" defer></script>
+</body>
+</html>

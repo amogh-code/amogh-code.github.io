@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag time. Watch 100 shrink.</title>
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="stylesheet" href="world.css">
+<style>
+@font-face{font-family:Rozha;src:url(../fonts/rozha.woff2)}
+body{background:#d9e6d3;color:#17452f;font:1.4rem/1.4 Rozha,serif}
+h1{font-weight:400;font-size:clamp(2.3rem,8.4vmin + .5rem,6.4rem);line-height:.98;padding:1.5rem 1.7rem}
+now-you-know{background:#17452f;color:#d9e6d3;font-size:clamp(1.3rem,3vmin + .5rem,2.1rem);line-height:1.35}
+now-you-know h2{font-weight:400;font-size:2em;line-height:1}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" role="img" aria-label="A 100 note that shrinks as prices rise 6 percent a year. Left and right arrow keys move through the years."></canvas><h1>Drag time.<br>Watch 100 shrink.</h1></main>
+<now-you-know>
+<p>If prices rise 6% a year, money kept in a drawer buys half as much after about 12 years.</p>
+<p>A shortcut: divide 72 by the yearly rise. 72 ÷ 6 = 12 years to halve.</p>
+<p>The note never changes. Everything around it does.</p>
+</now-you-know>
+<script src="world.js"></script>
+<script>
+const TAU = Math.PI * 2, YEARS = 40, RISE = 0.06, INK = '#17452f';
+let note = null, rail, box, year = Weight(0, 150, 12), size = Weight(1, 170, 9), lean = Weight(0, 90, 6), asked = false;
+const worth = y => 100 / (1 + RISE) ** y;
+
+// The engraving: loops of one curve, turned a little each time. This is how real notes are made hard to copy.
+function engrave(w) {
+  const c = document.createElement('canvas'), W = 1200, H = 540, g = c.getContext('2d'); c.width = W; c.height = H;
+  g.fillStyle = '#eef4e6'; g.fillRect(0, 0, W, H);
+  g.lineWidth = 1.1;
+  for (let k = 0; k < 46; k++) { g.strokeStyle = k % 2 ? 'rgba(126,88,150,.5)' : 'rgba(23,69,47,.32)'; g.beginPath(); for (let x = 0; x <= W; x += 6) g.lineTo(x, H / 2 + Math.sin(x / 90 + k * 0.137) * 150 * Math.cos(x / 260 + k * 0.05) + (k - 23) * 7); g.stroke(); }
+  const rose = (x, y, r, n, turns, colour, inner) => { g.strokeStyle = colour; for (let k = 0; k < turns; k++) { g.beginPath(); for (let i = 0; i <= 720; i++) { const a = i / 720 * TAU, q = r * (inner + (1 - inner) * (0.5 + 0.5 * Math.sin(n * a + k / turns * TAU))); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.stroke(); } };
+  g.fillStyle = '#eef4e6'; g.beginPath(); g.arc(300, H / 2, 208, 0, TAU); g.fill(); g.lineWidth = 1.2;
+  rose(300, H / 2, 205, 24, 12, 'rgba(126,88,150,.85)', 0.72); rose(300, H / 2, 160, 12, 14, INK, 0.45); rose(300, H / 2, 80, 8, 8, 'rgba(126,88,150,.9)', 0.2);
+  rose(1080, 118, 78, 10, 8, INK, 0.5); rose(1080, H - 118, 78, 10, 8, INK, 0.5);
+  g.strokeStyle = INK; g.lineWidth = 9; g.strokeRect(22, 22, W - 44, H - 44); g.lineWidth = 2; g.strokeRect(38, 38, W - 76, H - 76);
+  g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '262px Rozha'; g.lineJoin = 'round'; g.strokeStyle = '#eef4e6'; g.lineWidth = 26; g.strokeText('100', 770, 250); g.fillText('100', 770, 250);
+  g.font = '44px Rozha'; g.lineWidth = 16; g.strokeText('One hundred, for now', 770, 424); g.fillText('One hundred, for now', 770, 424);
+  return c;
+}
+
+World({
+  layout(w) {
+    if (document.fonts.check('20px Rozha')) note = engrave(w); else if (!note) note = engrave(w);
+    const bw = w.wide ? Math.min(w.W * 0.62, w.H * 1.02) : w.W * 0.86;
+    box = { x: w.wide ? w.W * 0.95 - bw : (w.W - bw) / 2, y: w.wide ? Math.max(w.H * 0.33, w.H * 0.93 - 76 - bw * 0.45) : w.H * 0.36, w: bw, h: bw * 0.45 };
+    if (w.wide) box.y = Math.min(box.y, w.H * 0.36);
+    rail = { y: Math.min(w.H - (w.wide ? 58 : 128), box.y + box.h + Math.max(62, w.H * 0.13)), x: Math.max(box.x + 18, w.wide ? 262 : 0) }; rail.w = box.x + box.w - 18 - rail.x;
+  },
+  grab(x, y, w) { return (y > box.y && y < box.y + box.h && x > box.x && x < box.x + box.w) || (Math.abs(y - rail.y) < 40 && x > rail.x - 24 && x < rail.x + rail.w + 24); },
+  move(x) { asked = true; year.to = Math.max(0, Math.min(1, (x - rail.x) / rail.w)) * YEARS; },
+  key(k) { const d = { ArrowRight: 1, ArrowLeft: -1 }[k]; if (!d) return false; asked = true; year.to = Math.max(0, Math.min(YEARS, Math.round(year.to) + d)); return true; },
+  draw(w, dt) {
+    const { g } = w;
+    if (!asked && !w.calm) year.to = 6 + 6 * Math.sin(w.t * 0.8 - 1.57);
+    if (w.calm) year.x = year.to; else year.step(dt);
+    const y = Math.max(0, Math.min(YEARS, year.x)), v = worth(y);
+    size.to = Math.sqrt(v / 100); if (w.calm) size.x = size.to; else size.step(dt);
+    lean.to = -year.v * 0.006; if (!w.calm) lean.step(dt);
+    const cx = box.x + box.w / 2, cy = box.y + box.h / 2, s = size.x;
+    g.strokeStyle = INK; g.lineWidth = 1.5; g.setLineDash([3, 6]); g.strokeRect(box.x, box.y, box.w, box.h); g.setLineDash([]);
+    g.save(); g.translate(cx, cy); g.rotate(Math.max(-0.2, Math.min(0.2, lean.x))); g.scale(s, s);
+    g.fillStyle = 'rgba(23,69,47,.22)'; g.fillRect(-box.w / 2 + 7, -box.h / 2 + 9, box.w, box.h);
+    g.imageSmoothingQuality = 'high'; g.drawImage(note, -box.w / 2, -box.h / 2, box.w, box.h); g.restore();
+
+    // The ruler of years, drawn like the edge of an engraving plate.
+    g.lineWidth = 1.5; for (let i = 0; i <= YEARS; i++) { const x = rail.x + rail.w * i / YEARS, t = i % 10 ? (i % 5 ? 7 : 11) : 16; g.beginPath(); g.moveTo(x, rail.y); g.lineTo(x, rail.y - t); g.stroke(); }
+    g.lineWidth = 3; g.beginPath(); g.moveTo(rail.x, rail.y); g.lineTo(rail.x + rail.w, rail.y); g.stroke();
+    const kx = rail.x + rail.w * y / YEARS; g.fillStyle = '#7e5896'; g.beginPath(); g.moveTo(kx, rail.y - 7); g.lineTo(kx + 13, rail.y + 9); g.lineTo(kx, rail.y + 25); g.lineTo(kx - 13, rail.y + 9); g.closePath(); g.fill(); g.strokeStyle = '#d9e6d3'; g.lineWidth = 2; g.stroke();
+    const f = Math.max(15, Math.min(28, box.w * 0.047)), n = Math.round(y);
+    g.fillStyle = INK; g.font = `${f}px Rozha`; g.textBaseline = 'alphabetic'; g.textAlign = 'center';
+    g.fillText(n ? `In ${n} year${n > 1 ? 's' : ''} it buys what ${Math.round(worth(n))} buys today` : 'Today it buys what 100 buys', cx, box.y + box.h + f * 1.4);
+  },
+});
+</script>
+<script src="../../signature.js" defer></script>
+</body>
+</html>

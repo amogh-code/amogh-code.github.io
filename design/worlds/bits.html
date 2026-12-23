@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip a switch</title>
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="stylesheet" href="world.css">
+<style>
+@font-face{font-family:Silk;src:url(../fonts/silk.woff2)}
+:root{--on:#24301a;--lcd:#b4c49a;--ghost:#a6b78b;--px:max(3px,min(.7vw,.98vh))}
+body{background:var(--lcd);color:var(--on);font:1.1rem/1.6 Silk,monospace;-webkit-font-smoothing:none}
+h1{font-weight:400;font-size:calc(var(--px)*14);line-height:1;letter-spacing:-.06em;padding:calc(var(--px)*6) calc(var(--px)*6) 0}
+#row{position:absolute;left:calc(var(--px)*6);top:calc(var(--px)*33);display:flex;gap:calc(var(--px)*2)}
+#row button{position:relative;width:calc(var(--px)*9);height:calc(var(--px)*46);padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#row i{position:absolute;left:0;top:0;width:100%;height:calc(var(--px)*35);background:var(--ghost);box-shadow:inset 0 0 0 var(--px) var(--on)}
+#row b{position:absolute;left:calc(var(--px)*2);top:calc(var(--px)*22);width:calc(var(--px)*5);height:calc(var(--px)*11);background:var(--lcd);box-shadow:inset 0 0 0 var(--px) var(--on)}
+#row .on b{background:var(--on)}
+#row span{position:absolute;left:-1em;right:-1em;bottom:0;text-align:center;font-size:calc(var(--px)*4.6);line-height:1.2;letter-spacing:-.05em}
+#row button:focus-visible{outline:var(--px) solid var(--on);outline-offset:var(--px)}
+#out{position:absolute;right:calc(var(--px)*7);top:calc(var(--px)*30);width:calc(var(--px)*38);text-align:center}
+#letter{display:block;transform-origin:50% 88%;font-size:calc(var(--px)*38);line-height:.95;height:.95em}
+#sum{display:block;font-size:calc(var(--px)*7);line-height:1.3;white-space:nowrap}
+#sum.long{font-size:calc(var(--px)*4.6);line-height:1.98}
+@media (max-aspect-ratio:11/10){:root{--px:max(2.6px,min(1.02vw,.62vh))}h1{font-size:calc(var(--px)*15)}#row{top:calc(var(--px)*41)}#out{left:0;right:0;width:auto;top:calc(var(--px)*92)}#letter{font-size:calc(var(--px)*42)}}
+now-you-know{background:var(--on);color:var(--lcd);font-size:clamp(1rem,2.4vmin + .3rem,1.5rem)}
+now-you-know h2{font-weight:400;font-size:1.8em;line-height:1.1}
+now-you-know>p::before{border-radius:0!important}
+</style>
+</head>
+<body>
+<main><h1>Flip a switch.</h1><div id="row"></div><output id="out" aria-live="polite"><span id="letter"></span><span id="sum"></span></output></main>
+<now-you-know>
+<p>Eight switches can be set in 256 different ways.</p>
+<p>Agree on a list, and each way can stand for something. 65 is the letter A.</p>
+<p>Every letter on this page is stored as a row of eight switches like this one.</p>
+</now-you-know>
+<script src="../../signature.js"></script>
+<script>
+if (self !== top) document.documentElement.classList.add('framed');
+const row = document.getElementById('row'), letter = document.getElementById('letter'), sum = document.getElementById('sum');
+const px = () => parseFloat(getComputedStyle(row).columnGap) / 2;
+let bump = null;
+
+// Up is on. The lever is on a spring, but it can only sit on whole pixels, because this screen has big ones.
+const keys = [128, 64, 32, 16, 8, 4, 2, 1].map(value => {
+  const b = document.createElement('button'), lever = document.createElement('b'), label = document.createElement('span');
+  b.type = 'button'; label.textContent = value; b.setAttribute('aria-label', value); b.setAttribute('aria-pressed', 'false');
+  b.append(document.createElement('i'), lever, label); row.append(b);
+  let on = false;
+  const s = Amogh.spring({ from: 0, to: 0.0001, stiffness: 520, damping: 17, onUpdate: v => { lever.style.transform = `translateY(${-Math.round(v * 20) * px()}px)`; } });
+  const set = v => { on = v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); s.to(on ? 1 : 0); };
+  b.addEventListener('click', () => { touched = true; set(!on); show(); });
+  return { value, set, get on() { return on; } };
+});
+function show() {
+  const n = keys.reduce((a, k) => a + (k.on ? k.value : 0), 0), c = n > 32 && n < 127 ? String.fromCharCode(n) : '';
+  // The typeface has only capitals, so small letters are drawn small and named.
+  const small = /[a-z]/.test(c);
+  letter.textContent = c || '·'; letter.style.opacity = c ? 1 : 0.25; letter.style.scale = small ? 0.62 : 1; sum.classList.toggle('long', small);
+  sum.textContent = c ? `${n} is ${small ? 'small ' : ''}${c}` : n === 32 ? '32 is a space' : n;
+  if (bump) bump.stop();
+  bump = Amogh.spring({ from: 1, to: 0, stiffness: 420, damping: 14, onUpdate: v => { letter.style.transform = `translateY(${Math.round(v * 5) * px()}px)`; } });
+}
+// It opens by spelling its first letter: 64 + 1.
+let touched = false;
+show();
+setTimeout(() => { if (!touched) { keys[1].set(true); show(); } }, 500);
+setTimeout(() => { if (!touched) { keys[7].set(true); show(); } }, 1000);
+</script>
+</body>
+</html>

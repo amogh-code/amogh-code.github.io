@@ -1,5 +1,6 @@
 // Talks to GitHub: the list of repos, and each one's project.json (or README).
 (function () {
+  const here = new URL('.', document.currentScript.src);
   const LIST = 'repos-v1', MORE = 'details-v1';
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage off */ } };
@@ -19,8 +20,9 @@
 
   const file = (repo, path) => fetch(`https://raw.githubusercontent.com/${Repos.USER}/${encodeURIComponent(repo)}/HEAD/${path}`).then(r => (r.ok ? r.text() : null));
 
+  const story = repo => (Repos.SITES.some(s => s.name === repo) ? fetch(new URL(`sites/${repo}.json`, here)).then(r => (r.ok ? r.text() : null)) : file(repo, 'project.json'));
   async function detail(repo) {
-    try { const t = await file(repo, 'project.json'), d = t && JSON.parse(t); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; }
+    try { const t = await story(repo), d = t && JSON.parse(t); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; }
   }
   async function details(names) {
     const out = {};

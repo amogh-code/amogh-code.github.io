@@ -4,10 +4,9 @@ body{position:relative;min-height:100vh;overflow-x:hidden;font:600 1.25rem/1.3 u
 a{color:inherit}
 header{text-align:center;padding:4rem 1.5rem 3.75rem}
 h1{font-size:clamp(3.4rem,11vw,7.5rem);line-height:.92;font-weight:700;letter-spacing:-.055em;user-select:none;-webkit-user-select:none}
-#o{display:inline-block;width:.5em;height:.5em;margin:0 .035em 0 .055em;border-radius:50%;vertical-align:-.012em;background:#000}
+#o{display:inline-block;width:.5em;height:.5em;margin:0 .035em 0 .055em;border-radius:50%;vertical-align:-.012em;background:#FF5A1F}
 .ready #o{background:none}
-#ball{position:absolute;left:0;top:0;z-index:5;padding:0;border:0;border-radius:50%;background:#000;cursor:grab;touch-action:none;visibility:hidden}
-#ball::after{content:"";position:absolute;left:20%;top:20%;width:20%;height:20%;border-radius:50%;background:#fff}
+#ball{position:absolute;left:0;top:0;z-index:5;padding:0;border:0;border-radius:50%;background:#FF5A1F;cursor:grab;touch-action:none;visibility:hidden}
 .ready #ball{visibility:visible}
 #ball:active{cursor:grabbing}
 header p{margin-top:1.6rem}
@@ -24,24 +23,46 @@ a.art:active{transform:none;box-shadow:none}
 :focus-visible{outline:none}
 a:focus-visible,#ball:focus-visible{outline:3px solid #000;outline-offset:4px}
 footer{padding:5rem 1.5rem 4rem;text-align:center}
-footer a{text-underline-offset:.2em;text-decoration-thickness:2px}
+footer a{margin:0 .7rem;text-underline-offset:.2em;text-decoration-thickness:2px}
 nav{padding:1.75rem 1.5rem;text-align:center}
-footer p{margin-bottom:.35rem}
-#story{width:min(860px,100% - 2.5rem);margin:1rem auto 0;min-height:70vh}
-#story h1{font-size:clamp(2.6rem,8vw,5rem);text-align:center;margin-top:2.25rem;line-height:1}
-#story h1+p{text-align:center;margin-top:1.75rem}
+#story{width:min(1040px,100% - 3rem);margin:0 auto;min-height:70vh;padding-bottom:9rem}
+#story h1{font-size:clamp(3.2rem,12vw,8.5rem);line-height:.9;text-align:center;margin:1.5rem 0 2.75rem}
+#story h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1;letter-spacing:-.045em;margin:6rem 0 2rem}
+#story h1+p{text-align:center}
+#story .art{border-radius:22px}
+.window{display:block;position:relative;aspect-ratio:16/10;border:3px solid #000;border-radius:22px;overflow:hidden;background:#fff;transition:transform .09s linear,box-shadow .09s linear}
+.window iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.window:hover{transform:translateY(-4px);box-shadow:0 4px 0 #000}
+.window:active{transform:none;box-shadow:none}
+.go{text-align:center;margin-top:1.75rem}
 .go a{display:inline-block;padding:.7rem 1.3rem;border:3px solid #000;border-radius:14px;margin:.25rem;text-decoration:none}
 .go .open{background:#000;color:#fff}
 .go a:hover{text-decoration:underline;text-underline-offset:.2em}
-#story section{display:grid;grid-template-columns:12rem 1fr;gap:.5rem 2.5rem;margin-top:3.75rem}
-#story h2{font-size:1.25rem;line-height:1.3}
-#story h3{font-size:1.1rem;margin-top:1.4rem}
-#story section>div{font-weight:400;font-size:1.125rem;line-height:1.55;min-width:0;overflow-wrap:anywhere}
-#story section>div>*+*{margin-top:1rem}
-#story ol,#story ul{padding-left:1.4rem}
-#story li+li{margin-top:.55rem}
-#story dt{font-weight:700}#story dd{margin:0 0 .8rem}
-#story cite{font-style:normal}
-#story pre{overflow-x:auto;font-size:.85rem;line-height:1.5;border-left:3px solid #000;padding-left:1rem}
-@media (max-width:640px){header{padding:3rem 1rem 2.75rem}#grid{grid-template-columns:1fr;width:calc(100% - 2.5rem);gap:1.75rem}#story section{grid-template-columns:1fr;margin-top:2.75rem}}
-@media (prefers-reduced-motion:reduce){.art{transition:none}}
+.lead{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.18;letter-spacing:-.025em;max-width:24em;margin:4.5rem auto 0;text-align:center;text-wrap:balance}
+.pictures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:1.75rem;margin-top:4.5rem}
+.pictures img,.pictures video{display:block;width:100%;border:3px solid #000;border-radius:18px}
+.pictures figcaption{margin-top:.6rem;text-align:center}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:2.5rem 2rem}
+.steps li{counter-increment:s;font-weight:500;line-height:1.35}
+.steps li::before{content:counter(s);display:block;font-size:6.5rem;font-weight:700;line-height:.86;letter-spacing:-.06em;margin-bottom:.9rem}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.pile{display:flex;flex-direction:column;align-items:center}
+.pile button{position:relative;min-width:12rem;max-width:100%;padding:.8rem 1.4rem;margin-top:-3px;border:3px solid #000;border-radius:10px;background:#fff;color:#000;font:inherit;cursor:pointer;touch-action:manipulation}
+.pile button.on{background:#000;color:#fff}
+.says{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.2;letter-spacing:-.02em;min-height:5em;display:flex;align-items:center}
+.folds{margin-top:6rem;border-top:3px solid #000}
+.folds details{border-bottom:3px solid #000}
+.folds summary{display:flex;justify-content:space-between;padding:1.2rem .2rem;font-size:1.6rem;letter-spacing:-.025em;cursor:pointer;list-style:none}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"+";font-size:2rem;line-height:1;transition:transform .15s}
+.folds details[open] summary::after{transform:rotate(45deg)}
+.folds details>div{max-width:44rem;padding:.2rem .2rem 2rem;font-weight:400;font-size:1.125rem;line-height:1.55;overflow-wrap:anywhere}
+.folds details>div>*+*{margin-top:1rem}
+.folds h3{font-size:1.1rem;margin-top:1.4rem}
+.folds ol,.folds ul{padding-left:1.4rem}
+.folds li+li{margin-top:.55rem}
+.folds cite{font-style:normal}
+.folds pre{overflow-x:auto;font-size:.85rem;line-height:1.5;border-left:3px solid #000;padding-left:1rem}
+now-you-know{margin-top:7rem;font-size:clamp(1.3rem,2.7vw,2rem);line-height:1.25}
+@media (max-width:640px){header{padding:3rem 1rem 2.75rem}#grid{grid-template-columns:1fr;width:calc(100% - 2.5rem);gap:1.75rem}#story{width:calc(100% - 2.5rem)}.window{aspect-ratio:4/5}.stack{grid-template-columns:1fr;gap:1.5rem}.says{min-height:4em;justify-content:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.art,.window{transition:none}}

@@ -1,7 +1,8 @@
 const test = require('node:test'), assert = require('node:assert');
 const R = require('../repos.js');
 const repo = (name, o = {}) => ({ name, description: '', homepage: '', has_pages: false, fork: false, archived: false, private: false, created_at: '2027-01-05T00:00:00Z', topics: [], ...o });
-const ids = list => R.tiles(list).filter(t => t.url).map(t => t.id);
+const own = t => t.url && !R.SITES.some(s => s.name === t.id);
+const ids = list => R.tiles(list).filter(own).map(t => t.id);
 
 test('a repo with a website appears, one without does not', () => {
   assert.deepEqual(ids([repo('a', { homepage: 'https://a.com' }), repo('b')]), ['a']);
@@ -10,7 +11,7 @@ test('a new repo with GitHub Pages appears without the website field; an old one
   assert.equal(R.link(repo('fresh', { has_pages: true })), 'https://amogh-code.github.io/fresh/');
   assert.equal(R.link(repo('harsh-bday', { has_pages: true, created_at: '2025-10-06T00:00:00Z' })), null);
 });
-test('forks, archived, private, hidden and the portfolio itself stay off', () => {
+test('forks, archived, private, hidden and the home page itself stay off', () => {
   const h = { homepage: 'https://x.com' };
   assert.deepEqual(ids([repo('f', { ...h, fork: true }), repo('z', { ...h, archived: true }), repo('p', { ...h, private: true }), repo('h', { ...h, topics: ['hide'] }), repo('amogh-code.github.io', h), repo('3dprintsindia', h)]), []);
 });
@@ -18,9 +19,25 @@ test('unsafe addresses are refused, bare domains are fixed', () => {
   assert.equal(R.link(repo('x', { homepage: 'javascript:alert(1)' })), null);
   assert.equal(R.link(repo('x', { homepage: 'miyog.si' })), 'https://miyog.si/');
 });
+test('a link to our own Pages waits until Pages is on', () => {
+  const h = { homepage: 'https://amogh-code.github.io/Keystone-habits/' };
+  assert.equal(R.link(repo('keystone-habits', h)), null);
+  assert.equal(R.link(repo('keystone-habits', { ...h, has_pages: true })), 'https://amogh-code.github.io/Keystone-habits/');
+  assert.deepEqual(R.tiles(R.FALLBACK).filter(own).map(t => t.id), ['foley', 'livestage']);
+});
+test('projects that got their own name keep their tile', () => {
+  const names = { countercheck: 'seesaw', 'keystone-habits': 'bricks', 'second-look': 'tangle', ebb: 'cards', unsaid: 'eyes', 'negotiation-gym': 'tug' };
+  const t = R.tiles(Object.keys(names).map(n => repo(n, { homepage: 'https://x.com' })));
+  for (const [n, art] of Object.entries(names)) assert.equal(t.find(x => x.id === n).art, art);
+  assert.equal(t.filter(x => !x.url).length, 4);
+});
+test('sites with their own address are always listed, and only once', () => {
+  assert.deepEqual(R.tiles([]).filter(t => t.url).map(t => [t.id, t.words]), [['theask', 'Question everything'], ['miyog', 'Inventing invention']]);
+  assert.equal(R.tiles([repo('miyog', { homepage: 'miyog.si' })]).filter(t => /miyog/.test(t.url)).length, 1);
+});
 test('newest first, and art never repeats side by side', () => {
   const list = ['one', 'two', 'three', 'four', 'five'].map((n, i) => repo(n, { homepage: 'https://x.com', created_at: `2027-01-0${i + 1}T00:00:00Z` }));
-  const t = R.tiles(list).filter(t => t.url);
+  const t = R.tiles(list).filter(own);
   assert.deepEqual(t.map(x => x.id), ['five', 'four', 'three', 'two', 'one']);
   t.slice(1).forEach((x, i) => assert.notEqual(x.art, t[i].art));
 });
