@@ -1,0 +1,15 @@
+export default {
+  name: 'Rail pulse', tag: 'stop a station, watch India run late', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc60b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2312211c' stroke-width='4'/%3E%3C/svg%3E",
+  line: 'Stop one railway station and see how far the delay travels across India.',
+  start: 'Stop a station', card: 'shots/howrah.jpg',
+  facts: [['time', '5 to 20 minutes'], ['phone', 'Phone or laptop'], ['real', 'The real timetable']],
+  theme: { sign: 'dark', preload: ['fonts/anek-latin.woff2'],
+    fonts: `@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}`,
+    vars: { bg: '#dfe9e2', ink: '#12211c', head: '"Anek Latin",sans-serif', body: '"Anek Latin",sans-serif', hw: 800, track: '-.03em', pop: '#12211c', popink: '#fff', r: '4px', band: '#ffc60b', bandink: '#12211c', card: '#f4f8f4', truth: '#d81f2a' },
+    css: 'h1,h2,h3,.take p:first-child{font-stretch:112%}.take,.end{border-block:14px solid #12211c}.hero .view,.steps figure{border:4px solid #12211c;border-right:0}@media(max-width:820px){.hero .view{border:0;border-bottom:4px solid #12211c}.steps figure{border-right:4px solid #12211c}}' },
+  idea: ['How does one late train make hundreds late?', 'Trains share things: a track, a platform, a set of coaches. When one is late, the next one has to wait for it.', 'That train then keeps someone else waiting. A delay passes along like a cold, from train to train, sometimes for a thousand kilometres.', 'Spare minutes in the timetable are the only cure.'],
+  guess: { type: 'dots', ask: 'Close Howrah station for two hours in the morning. How many trains end up late?', max: 1000, dots: 100, rows: 5, step: 10, start: 0, truth: 381, glyph: '<path d="M4 2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h10V5zM4 17h3l-2 3H2zm9 0h3l2 3h-3z" fill-rule="evenodd"/>', why: '381 trains, and the last ones caught it at the 15th handover. Each picture here is ten trains.' },
+  take: ['Lateness is contagious.', 'We usually blame the train we are sitting in. Tap a late train here and you can follow the blame back, handover by handover, to the station where it began.'],
+  steps: [['Tap a station', 'Howrah is a good first one. The red number counts every train that catches the delay.'], ['Learn the six reasons', 'Six tiny railways with one idea each. Move the slider until the signal turns green.'], ['Hunt the weakest point', 'You get five tries to find the station whose stop hurts India the most.']],
+  know: [['real', 'What is real', 'All 17,717 passenger train runs in the timetable, on India’s real railway map.'], ['limit', 'What is missing', 'Goods trains, and the controllers who cancel and divert trains on a bad day. It shows pressure, not a prediction.'], ['laptop', 'Moving around', 'Pinch or scroll to zoom the map. Drag the clock at the bottom to jump through the day.']],
+  end: 'Which station will you stop?' };

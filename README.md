@@ -57,3 +57,7 @@ NODE_PATH=$(npm root -g) node test/browser.test.js   # needs playwright
 ```
 
 Typefaces: Familjen Grotesk, Anton, Kalam, La Belle Aurore, Modak, Shrikhand, Dela Gothic One and Bowlby One, plus Italiana, Jost, Rakkas, Rozha One, Silkscreen and Grandstander in `design/`, all under the SIL Open Font License.
+
+## Start pages
+
+`start/` writes the start page of each project from one short file in `start/specs/`. `node start/make.mjs REPO FOLDER_WITH_THE_REPOS` rebuilds one, and leaving REPO out rebuilds all.

@@ -23,12 +23,12 @@
   const FRAMES = ['miyog.si'];
 
   // The project itself, running in a small window. It only plays in full when opened.
-  function live(t) {
+  function live(t, d) {
     const host = new URL(t.url).hostname;
     if (host !== location.hostname && host !== `${Repos.USER}.github.io` && !FRAMES.includes(host)) return Tiles.add(t).box;
     const a = make('a', '', 'window'), f = make('iframe');
     a.href = t.url; a.dataset.busy = ''; a.setAttribute('aria-label', 'Open ' + t.title);
-    f.src = t.url; f.tabIndex = -1; f.title = t.title; f.setAttribute('aria-hidden', 'true');
+    f.src = (d && typeof d.play === 'string' && web(new URL(d.play, t.url).href)) || t.url; f.tabIndex = -1; f.title = t.title; f.setAttribute('aria-hidden', 'true');
     f.allow = "camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'";
     a.append(f);
     new ResizeObserver(() => { const w = a.clientWidth, base = w < 560 ? 390 : 1280; f.style.width = base + 'px'; f.style.height = a.clientHeight * base / w + 'px'; f.style.transform = `scale(${w / base})`; }).observe(a);
@@ -151,7 +151,7 @@
     h.append(name, t.words); open.className = 'open';
     go.append(open);
     if (repos.some(r => r.name === id && r.homepage !== '') || !Repos.SITES.some(s => s.name === id)) go.append(anchor('See code', `https://github.com/${Repos.USER}/${encodeURIComponent(id)}`));
-    main.replaceChildren(h, live(t), go);
+    main.replaceChildren(h, live(t, d), go);
     Tiles.start();
     if (d) fromJson(d, t);
     if (!main.querySelector('.lead')) { const md = await Data.readme(id); if (md) fromReadme(md); }

@@ -1,0 +1,16 @@
+const drops = n => `<path d="M14 8h64l-6 58H20z"/><path class="f" d="M${20 - n * .1} ${62 - n}h${52 + n * .2}l${-n * .1} ${n}H20z"/>`;
+export default { dir: 'docs',
+  name: 'Monsoon machine', tag: 'warm the sea, watch India’s rain move', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238a1c33'/%3E%3Cpath d='M16 5c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23e3b657'/%3E%3C/svg%3E",
+  line: 'Paint heat onto the ocean with your finger, and watch India’s rain move.',
+  start: 'Warm the sea', card: 'shots/cover.jpg',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['real', 'Real weather physics']],
+  theme: { sign: 'light', preload: ['fonts/rozha.woff2'],
+    fonts: `@font-face{font-family:Rozha;src:url(fonts/rozha.woff2) format("woff2");font-display:swap}@font-face{font-family:Laila;src:url(fonts/laila.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Laila;src:url(fonts/laila-bold.woff2) format("woff2");font-weight:700;font-display:swap}`,
+    vars: { bg: '#8a1c33', ink: '#fdf7e8', head: 'Rozha,serif', body: 'Laila,serif', hw: 400, track: '0', pop: '#e3b657', popink: '#3d0915', r: '40px', band: '#17245a', bandink: '#fdf7e8', card: '#fdf7e8', cardink: '#5b1022', truth: '#2f7a43', frame: '2px solid #e3b657', br: '10px' },
+    css: '.hero .view,.guess{outline:0;box-shadow:0 0 0 6px #17245a}.steps figure{box-shadow:0 0 0 5px #17245a}@media(max-width:820px){.steps{padding-top:6px}}' },
+  idea: ['Why would a sea near Peru matter in Punjab?', 'India gets most of its rain in four months, June to September. Winds carry it in from the ocean.', 'Those winds follow warm water. When the Pacific heats up, which is called El Niño, the rising air moves with it, and India’s rain often weakens.', 'Often, not always. That gap is what this machine lets you feel.'],
+  guess: { type: 'picks', ask: '1997 had a giant El Niño. How much rain did India get?', truth: 1, picks: [['Far too little', drops(12)], ['A normal amount', drops(32)], ['Far too much', drops(54)]], why: 'Normal, almost to the drop. A warm Pacific makes a dry year more likely. It never makes it certain.' },
+  take: ['The ocean loads the dice. The weather rolls them.', 'Most explanations stop at “El Niño causes drought”. We think you only understand it when you warm the same sea five times and get five different monsoons.'],
+  steps: [['Rub the ocean', 'Drag to warm it. Switch to Cool to chill it. The big number is how much India’s rain should change.'], ['Watch one season', 'The map runs from June to September. Green means the rain has come. Press Roll again for new weather over the same sea.'], ['Load a real year', 'Scroll down and tap any year since 1950. Compare the rain that fell with what the machine made.']],
+  know: [['real', 'What is real', 'The atmosphere is a small version of the models scientists use. The ocean temperatures and rain records are real.'], ['limit', 'What it can’t do', 'It is not a forecast. Given only the sea, it lands on the right side of normal in 53 of 77 years.'], ['laptop', 'Slow device?', 'The season plays at the speed your phone can work it out. The big number is instant.']],
+  end: 'Go on, warm the sea.' };

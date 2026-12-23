@@ -8,7 +8,7 @@ See it and play with it: https://amogh-code.github.io/design/
 
 1. **The dot.** Solid `#FF5A1F`, 26 px wide, 18 px from the bottom and left edges. It can be grabbed and thrown. It bounces and comes home. No glow, gradient or highlight.
 2. **The name.** Beside the dot: "Built by Amogh Sai Krishnan" and the link "All my cool projects" to https://amogh-code.github.io/
-3. **One big sentence.** The first screen is one sentence that invites a touch: "Pull the moon." "Flip a switch." The thing it names is right there and works.
+3. **One big sentence.** Inside the project, the first screen is one sentence that invites a touch: "Pull the moon." "Flip a switch." The thing it names is right there and works.
 4. **Weight.** Whatever you touch lags, overshoots and settles. Heavy things are slower.
 5. **The ending.** "Now you know:" and three plain lines.
 
@@ -20,6 +20,25 @@ Always respect reduced motion.
 - At most one short line beside any visual. No paragraphs on the first screen, and no walls of text anywhere.
 - Method, sources and limits still exist, but folded away until someone opens them.
 - The same goes for the project's page on the home site. `project.json` fills it (see JOIN.md): first sentences show, the rest folds. Add `pictures`, three to six of them, each with a few words.
+
+## The start page
+
+Every project opens on a page that explains it, so nobody has to work out what to do. It is `index.html`; the project itself is `play.html` beside it and loads only when someone presses Start.
+
+In this order:
+
+1. **Name, one plain sentence, a real picture of it running, Start,** and three facts: time needed, phone or laptop, one more.
+2. **What is it?** Asked as a real question, answered in two or three short lines. Beside it, **one guess** the visitor makes and then sees answered.
+3. **Our take.** One big sentence, one supporting line.
+4. **What you do.** Three steps, each with a real picture. On a laptop they swap when you point at them. On a phone you swipe.
+5. **Good to know.** What is real, what it can't do.
+6. **Start** again.
+
+Teach the idea and how to use the thing. Leave the technology out. Write for someone who has never heard of the subject.
+
+Phone and laptop are designed separately: take the pictures on both sizes, keep Start under the thumb, and let Enter start it on a laptop. The page uses the project's own fonts, colours and edges.
+
+To make one: add `start/specs/REPO.mjs` in the home page repo (copy a neighbour), put the pictures in the project as `start/hero.webp`, `start/1.webp` and so on, plus `-p` versions for phones, then run `node start/make.mjs REPO`. Old links with a `?` or `#` go straight to `play.html`. Add `"play": "play.html"` to `project.json`.
 
 ## Add it (one line)
 
@@ -79,5 +98,5 @@ Take the look from the subject, never from a web template. Ask what the thing is
 
 - Use the orange for anything else in the project, or fill the bottom-left corner with it.
 - Copy another project's fonts, colours or layout.
-- Add a logo, a second mark or a welcome screen.
-- Open with an explanation.
+- Add a logo or a second mark.
+- Explain inside the tool what the start page already explained.
