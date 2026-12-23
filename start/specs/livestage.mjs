@@ -1,0 +1,15 @@
+export default {
+  name: 'LiveStage', tag: 'talk, and the board draws it', icon: 'icon.svg',
+  line: 'Give your talk. A chalkboard behind you draws it while you speak, in English, Hindi or both.',
+  start: 'Step up to the board', card: 'shots/board.jpg',
+  facts: [['mic', 'Uses your microphone'], ['laptop', 'Best in Chrome on a laptop'], ['time', '1 minute demo']],
+  theme: { sign: 'light', fw: .52, preload: ['fonts/kalam-700-latin.woff2'],
+    fonts: `@font-face{font-family:Kalam;src:url(fonts/kalam-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Mukta;src:url(fonts/mukta-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Mukta;src:url(fonts/mukta-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}`,
+    vars: { bg: '#1c3a32', ink: '#f3f0e6', weight: 400, bw: 600, head: 'Kalam,cursive', body: 'Mukta,sans-serif', hw: 700, track: '-.02em', pop: '#f3f0e6', popink: '#1c3a32', r: '6px', band: '#ffd45e', bandink: '#1c3a32', card: '#16302a', cardink: '#f3f0e6', truth: '#ffd45e', truthink: '#1c3a32', pr: '8px', br: '6px', focus: '20% 50%', focusp: '0% 40%' },
+    css: '.take .go,.end .go{background:#1c3a32;color:#f3f0e6}' },
+  idea: ['Why do slides send people to sleep?', 'Because the answer is already on the wall. People read ahead, then wait for you to catch up.', 'A teacher with chalk is different. The drawing arrives with the words, so everyone’s eyes move together.', 'LiveStage gives you that teacher’s hand. You talk to the room, and the board keeps up.'],
+  guess: { type: 'picks', ask: 'You slip up: “We started in six, no, I meant eight villages.” What does the board do?', truth: 1, picks: [['Writes both', '<path d="M14 26h64M14 46h64"/>'], ['Crosses out six, writes eight', '<path d="M12 48h28M8 48h36M54 46h28" /><path d="M10 40l32 16M42 40L10 56"/><path d="M56 32l8 8 16-20"/>'], ['Starts again', '<path d="M68 22a26 26 0 1 0 4 22M70 10v14H56"/>']], why: 'It strikes out the six and chalks an eight above it, the way you would. Try it.' },
+  take: ['A good talk is drawn, not shown.', 'So there are no slides to make, no templates and no clicker. You prepare what you want to say. That’s all there ever was to prepare.'],
+  steps: [['Say your name', 'Press Start talking, allow the microphone and say who you are. Or press Watch a demo first.'], ['Just talk', 'Numbers get circled. “First, then, finally” becomes steps. “Show me a picture of the Taj Mahal” brings a photo.'], ['Show the whole story', 'Say it, and the board steps back to show everything you covered. It can also give the room a code for the notes.']],
+  know: [['mic', 'It listens through your browser', 'In Chrome, Google’s servers turn your speech into text. The drawing happens on your device.'], ['limit', 'It still makes mistakes', 'About half of our test talks had at least one odd drawing. Say “no, not that” to undo it.'], ['laptop', 'No microphone?', 'Press Type and write what you’d say. In Firefox that’s the only way.']],
+  end: 'The board is clean.' };

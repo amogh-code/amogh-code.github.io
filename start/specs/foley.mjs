@@ -1,0 +1,15 @@
+export default {
+  dir: 'docs', heavy: true,
+  name: 'Foley', tag: 'turn any noise into a song', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M9 7h14l-2 19H11z' fill='none' stroke='%23f5f5f7' stroke-width='2'/%3E%3Cpath d='M10 15h12l-1 11H11z' fill='%23ffcd80'/%3E%3C/svg%3E",
+  line: 'Tap some glasses, or record five seconds of anything. It comes back as fifteen seconds of music.',
+  start: 'Tap the glasses', card: 'shots/stretch.jpg',
+  facts: [['sound', 'Turn your sound on'], ['laptop', 'Best in Chrome on a laptop'], ['lock', 'Nothing is uploaded']],
+  theme: { sign: 'light', fw: .5, fonts: '',
+    vars: { bg: '#000', ink: '#f5f5f7', head: '-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif', body: '-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif', hw: 200, track: '-.045em', pop: '#ffcd80', popink: '#1c1c1e', r: '40px', band: '#ffcd80', bandink: '#1c1c1e', card: '#1c1c1e', cardink: '#f5f5f7', truth: '#ffcd80', truthink: '#1c1c1e', pr: '0px', br: '40px', focus: '50% 50%' },
+    css: 'h2{font-weight:250}.take .go,.end .go{background:#1c1c1e;color:#ffcd80}' },
+  idea: ['When does a noise become music?', 'Film studios have foley artists. They snap celery to make a broken bone. They know that every noise already has a voice hiding in it.', 'A thud has a low note. A clink has a high one. A squeak can be stretched until it sings.', 'Put those pieces on a steady beat, in one key, and your brain stops hearing a bottle. It hears a band.'],
+  guess: { type: 'picks', ask: 'The song will have a deep kick drum. Where does it come from?', truth: 1, picks: [['A real drum', '<ellipse cx="46" cy="20" rx="28" ry="9"/><path d="M18 20v30c0 5 12 10 28 10s28-5 28-10V20"/>'], ['Your noise, slowed right down', '<path d="M6 36c4-24 8 24 12 0s8 20 12 0c8-26 16 26 26 0s18 22 30 0"/>'], ['A library of sounds', '<path d="M16 12h12v48H16zM34 12h12v48H34zM52 14l12-3 12 47-12 3z"/>']], why: 'It’s your own noise, dropped in pitch until it thumps. Every sound in the song comes from your five seconds.' },
+  take: ['Anything on the table is a band.', 'You shouldn’t need lessons or an instrument to make something you want to play twice. So the only skill you need here is making a noise.'],
+  steps: [['Make a noise', 'Tap the glasses a few times. Or press Use your own noise and crush, tap, clap or say a word.'], ['Hear your song', 'Press Melody or Drums to hear one part alone. Remix gives you another tune from the same noise.'], ['Play it with your hands', 'Hold a palm up to the camera to move the sound, pinch to pull out a note, make a fist to chop it. A mouse works too.']],
+  know: [['camera', 'The camera is optional', 'It’s only for playing with your hands, and the picture never leaves your device.'], ['limit', 'Chrome on a laptop', 'That’s what it was made for. The hand part hasn’t been tried on many phones or webcams.'], ['heart', 'Keep it', 'Press Export WAV to save the song. It’s yours.']],
+  end: 'Now hit something.' };

@@ -1,0 +1,16 @@
+export default {
+  dir: 'docs',
+  name: 'Negotiation Gym', tag: 'practise bargaining before it’s real', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231540BF' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23C4202B' d='M16 0h16v32H16z'/%3E%3Cpath stroke='%23fff' stroke-width='2.5' d='M0 9h32M0 16h32M0 23h32'/%3E%3C/svg%3E",
+  line: 'Haggle over a bike, a flat or a salary with seven stubborn opponents. Then see what every move cost you.',
+  start: 'Pick a fight', card: 'shots/home.jpg',
+  facts: [['time', '5 minutes a match'], ['phone', 'Phone or laptop'], ['lock', 'No account']],
+  theme: { sign: 'light', fw: .47, preload: ['start/archivo.woff2'],
+    fonts: `@font-face{font-family:Archivo;src:url(start/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}`,
+    vars: { bg: '#1540bf', ink: '#fff', head: 'Archivo,sans-serif', body: 'Archivo,sans-serif', hw: 850, track: '-.03em', pop: '#f2b705', popink: '#0f1720', r: '4px', band: '#c4202b', bandink: '#fff', card: '#fff', cardink: '#0f1720', truth: '#c4202b', truthink: '#fff', pr: '0px', br: '4px', focus: '0% 20%' },
+    css: 'h1,h2{font-stretch:68%}' },
+  idea: ['What makes a deal good?', 'Not winning, and not being nice. A deal is good if it beats what you’d have if you walked away.', 'So before any talking, know your walk-away. It’s the one number that stops you signing something silly.', 'After that, trade. If you care about the price and they care about the date, meeting in the middle on both wastes money for everyone.'],
+  guess: { type: 'picks', ask: 'You have ₹1,000 to share with a stranger. If they refuse, you both get nothing. You offer ₹100. What do most people do?', truth: 1, picks: [['Take the free ₹100', '<circle cx="46" cy="36" r="26"/><path d="M34 42c6 10 18 10 24 0M36 28h.1M56 28h.1"/>'], ['Turn it down', '<circle cx="46" cy="36" r="26"/><path d="M34 48c6-10 18-10 24 0M36 28h.1M56 28h.1"/>']], why: 'Most turn it down, and lose ₹100 to make a point. Fairness has a price, and lesson 7 lets you find it.' },
+  take: ['You get better by losing cheaply.', 'In real life you get one try and never learn what the other side would have taken. Here you see their cards afterwards, and you can replay from any round.'],
+  steps: [['Learn one idea', 'Eight short lessons. Each has something to play with and a match to try it in.'], ['Make your offer', 'Drag the blue handle. The yellow bar shows what the deal is worth to you. You have eight rounds, and each one melts 4%.'], ['Read the scorecard', 'One column for every round. The striped part is what that move cost you. Tap it to try again.']],
+  know: [['heart', 'New to this?', 'Start with lesson 1. You don’t need to be loud or tough.'], ['limit', 'They bluff', 'You can ask a question each round. The answer may be a lie, just like outside.'], ['real', 'From real research', 'The seven opponents follow published bargaining studies. How stubborn they are was set by us.']],
+  end: 'They’re waiting for your offer.' };

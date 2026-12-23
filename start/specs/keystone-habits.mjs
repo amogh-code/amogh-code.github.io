@@ -1,0 +1,16 @@
+export default {
+  dir: 'docs',
+  name: 'Keystone', tag: 'how a habit learns to stand on its own', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e5a8c'/%3E%3Cpath d='M5 27V17a11 11 0 0 1 22 0v10h-6V17a5 5 0 0 0-10 0v10z' fill='%23fff'/%3E%3Cpath d='M13.6 4.5h4.8l-1 7.800h-2.800z' fill='%23e0a030'/%3E%3C/svg%3E",
+  line: 'An arch needs timber until the last stone goes in. A habit is built the same way. Come and pull the timber out.',
+  start: 'Pull out the timber', card: 'shots/timber.png',
+  facts: [['time', '30 minutes, or less'], ['phone', 'Phone or laptop'], ['lock', 'Not a tracker']],
+  theme: { sign: 'dark', fw: .56, preload: ['start/marcellus.woff2'],
+    fonts: `@font-face{font-family:Marcellus;src:url(start/marcellus.woff2) format("woff2");font-display:swap}@font-face{font-family:"Alegreya Sans";src:url(start/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Alegreya Sans";src:url(start/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:"Alegreya Sans";src:url(start/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}`,
+    vars: { bg: '#c3dcea', ink: '#12304a', weight: 500, bw: 700, head: 'Marcellus,serif', body: '"Alegreya Sans",sans-serif', hw: 400, track: '-.02em', pop: '#12304a', popink: '#fff', r: '3px', band: '#b8740f', bandink: '#fff', card: '#fff', cardink: '#12304a', truth: '#b8740f', truthink: '#fff', pr: '2px', br: '3px', focus: '75% 60%', focusp: '50% 85%' },
+    css: '.guess{border-radius:200px 200px 3px 3px / 60px 60px 3px 3px}body{font-size:1.09em}' },
+  idea: ['What is a habit, really?', 'Something you do before you’ve decided to. Your hand finds the light switch in the dark. Nobody was brave about it.', 'It forms when the same moment keeps leading to the same action. The moment does the remembering, so you don’t have to.', 'Until then you need support: a reminder, an easy start, a good place to hang it. That’s the timber.'],
+  guess: { type: 'bars', ask: 'People say a habit takes 21 days. What did a real study find was typical?', max: 120, start: 30, truth: 66, unit: ' days', ref: ['The saying', 21], mine: 'Your guess', real: 'Typical', why: 'About 66 days, and it ranged from 18 to 254. If yours feels slow, it’s probably normal.' },
+  take: ['You aren’t lazy. Your arch came down early.', 'So nothing here asks for willpower and nothing tracks you. You learn where habits fall over, practise on other people’s, and leave with one plan of your own.'],
+  steps: [['Pull the timber', 'Drag the wooden frame away and see what happens. Then earn the seven stones, one short game each.'], ['Find the hook', 'Where in the day should a new habit hang? Try a moment and see if it holds.'], ['Rescue six people', 'Meera can’t read before bed. Dev can’t keep running. Find the hidden reason before the engine does.']],
+  know: [['heart', 'One missed day is fine', 'It costs almost nothing. You can see that for yourself in the third game.'], ['limit', 'Made-up people', 'The casebook is practice, not proof. It hasn’t been tested in a real trial.'], ['limit', 'Not a treatment', 'It isn’t meant for addiction or illness. Those deserve a real person.']],
+  end: 'Go on, pull it.' };

@@ -1,0 +1,16 @@
+export default {
+  dir: 'docs',
+  name: 'Second Look', tag: 'take a painful thought apart', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1a3a'/%3E%3Crect x='6' y='9' width='20' height='7' fill='%23ffdd57'/%3E%3Crect x='6' y='21' width='13' height='2' fill='%23e6ebf1'/%3E%3C/svg%3E",
+  line: 'Some thoughts feel heavy and true. Pick one up, look underneath, and see what’s holding it there.',
+  start: 'Lift the thought', card: 'shots/lift.png',
+  facts: [['time', '15 minutes'], ['phone', 'Phone or laptop'], ['lock', 'Nothing leaves your device']],
+  theme: { sign: 'dark', fw: .56, preload: ['start/bricolage.woff2'],
+    fonts: `@font-face{font-family:Bricolage;src:url(start/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Atkinson;src:url(start/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}`,
+    vars: { bg: '#ffdd57', ink: '#2a1a3a', head: 'Bricolage,sans-serif', body: 'Atkinson,sans-serif', hw: 700, track: '-.035em', pop: '#2a1a3a', popink: '#fff', r: '10px', band: '#2a1a3a', bandink: '#fbfaf7', card: '#fbfaf7', cardink: '#2a1a3a', truth: '#7d62b3', truthink: '#fff', pr: '18px', br: '8px', focus: '50% 50%', focusp: '50% 30%' },
+    css: '.take .go,.end .go{background:#ffdd57;color:#2a1a3a}' },
+  idea: ['Is a thought a fact?', 'Your phone buzzes and nobody replies. “They’re angry with me.” It arrives so fast that it feels like something you saw.', 'But it’s a guess. Same silence, four different guesses, four different moods. The guess decides how the day goes.', 'This way of checking a thought comes from cognitive behavioural therapy, or CBT. It isn’t about thinking happy. It’s about thinking fair.'],
+  guess: { type: 'picks', ask: 'You’re scared to speak up, so you stay quiet for ten days. What does the worry do?', truth: 1, picks: [['It fades', '<path d="M12 16c20 0 30 40 68 40"/>'], ['It stays the same', '<path d="M12 36h68"/>'], ['It’s gone by day ten', '<path d="M12 16h36v42h32"/>']], why: 'It stays the same size. Avoiding it means it never gets proved wrong. The last picture lets you try both ways.' },
+  take: ['Weigh the reasons. Don’t count them.', 'Worry is good at making long lists. So we built a scale where a feeling weighs one and something that happened weighs three. Sometimes the thought turns out to be right, and then you plan instead.'],
+  steps: [['Play with six pictures', 'Start with a stranger’s thought, not yours. One moment and four ways to read it.'], ['Spot the traps', 'Twelve ways a mind bends things. Tap the one that fits, and see which words gave it away.'], ['Bring your own', 'When you’re ready, write down one thing that happened. It walks you through, one small question at a time.']],
+  know: [['heart', 'If you need someone now', 'In India call 14416, free, day or night. The red Get help now button is on every page.'], ['limit', 'It isn’t therapy', 'No clinician has reviewed it. It’s a place to learn and practise.'], ['lock', 'It’s private', 'What you write stays on this device. There’s no account.']],
+  end: 'It’s lighter than it looks.' };

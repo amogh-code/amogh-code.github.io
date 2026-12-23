@@ -1,0 +1,16 @@
+export default {
+  dir: 'docs',
+  name: 'Longhand', tag: 'put a ruler on your handwriting', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26a14 14 0 0 1 28 0z' fill='%239fd8ea' stroke='%2314202b' stroke-width='2'/%3E%3Cpath d='M16 26L24 10' stroke='%23e0147c' stroke-width='3'/%3E%3C/svg%3E",
+  line: 'Write a few lines or add a photo. See-through gauges measure your hand, and you decide what to believe.',
+  start: 'Put it on the table', card: 'shots/lean.png',
+  facts: [['time', '3 minutes'], ['camera', 'A photo of your writing'], ['lock', 'It stays on your device']],
+  theme: { sign: 'dark', fw: .68, preload: ['start/routed-gothic-wide.woff2'],
+    fonts: `@font-face{font-family:"Routed Gothic";src:url(start/routed-gothic.woff2) format("woff2");font-display:swap}@font-face{font-family:"Routed Gothic Wide";src:url(start/routed-gothic-wide.woff2) format("woff2");font-display:swap}`,
+    vars: { bg: '#edf3f6', ink: '#14202b', weight: 400, bw: 400, head: '"Routed Gothic Wide",sans-serif', body: '"Routed Gothic",sans-serif', hw: 400, track: '.01em', pop: '#14202b', popink: '#fff', r: '3px', band: '#ffd21f', bandink: '#14202b', card: '#fff', cardink: '#14202b', truth: '#e0147c', truthink: '#fff', pr: '3px', br: '3px', focus: '50% 50%', focusp: '50% 50%' },
+    css: 'body{font-size:1.06em}' },
+  idea: ['Can handwriting give you away?', 'It can say who you are. Your lean, your gaps and the height of your letters stay steady from page to page, like a walk.', 'Can it say what you’re like? For a hundred years, books have claimed so. A right lean means warm. Big gaps mean you need space.', 'Those are two very different questions. People mix them up all the time.'],
+  guess: { type: 'dots', ask: 'Researchers tested 119 things that handwriting is meant to reveal about a person. How many came true?', max: 119, rows: 7, start: 50, truth: 6, unit: ' of 119', why: 'Six. And five came out backwards. So enjoy what the books say about you, but don’t hire anyone with it.' },
+  take: ['Trust the ruler. Doubt the fortune teller.', 'The measuring is good and we show how good. The meaning comes from old books, so every claim is laid on a scale with your own ink as the only evidence.'],
+  steps: [['Show it a page', 'Add a photo, write on the sheet with a finger or mouse, or open one of the three sample pages.'], ['Lay a gauge on it', 'Lean, zones, gaps, loops. Tap one and it settles on your writing and reads it.'], ['Ask if it’s true', 'Tap any trait to see which strokes said so. Then see what science found.']],
+  know: [['lock', 'Your page is private', 'It’s read on this device and never sent anywhere.'], ['camera', 'For a good reading', 'Four lines or more, plain paper, daylight, and the camera held straight above.'], ['limit', 'English letters only', 'It can’t read other scripts yet, and it misses some dots and crosses.']],
+  end: 'Pick up a pen.' };
