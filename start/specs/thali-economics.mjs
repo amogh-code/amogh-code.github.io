@@ -1,0 +1,15 @@
+export default {
+  name: 'Stop the rain', tag: 'what the monsoon does to one dinner', icon: "icon.svg",
+  line: 'Paint a drought across India and watch the price of a plate of food climb, item by item.',
+  start: 'Dry the sky', card: 'shots/cover.jpg',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['real', 'Real prices']],
+  theme: { sign: 'light', preload: ['vendor/anek-latin-latin-wdth-normal.woff2'],
+    fonts: `@font-face{font-family:Anek;src:url(vendor/anek-latin-latin-wdth-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}@font-face{font-family:Anek;src:url(vendor/anek-latin-latin-ext-wdth-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+20A0-20C0,U+100-2BA}`,
+    vars: { bg: '#7d2517', ink: '#f6ead6', head: 'Anek,sans-serif', body: 'Anek,sans-serif', hw: 800, track: '-.03em', pop: '#f2b01e', popink: '#3c120d', r: '40px', band: '#f2b01e', bandink: '#3c120d', card: '#3c120d', cardink: '#f6ead6', truth: '#5cb6e4', truthink: '#3c120d', pr: '20px', br: '40px', focus: '0% 30%' },
+    css: 'h1,h2{font-stretch:125%}.take .go,.end .go{background:#3c120d;color:#f6ead6}' },
+  idea: ['How does a cloud reach your plate?', 'Most of India’s rain falls in four months. If it’s late or thin, dal and vegetables come up short, and the price follows.', 'It isn’t quick. A dry July can show up at dinner in October. And too much rain hurts onions as badly as too little.', 'The rest is fuel. Gas cooks the food and diesel carries it, so both are on your plate too.'],
+  guess: { type: 'picks', ask: 'One home-cooked plate. Which costs more, the rice or the flame that cooks it all?', truth: 1, picks: [['The rice', '<path d="M14 40h64c0 14-14 24-32 24S14 54 14 40zM22 40c2-16 14-24 24-24s22 8 24 24"/>'], ['The flame', '<path d="M46 6c4 14 20 20 20 38a20 20 0 0 1-40 0c0-8 5-12 8-18 3 5 5 7 7 8 1-10 1-18 5-28z"/>'], ['About the same', '<path d="M20 28h52M20 44h52"/>']], why: 'The flame. On the plate you’ll start with, rice is ₹3.20 and gas is ₹4.05. A gas price rise is a food price rise.' },
+  take: ['Weather is an ingredient.', 'So we put the sky, the fuel and the food on one table. Change the rain in one place and you can point at the exact bowl that got dearer.'],
+  steps: [['Paint the rain', 'Pick Bone dry or Flood and drag it over the map. The plate changes as you go. Then press Play 2026 for the real year.'], ['Fill the plate', 'Guess what costs the most, what a dry year does to dal, and when to wait before buying tomatoes.'], ['Beat the engine', 'Draw where the price goes next. Then see who was closer, you or the forecast.']],
+  know: [['real', 'Checked month by month', 'Our plate stays within 16 paise, on average, of the monthly price published by Crisil.'], ['limit', 'Forecasts are humble', 'Rain helps with dal and a little with tomato. It does not predict the whole plate, and we say so.'], ['limit', 'Some things are left out', 'Export bans, import duties and heat aren’t in it.']],
+  end: 'Dinner is ready. For now.' };

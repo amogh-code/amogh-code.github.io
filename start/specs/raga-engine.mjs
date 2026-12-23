@@ -1,0 +1,15 @@
+export default {
+  name: 'Raga Mahal', tag: 'a palace where every window is a note', icon: 'icon.svg',
+  line: 'Touch the sun and the palace sings you the raga of this hour. Then learn how it did that.',
+  start: 'Enter the palace', card: 'shots/concert.jpg',
+  facts: [['sound', 'Turn your sound on'], ['time', '2 minute concert'], ['phone', 'Phone or laptop']],
+  theme: { sign: 'light', preload: ['fonts/jaini-latin.woff2'],
+    fonts: `@font-face{font-family:Anek;src:url(fonts/anek.woff2) format("woff2");font-weight:400 800;font-display:swap}@font-face{font-family:Jaini;src:url(fonts/jaini-latin.woff2) format("woff2");font-display:swap}`,
+    vars: { bg: '#8c1830', ink: '#fff3e2', head: 'Jaini,serif', body: 'Anek,sans-serif', hw: 400, track: '0', pop: '#ffd23f', popink: '#3a0e22', r: '40px 40px 10px 10px', band: '#f6c433', bandink: '#3a0e22', card: '#ffefcb', cardink: '#3a0e22', truth: '#2b6e73', pr: '26px', br: '14px', focus: '60% 50%' },
+    css: '.take .go,.end .go{background:#3a0e22;color:#fff3e2}' },
+  idea: ['What is a raga?', 'Not a tune, and not just a scale. A raga is a set of notes plus the rules for moving between them.', 'Some notes you may only climb to. Some you must lean on. One phrase, played right, gives the whole thing away.', 'Each raga also has its own hour. Morning ones sound like waking up, and late ones like a lamp burning low.'],
+  guess: { type: 'picks', ask: 'Two ragas use exactly the same notes. What are they to each other?', truth: 2, picks: [['The same raga', '<circle cx="36" cy="36" r="22"/><circle cx="56" cy="36" r="22"/>'], ['Close cousins', '<circle cx="26" cy="36" r="18"/><circle cx="66" cy="36" r="18"/><path d="M44 36h4"/>'], ['They can be strangers', '<path d="M8 56l14-34 12 22 10-30"/><path d="M52 18c8 0 8 34 16 34s8-20 16-20"/>']], why: 'They can be strangers. Same notes, different paths and different resting places, so a different mood. The room called Two twins lets you hear it.' },
+  take: ['You can see a raga before you can hear one.', 'So we built it as a palace. Each window is a note. The bricked-up ones are forbidden. Watch where the singer goes, and the rules start to show.'],
+  steps: [['Touch the sun', 'A two minute concert is made on the spot. No two are the same. Follow the line as it climbs from window to window.'], ['Walk through twelve rooms', 'Start with finding the home note. Each room teaches one idea by ear, and the last is a concert from your own phrase.'], ['Build your own raga', 'Brick up windows, set the one-way notes, choose a king. Then press Hear it.']],
+  know: [['sound', 'Use headphones', 'The drone underneath is quiet, and everything leans on it.'], ['heart', 'You need no training', 'If you can hum, you can do this. Nothing asks you to read music.'], ['limit', 'It isn’t a guru', 'It knows the grammar of 28 ragas, not the poetry. No trained musician has reviewed it yet.']],
+  end: 'The sun is waiting.' };

@@ -1,0 +1,15 @@
+export default {
+  name: 'Election Engine', tag: 'same votes, another winner', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23fff' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
+  line: 'Take a real election. Keep every vote. Change only how they are counted, and watch the seats move.',
+  start: 'Count them again', card: 'shots/chamber.png',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['real', '7 real elections']],
+  theme: { sign: 'dark', fw: .66, preload: ['fonts/archivo.woff2'],
+    fonts: `@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}`,
+    vars: { bg: '#e3e6e8', ink: '#0d0f12', head: 'Archivo,sans-serif', body: 'Archivo,sans-serif', hw: 800, track: '-.035em', pop: '#0d0f12', popink: '#fff', r: '0px', band: '#ffd23c', bandink: '#0d0f12', card: '#fff', cardink: '#0d0f12', truth: '#7b3fb5', truthink: '#fff', frame: '2px solid #0d0f12', pr: '0px', br: '0px', edge: '2px solid #0d0f12' },
+    css: 'h1,h2{font-stretch:118%}' },
+  idea: ['Who decides an election?', 'The voters, of course. But so does the counting. Every country picks a rule for turning votes into seats.', 'India gives each seat to whoever comes first there, even with 30% of the vote. Germany shares seats out by party. Australia asks for a second choice.', 'Each rule is fair in one way and unfair in another. You rarely get to see the difference, because votes are only counted once.'],
+  guess: { type: 'picks', ask: 'France, 2024. Same votes, different rules. How many different parties could have come first?', truth: 2, picks: [['One', '<circle cx="46" cy="36" r="14"/>'], ['Two', '<circle cx="28" cy="36" r="14"/><circle cx="64" cy="36" r="14"/>'], ['Three', '<circle cx="16" cy="36" r="12"/><circle cx="46" cy="36" r="12"/><circle cx="76" cy="36" r="12"/>']], why: 'Three. Nobody changed their mind. Only the counting changed.' },
+  take: ['There is no perfect way to count.', 'That’s not an opinion. It was proved in 1951. So we don’t tell you which rule is best. We let you see what each one gives and what it takes away.'],
+  steps: [['Pick a country, mark a rule', 'Every seat gets up and walks to its new bench. The headline tells you who gained and who lost.'], ['Look at the map', 'One hexagon is one seat. See where the change really happens.'], ['Play ten small puzzles', 'Make the same ballots elect five different winners. Win with 40%. Draw the lines yourself.']],
+  know: [['real', 'Real results', 'India, the UK, Canada, Australia, France, Germany and New Zealand.'], ['limit', 'People would vote differently', 'With another rule, some would change their vote. We only change the counting.'], ['heart', 'It takes no side', 'No party is the hero here. Try it on the ones you like and the ones you don’t.']],
+  end: 'Go on, count again.' };

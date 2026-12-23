@@ -1,0 +1,14 @@
+export default {
+  name: 'Pandemic Room', tag: 'govern an outbreak you can’t see', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23223029'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c8372b'/%3E%3C/svg%3E",
+  line: 'A new virus has landed in India. You decide what closes and when. Your map is always a week behind.',
+  start: 'Take the chair', card: 'shots/room.jpg',
+  facts: [['time', '10 to 15 minutes'], ['laptop', 'Best on a laptop'], ['phone', 'Works on a phone']],
+  theme: { sign: 'light', fonts: '',
+    vars: { bg: '#243029', ink: '#f3ecdb', head: '"Helvetica Neue",Helvetica,Arial,sans-serif', body: '"Helvetica Neue",Helvetica,Arial,sans-serif', hw: 300, track: '-.045em', pop: '#c4362a', popink: '#fff', r: '4px', band: '#f3ecdb', bandink: '#1d231f', card: '#f3ecdb', cardink: '#1d231f', truth: '#c4362a', truthink: '#fff', pr: '6px', br: '4px', focus: '50% 50%', focusp: '50% 40%' },
+    css: 'h2{font-weight:300}h1 span:last-child{font-weight:700}' },
+  idea: ['Why is an outbreak so hard to govern?', 'Because you’re always late. People catch it, feel ill days later, get tested after that, and then the number reaches your desk.', 'By then the real outbreak is bigger, and it’s growing by doubling. Small numbers feel safe right up to the week they aren’t.', 'So every choice is made on old news. Wait to be sure and it’s too late. Act early and it looks like you overreacted.'],
+  guess: { type: 'bars', ask: 'One person is ill. Cases double every three days. How many after a month?', max: 1200, start: 60, truth: 1024, unit: ' people', mine: 'Your guess', real: 'Day 30', why: 'Ten doublings make 1,024. Ten more would be over a million. That’s why waiting a week costs so much.' },
+  take: ['You can’t stop the wave. You can choose when it lands.', 'Slowing it barely changes how many people catch it. It changes how many arrive on a day when there’s still a bed. That’s the thing to play for.'],
+  steps: [['Learn the instruments', 'Eight short shifts, one idea each. Drag the days and feel what doubling does. You can skip it.'], ['Run the room', 'Eight switches: masks, schools, travel and more. Three dials: testing, tracing, hospitals. Time runs, so pause to think.'], ['Hold on for the vaccine', 'Then the real curve is drawn next to the one you were shown, and five other plans are tried with exactly the same luck.']],
+  know: [['limit', 'Not a forecast', 'The viruses are invented. It teaches how outbreaks behave, not what will happen next.'], ['real', 'Checked against history', 'On India’s real first year it lands at 16% infected. Blood tests found 24%.'], ['heart', 'It may feel close', 'It shows deaths as numbers. If you lost someone, go gently, or skip this one.']],
+  end: 'Your chair is ready.' };

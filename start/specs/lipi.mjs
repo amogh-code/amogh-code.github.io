@@ -1,0 +1,15 @@
+export default {
+  name: 'Lipi', tag: 'one stone, seventy scripts', icon: 'icon.svg',
+  line: 'Tap a letter carved in 250 BCE and watch it grow into Hindi, Tamil, Thai and Tibetan.',
+  start: 'Tap a letter', card: 'shots/wheel.jpg',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['real', '44 letters, 71 scripts']],
+  theme: { sign: 'light', preload: ['fonts/anek-latin.woff2'],
+    fonts: `@font-face{font-family:Anek;src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}`,
+    vars: { bg: '#2b333f', ink: '#f3eee2', head: 'Anek,sans-serif', body: 'Anek,sans-serif', hw: 800, track: '-.03em', pop: '#e8a838', popink: '#1b222b', r: '40px', band: '#f3eee2', bandink: '#1b222b', card: '#1b222b', cardink: '#f3eee2', truth: '#e8a838', truthink: '#1b222b', pr: '10px', br: '40px', focus: '50% 50%', focusp: '50% 50%' },
+    css: 'h1,h2,.take h2{font-stretch:125%}body{background-image:radial-gradient(120% 70vh at 50% 0,#465264,transparent)}.take .go{background:#1b222b;color:#f3eee2}' },
+  idea: ['Where do our letters come from?', 'Around 250 BCE the emperor Ashoka had his words cut into rocks and pillars across India. The script is called Brahmi.', 'Then people copied it, for two thousand years. Palm leaf made some letters round. A pen held differently bent others.', 'Each place drifted its own way. That’s how one alphabet became dozens that can’t read each other.'],
+  guess: { type: 'picks', ask: 'The Hindi, Thai and Kannada letters for K look nothing alike. What did they all start as?', truth: 1, picks: [['A circle', '<circle cx="46" cy="36" r="24"/>'], ['A plus sign', '<path d="M46 10v52M20 36h52"/>'], ['A bird', '<path d="M12 40c14-20 26-14 34 0 8-14 20-20 34 0M46 40v14"/>']], why: 'A plain plus sign. Tap it on the wheel and you can follow each one back, bend by bend.' },
+  take: ['A script is a family, so draw the family.', 'We put the oldest letter in the middle and let time run outward like the rings of a tree. Nobody drew these as separate alphabets. They grew.'],
+  steps: [['Tap a letter', 'Time starts to run. Tap any script on the rim to follow that one letter all the way home.'], ['Crack the code', 'Read real carvings the way they were first deciphered, starting from one repeated word.'], ['Write your name', 'Type it and see it cut in Brahmi, then in sixteen scripts that came after.']],
+  know: [['real', 'Real letters', 'Coloured ones were really written. Grey ones are our drawing of the steps between.'], ['limit', 'Scholars still argue', 'Some branches and dates are not settled. The Sources page says which.'], ['phone', 'Turn it with a finger', 'Drag the wheel to spin it, on a phone or a laptop.']],
+  end: 'Start with K.' };

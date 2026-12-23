@@ -1,0 +1,16 @@
+export default {
+  heavy: true,
+  name: 'Reddy Anna Is Coming', tag: 'an auto, a city, five more minutes', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24V13q0-8 12-8t12 8v11z' fill='%23ffd21f'/%3E%3Cpath d='M4 17h24v7H4z' fill='%230b8f4d'/%3E%3Ccircle cx='9' cy='26' r='3'/%3E%3Ccircle cx='23' cy='26' r='3'/%3E%3C/svg%3E",
+  line: 'Drive an auto through the real Bengaluru. Reddy Anna is five minutes away. He has been since Tuesday.',
+  start: 'Honk to start', card: 'shots/cover.jpg',
+  facts: [['laptop', 'Best on a good laptop'], ['sound', 'Turn your sound on'], ['time', 'As long as the traffic']],
+  theme: { sign: 'light', fw: .5, preload: ['fonts/Anton-latin.woff2'],
+    fonts: `@font-face{font-family:Anton;src:url(fonts/Anton-latin.woff2) format("woff2");font-display:swap}@font-face{font-family:"Baloo Tamma 2";src:url(fonts/BalooTamma2-latin.woff2) format("woff2");font-weight:500 800;font-display:swap}`,
+    vars: { bg: '#0b6b3c', ink: '#fff3d0', weight: 500, bw: 700, head: 'Anton,sans-serif', body: '"Baloo Tamma 2",sans-serif', hw: 400, track: '0', pop: '#ffd21f', popink: '#120c08', r: '14px', edge: '4px solid #120c08', band: '#ffd21f', bandink: '#120c08', card: '#fff3d0', cardink: '#120c08', truth: '#e3122d', truthink: '#fff', frame: '4px solid #120c08', pr: '16px', br: '12px', focus: '45% 60%' },
+    css: 'h1,.take h2{text-transform:uppercase}h1{color:#ffd21f;text-shadow:.045em .045em 0 #e3122d}.take .go,.end .go{background:#e3122d;color:#fff}' },
+  idea: ['Who is Reddy Anna?', 'He’s everyone who has ever said “five minutes” from a sofa across town. Big sunglasses, bigger plans, always just about to arrive.', 'You drive the auto that has to find him. The potholes, the haggling and the flyover that leads to another flyover are all part of it.', 'It’s a joke about a city, made by someone who loves it.'],
+  guess: { type: 'bars', ask: 'It’s 6 pm. How fast does Bengaluru move?', max: 60, start: 40, truth: 13, unit: ' km/h', ref: ['An easy bicycle', 15], mine: 'Your guess', real: 'The city', why: '13 km/h on a typical evening. The bicycle wins.' },
+  take: ['A city is funniest when it’s real.', 'So the shapes are true. All 1.46 million buildings stand where they stand, with their real heights. Then we filled the streets with people who won’t use the meter.'],
+  steps: [['Drive', 'W A S D or the arrow keys, Space to brake, H for the horn. On a phone, use the buttons on screen. Squeeze through any gap you see.'], ['Haggle', 'Meter, a bit extra, double, or no. Press 1 to 4, or tap a card.'], ['Find Reddy Anna', 'Follow the round map. Press P for your phone, R for the radio, and T if you land somewhere silly.']],
+  know: [['laptop', 'It needs some muscle', 'A computer with a decent graphics chip runs it best. Older phones may struggle.'], ['real', 'The city is real', 'Roads, trees and buildings come from open maps. Shop names and paint are made up.'], ['heart', 'He is invented', 'Reddy Anna isn’t a real person, and every line was written for this game.']],
+  end: 'He says he’s nearly there.' };
