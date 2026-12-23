@@ -1,0 +1,15 @@
+export default {
+  name: 'Extinction Web', tag: 'take one out, watch what falls', icon: 'icon.svg',
+  line: 'Take one animal or plant out of a real place, and watch what goes hungry after it.',
+  start: 'Take one out', card: 'shots/collapse.jpg',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['real', 'Four real places']],
+  theme: { sign: 'dark', fw: .47, preload: ['fonts/fell-big.woff2'],
+    fonts: `@font-face{font-family:Fell;src:url(fonts/fell-rg.woff2) format("woff2");font-display:swap}@font-face{font-family:"Fell Big";font-style:italic;src:url(fonts/fell-big.woff2) format("woff2");font-display:swap}`,
+    vars: { bg: '#f4f6f4', ink: '#123a63', weight: 400, bw: 400, head: '"Fell Big",Fell,serif', body: 'Fell,Georgia,serif', hw: 400, track: '-.01em', pop: '#123a63', popink: '#f4f6f4', r: '2px', band: '#0b2a4c', bandink: '#edf5f6', card: '#123a63', cardink: '#edf5f6', truth: '#ecd98c', truthink: '#0b2a4c', focus: '0 40%', takesize: 'clamp(42px,6.6vw,112px)' },
+    css: 'h1,h2,h3,.take p:first-child,.read output,.steps button::before{font-style:italic}html{font-size:20px;line-height:1.42}.idea .text p,.guess .why{font-size:21px}@media(max-width:820px){html{font-size:19px}}' },
+  idea: ['What holds nature up?', 'Everything alive eats something, and most things get eaten. Draw a line for every meal in one marsh and you get a web.', 'Take one thing out and its eaters go hungry. Then their eaters do. Some losses do almost nothing. Others bring down half the web.', 'You can’t tell which is which by looking.'],
+  guess: { type: 'picks', ask: 'In the Everglades marsh, which loss makes more species disappear?', truth: 1, picks: [['The Florida panther', '<path d="M10 44c4-14 18-20 34-18l20-4 8-10 4 8 8 6-4 8-10 4-4 22h-7l-1-16-22 2-4 14h-7l1-16c-6 0-10 6-10 12"/>'], ['The green slime on the water', '<path d="M6 44q10-10 20 0t20 0 20 0 20 0M6 58q10-10 20 0t20 0 20 0 20 0"/><circle class="f" cx="26" cy="24" r="6"/><circle class="f" cx="44" cy="14" r="4"/><circle class="f" cx="58" cy="26" r="7"/><circle class="f" cx="40" cy="30" r="3"/>']], why: 'Lose the panther and no other species disappears. Lose the slime and 36 do, because it feeds the small things that feed everyone.' },
+  take: ['The famous animal is rarely the one holding it up.', 'We put panthers on posters. This shows the whole web at once, printed the way Victorians printed plants, so the small and slimy get the same space.'],
+  steps: [['Drag one off the sheet', 'Pick any species. Yellow means starving. A pale ghost means gone.'], ['Tap a ghost', 'It shows the chain of missing meals that ended it. Then put the first one back, and see who returns.'], ['Try the puzzles', 'Six of them, I to VI. In the last, you sink Florida Bay by taking out only three.']],
+  know: [['real', 'What is real', 'Ecologists weighed what lives in these four places and measured who eats how much of whom.'], ['limit', 'What it misses', 'How hunters keep others in check. It follows hunger well, and fear badly.'], ['laptop', 'Not sure?', 'Press How sure? and it runs the same loss up to 30 times with the settings shuffled.']],
+  end: 'Which one will you take?' };

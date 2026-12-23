@@ -1,0 +1,15 @@
+export default {
+  name: 'Panchang', tag: 'how the sky sets every festival', icon: 'img/icon.svg',
+  line: 'Drag the Moon around the Earth and watch it decide when Diwali falls.',
+  start: 'Drag the Moon', card: 'shots/diwali.jpg',
+  facts: [['time', '10 minutes'], ['phone', 'Phone or laptop'], ['real', 'The real sky']],
+  theme: { sign: 'light', preload: ['fonts/RozhaOne-latin.woff2'],
+    fonts: `@font-face{font-family:"Rozha One";src:url(fonts/RozhaOne-latin.woff2) format("woff2");font-display:swap}@font-face{font-family:"Anek Latin";src:url(fonts/AnekLatin-latin.woff2) format("woff2");font-weight:300 800;font-stretch:75% 125%;font-display:swap}`,
+    vars: { bg: '#141a47', ink: '#fff', head: '"Rozha One",serif', body: '"Anek Latin",sans-serif', hw: 400, track: '-.012em', pop: '#f7b718', popink: '#141a47', r: '40px', band: '#f7b718', bandink: '#161b4b', card: '#fff', cardink: '#161b4b', truth: '#e5432d', pr: '24px', br: '16px', focus: '78% 50%' },
+    css: '.take .go,.end .go{background:#161b4b;color:#fff}.hero .view{margin-block:0;border-radius:0}' },
+  idea: ['Why does Diwali keep moving?', 'Because it isn’t fixed to a date. It’s fixed to the sky. Diwali is the dark evening when the Moon catches up with the Sun in Tula, or Libra.', 'A panchang is the almanac that keeps track. It splits each trip of the Moon into 30 parts called tithis, and gives every festival its own part.', 'Priests have worked it out for centuries. Here you move the sky yourself.'],
+  guess: { type: 'dots', ask: 'Twelve full moons don’t quite fill a year. How many days short are they?', max: 40, rows: 4, start: 0, truth: 11, unit: ' days', glyph: '<path d="M10 1a9 9 0 1 0 0 18A9 9 0 0 1 10 1z"/><circle cx="10" cy="10" r="8.600" fill="none" stroke="currentColor" stroke-width="1"/>', why: 'About 11. Left alone, Diwali would slide through summer. So roughly every third year gets a whole extra month.' },
+  take: ['The calendar is a clock with two hands.', 'The Sun is one hand and the Moon is the other. Once you’ve dragged them yourself, leap months and clashing dates stop being strange.'],
+  steps: [['Drag the Moon', 'Or the Sun, or spin the Earth. Then press Find the next Diwali and watch the sky look for it.'], ['Guess the day', 'Two evenings could be the festival. Pick one, then see why the panchang chose the other. Or didn’t.'], ['Switch off the leap month', 'Watch Diwali and Holi drift out of their seasons, year after year.']],
+  know: [['real', 'How right is it?', 'It matches 435 of 440 official Indian holiday dates since 2015, and shows you the five it misses.'], ['limit', 'Your family may differ', 'Regions and temples follow different rules. This uses one common set.'], ['laptop', 'Keep scrolling', 'There’s more below the dial: one festival on two dates, and Jupiter calling the Kumbh Mela.']],
+  end: 'Go on, move the Moon.' };

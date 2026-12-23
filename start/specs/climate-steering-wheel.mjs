@@ -1,0 +1,15 @@
+export default {
+  name: 'Climate steering wheel', tag: 'bend the road to 2100', icon: 'icon.svg',
+  line: 'Turn the wheel and the road to the year 2100 bends. Left is cooler. Right is hotter.',
+  start: 'Take the wheel', card: 'shots/road.jpg',
+  facts: [['time', '5 to 15 minutes'], ['phone', 'Phone or laptop'], ['real', 'A published climate model']],
+  theme: { sign: 'dark', preload: ['fonts/overpass.woff2'],
+    fonts: `@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:300 900;font-display:swap}`,
+    vars: { bg: '#ffc61a', ink: '#14181b', head: 'Overpass,sans-serif', body: 'Overpass,sans-serif', hw: 850, track: '-.03em', pop: '#14181b', popink: '#fff', r: '12px', band: '#00694e', bandink: '#fff', card: '#fff', truth: '#c8102e', frame: '5px solid #14181b', pr: '22px', br: '12px', focus: '46% 50%' },
+    css: '.take,.end{border:6px solid #fff;outline:6px solid #00694e;outline-offset:-1px;border-radius:30px;margin:0 6px}.take .go,.end .go{background:#ffc61a;color:#14181b}.go{padding-top:.62em}' },
+  idea: ['Who is steering the climate?', 'Burning coal, oil and gas adds CO₂ to the air. It stays there for centuries and holds in heat.', 'So the heat follows everything we have ever burned, added up. Slowing down doesn’t cool the planet. It only makes it warm more slowly.', 'Ten decisions change how much more we add. They are the ten signs around the wheel.'],
+  guess: { type: 'picks', ask: 'The world closes its coal plants. What does the temperature do first?', truth: 1, picks: [['Cools at once', '<path d="M10 14c26 2 44 18 70 44M80 58l-4-17M80 58l-17-3"/>'], ['Warms a little', '<path d="M10 48c16-26 36-26 48-10l22 22"/>'], ['Nothing', '<path d="M10 36h70M80 36L68 26M80 36L68 46"/>']], why: 'It warms a little before it cools. Coal smoke also shades us, and the shade clears in weeks. The heat takes much longer.' },
+  take: ['A number like 2.8° means nothing until your hands are on it.', 'Climate reports give you graphs. We gave you a wheel, so you can feel how much one policy moves the road, and why no single one gets us to 2°.'],
+  steps: [['Turn the wheel', 'All ten policies move together. Or tap one blue sign to steer that policy alone.'], ['Press Drive', 'You travel to 2100. Spin the Earth and tap a place to see how much warmer it gets there.'], ['Take the lessons', 'Seven of them. Guess, watch the road answer, then park at 2° to earn your licence.']],
+  know: [['real', 'What is real', 'Every turn runs 841 versions of a published climate model. Press the rear-view mirror to see it checked against the IPCC.'], ['limit', 'What is missing', 'Countries, costs and tipping points. The policy half is our own and simple.'], ['laptop', 'No time?', 'Press Demo and it drives itself.']],
+  end: 'Hands on the wheel.' };
