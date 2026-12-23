@@ -127,8 +127,8 @@
         line: oneLine(repo, d, k), art: k && k.art,
       };
     }).sort((a, b) => at(a.section) - at(b.section) || b.wow - a.wow || a.i - b.i || (a.born < b.born ? 1 : -1))
-      .map(({ id, url, section, title, words, line, art }) => {
-        const near = dealt.slice(-3), next = art || ART.find(x => !near.includes(x) && !dealt.slice(-ART.length + 1).includes(x)) || ART.find(x => !near.includes(x));
+      .map(({ id, url, section, title, words, line, art }, i, all) => {
+        const near = [...dealt.slice(-3), ...all.slice(i + 1, i + 3).map(t => t.art)], next = art || ART.find(x => !near.includes(x) && !dealt.slice(-ART.length + 1).includes(x)) || ART.find(x => !near.includes(x));
         dealt.push(next);
         return { id, url, section, title, words, line, art: next };
       });
