@@ -61,7 +61,7 @@
       ['citizen-learning-trials', 'Citizen Learning Trials', 'Moth trials', 'Learn eight kinds of moth and find out how your own memory works.'],
     ] },
     { id: 'maths', name: 'Maths and science', short: 'Maths', who: 'For people who were told they’re bad at it.', guess: /\b(maths?|mathematics|proofs?|physics|chemistry|numbers?|geometry|algebra|experiments?|chips?|computers?|circuits?|quantum)\b/i, rows: [
-      ['proof-universe', 'Proof universe', 'Prove everything', 'Go from 2 + 2 = 4 to Gödel in 91 short puzzles.'],
+      ['proof-universe', 'Proof universe', 'Graspable maths', 'Pull, cut and turn your way from counting to unsolved maths, in one afternoon.'],
       ['science-sandbox', 'Science Sandbox', 'Living sentences', 'Write an experiment in plain words and it happens in a tray of sand.'],
       ['slide-stretch-turn', 'Slide, Stretch, Turn', 'Playable maths', 'Reach a famous proof in one afternoon, just by moving things.'],
     ] },
