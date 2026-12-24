@@ -1,0 +1,15 @@
+export default {
+  name: 'Arcadia', tag: 'keep 100 people alive on Mars', icon: 'icon.svg',
+  line: 'A hundred people live under the ground on Mars. Pull one plug and find out how long they last.',
+  start: 'Go down', card: 'shots/plug.jpg',
+  facts: [['time', '10 minutes'], ['phone', 'Phone or laptop'], ['heart', 'No science needed']],
+  theme: { sign: 'dark', fw: .66, preload: ['fonts/mona.woff2'],
+    fonts: `@font-face{font-family:Mona;src:url(fonts/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}`,
+    vars: { bg: '#dcecf2', ink: '#10303f', weight: 550, head: 'Mona,sans-serif', body: 'Mona,sans-serif', hw: 840, bw: 720, track: '-.045em', pop: '#10303f', popink: '#fff8ec', r: '26px', band: '#7a4327', bandink: '#fff3e4', card: '#c3dbe5', truth: '#1f6f9c', frame: '0 solid transparent', pr: '22px', br: '30px', focus: '50% 60%', takesize: 'clamp(36px,5.4vw,92px)' },
+    css: 'h1,h2{font-stretch:112%;line-height:.92}h3{line-height:1.05}' },
+  idea: ['What keeps you alive?', 'On Earth, the planet does it for you. It cleans the air, waters the food and carries your heat away.', 'On Mars there is no planet to help. Each of those jobs is a machine with a plug.', 'Air, water and food go round in circles between the people and the plants. Break a circle, and a clock starts.'],
+  guess: { type: 'bars', ask: 'The oxygen maker stops, and people last 35 days. How long if the machine that removes their breath stops?', max: 60, start: 45, truth: 15, unit: ' days', ref: ['No oxygen maker', 35], mine: 'No scrubber, your guess', real: 'No scrubber', why: '15 days. There is still plenty of oxygen, but the carbon dioxide they breathe out makes them pass out first.' },
+  take: ['Mars won’t kill you with cold. A broken pump will.', 'Films show heroes and storms. Staying alive is mostly plumbing, and noticing early.'],
+  how: 'What you do', steps: [['Pull a plug', 'Guess who goes first: the air, the water, the heat or the food. Then watch.'], ['Sit out a dust storm', 'The sun goes dark for months. Pick the day everyone starts eating less.'], ['Run it for 759 days', 'Things break. Send a team, sweep the panels, and get all 100 to the next ship.']],
+  know: [['real', 'What is real', 'The breathing, crops, sunlight and dust follow published NASA measurements. Every atom is counted.'], ['limit', 'What isn’t', 'Leaks, tank sizes and repair times are our estimates. Nobody gets ill, bored or angry.'], ['laptop', 'Just want to look?', 'Press Watch and the whole story plays in about a minute and a half.']],
+  end: 'Go down and pull one.' };
