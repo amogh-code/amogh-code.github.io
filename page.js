@@ -65,7 +65,7 @@
     if (key === shown) return;
     shown = key; list = next; groups = Repos.grouped(list); Me.know({ total: list.length, list });
     bar.replaceChildren(...[...groups, AZ].map(s => { const a = make('a', s.short || s.name); a.href = way(s); return a; }));
-    q.placeholder = innerWidth < 900 ? 'Search' : `Search ${list.length} projects`; q.setAttribute('aria-label', `Search all ${list.length} projects`);
+    q.placeholder = innerWidth < 1180 ? 'Search' : `Search ${list.length} projects`; q.setAttribute('aria-label', `Search all ${list.length} projects`);
     draw(); if (tab()) middle(tab(), 'instant');
   }
 

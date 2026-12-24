@@ -6,7 +6,7 @@
   const FEATURED = [['novum', 'fulgurite', 'unsaid', 'longhand'], ['reddy-anna-is-coming', 'miyog', 'theask']];
 
   // When the rows below were last checked against the repos. Anything pushed later is asked for its project.json.
-  const CHECKED = '2026-12-24T02:30:00Z';
+  const CHECKED = '2026-12-24T02:56:00Z';
 
   const SECTIONS = [
     { id: 'mind', slug: 'psychology', name: 'Psychology', who: 'For people who wonder why they just did that.', art: 'tangle', tags: 'brain behaviour behavior mental feelings bias habit', guess: /\b(psycholog\w*|mind|bias(es)?|habits?|attention|emotions?|anxiety|stress|thoughts?|decisions?|procrastinat\w*|confidence|therapy)\b/i, rows: [
@@ -53,6 +53,7 @@
     ] },
     { id: 'earth', slug: 'earth', name: 'Earth and life', who: 'For people who want to push nature and see what gives.', art: 'needles', tags: 'nature climate animals biology water', guess: /\b(climate|weather|monsoon|rain|ocean|cells?|species|animals?|evolution|ecosystem|food web|forest|biology|geology|body)\b/i, rows: [
       ['cell-city', 'Cell city', 'Living town', 'One of your cells, running as a town you can walk into. Cut its power.'],
+      ['evolution-arena', 'Evolution Arena', 'Accidental athletes', 'Wake eight random bodies on a racetrack and watch their descendants learn to run.'],
       ['monsoon-machine', 'Monsoon machine', 'Moving rain', 'Paint heat onto the ocean and watch India’s rain move.'],
       ['ocean-drift', 'Ocean Drift', 'Bottle voyages', 'Drop a bottle anywhere in the sea and real currents carry it.'],
       ['climate-steering-wheel', 'Climate steering wheel', 'Climate wheel', 'Steer the world’s climate policies and see where the road is in 2100.'],
@@ -60,7 +61,9 @@
     ] },
     { id: 'space', slug: 'space', name: 'Space', who: 'For people who look up.', art: 'slices', tags: 'sky planets stars astronomy', guess: /\b(space|planets?|exoplanets?|stars?|satellites?|asteroids?|orbits?|moon|mars|saturn|universe|telescope|galax(y|ies)|rockets?)\b/i, rows: [
       ['mission-architect', 'Mission Architect', 'Planetary slingshots', 'Plan a real trip to Saturn by stealing speed from other planets.'],
+      ['arcadia', 'Arcadia', 'Mars colony', 'Unplug one machine in a buried Mars town and see how long 100 people last.'],
       ['exoplanet-hunter', 'Exoplanet hunter', 'Planet finder', 'Find real planets in real starlight by hand, then search 207,617 stars live.'],
+      ['universe-tuner', 'Universe Tuner', 'Tuned universes', 'Turn gravity and seven other numbers of nature, and see if stars still form.'],
       ['near-miss', 'Near Miss', 'Dodge asteroids', 'Find an asteroid, work out if it will hit, and push it away.'],
       ['sky-tonight', 'Sky tonight', 'Satellites overhead', 'See every satellite above you right now, on the sky you would really see.'],
       ['panchang', 'Panchang', 'Sky calendar', 'Drag the Moon and watch it decide when Diwali falls.'],
@@ -81,6 +84,7 @@
     ] },
     { id: 'sound', slug: 'music', name: 'Music, talk and history', short: 'Music', who: 'For people who’d rather listen.', art: 'strings', tags: 'audio song voice language history', guess: /\b(music|songs?|sounds?|ragas?|voice|speech|languages?|words?|histor(y|ic|ical)|stor(y|ies)|art|films?|poetry)\b/i, rows: [
       ['raga-engine', 'Raga Mahal', 'Singing palace', 'A palace where every window is a note and every raga has its rules.'],
+      ['language-time-machine', 'Language time machine', 'Word ribbons', 'Pull a word through 2,000 years and watch its sounds bend, split and vanish.'],
       ['time-machine-history', 'Time Machine History', 'Witness switchboard', 'Plug a cord into one of 30 people from the past and ask them anything.'],
       ['foley', 'Foley', 'Noise orchestra', 'Record any sound and get 15 seconds of music made only from it.', 'strings'],
       ['livestage', 'LiveStage', 'Living chalkboard', 'Talk, and the board draws what you say in chalk.', 'doodles'],

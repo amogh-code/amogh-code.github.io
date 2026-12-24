@@ -27,7 +27,7 @@ footer a{text-underline-offset:.2em;text-decoration-thickness:2px;white-space:no
 .small{grid-template-columns:repeat(4,1fr);gap:1.6rem 1.5rem}
 .featured .small{grid-template-columns:repeat(3,1fr)}
 article{position:relative;min-width:0}
-.say{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;align-items:baseline;margin-top:.55rem}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .75rem;align-items:baseline;margin-top:.55rem}
 .say h3{font-size:1.3rem;line-height:1.1;letter-spacing:-.03em}
 .say p{grid-column:1/-1;grid-row:2;font-weight:500;font-size:1.05rem;line-height:1.28;text-wrap:pretty}
 .say>a{font-weight:500;font-size:1rem;text-underline-offset:.2em}
@@ -86,6 +86,7 @@ body:not(.about){display:grid;grid-template-columns:17.5rem minmax(0,1fr) auto;g
 .hero>:not(:first-child) .art{border-radius:14px}.hero>:not(:first-child) h3{font-size:1.15rem}.hero>:not(:first-child) p{font-size:1rem}
 .names{columns:3;column-gap:2.25rem}
 }
+@media (min-width:900px) and (max-width:1179px){body:not(.about){grid-template-columns:15.5rem minmax(0,1fr) auto}#side{padding-left:1.3rem}#find{width:13rem}.head,#said{padding-left:0;margin-left:2.75rem}#said,#found,#page{margin-left:2.75rem}.featured{grid-template-columns:1fr;gap:1.6rem}.featured .small{grid-template-columns:repeat(3,1fr)}.small,.topic .small{grid-template-columns:repeat(3,1fr)}.faces{zoom:.88}#side footer{font-size:.85rem}#side footer a{margin-right:.5rem}.names{columns:2}.topic,.featured{max-width:none}}
 @media (min-width:1700px){.names{columns:4}}
 .about>nav{padding:1.75rem 1.5rem;text-align:center}.about>nav a+a{margin-left:1.25rem}
 #story{width:min(1040px,100% - 3rem);margin:0 auto;min-height:70vh;padding-bottom:9rem}
