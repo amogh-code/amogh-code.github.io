@@ -1,7 +1,7 @@
 // The small pixel person who lives on this page: swings along the topics, hides behind projects and talks too much.
 (function () {
   const C = window.CAST, L = window.LINES, calm = matchMedia('(prefers-reduced-motion: reduce)'), SHEET = new URL('me.png', document.currentScript.src).href;
-  const NAMES = ['me', 'spy', 'boss', 'okay', 'school', 'think', 'clean'], POSE = { me: 'peek' }, REACH = { me: 34, spy: 48, boss: 46, okay: 50, school: 56, clean: 54 };
+  const NAMES = ['me', 'spy', 'boss', 'okay', 'school', 'think', 'clean', 'awake'], POSE = { me: 'peek' }, REACH = { me: 34, spy: 48, boss: 46, okay: 50, school: 56, clean: 54 };
   const $ = id => document.getElementById(id), rnd = (a, b) => a + Math.random() * (b - a), any = a => a[Math.floor(Math.random() * a.length)], clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rad = Math.PI / 180;
   const make = (cls, tag = 'div') => { const e = document.createElement(tag); e.className = cls; return e; };
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } } };
@@ -16,7 +16,7 @@
     const f = { el, skin, who, x: 0, y: 0, sx: 1, sy: 1, r: 0, flip: 1, name: '' };
     f.show = n => { if (n === f.name && f.p === P) return f; f.name = n; f.p = P; const [x, y, w, h, ax, ay] = C[n]; f.w = w; f.h = h; f.ax = ax; f.ay = ay;
       skin.style.cssText = `width:${w * P}px;height:${h * P}px;margin:${-ay * P}px 0 0 ${-ax * P}px;transform-origin:${ax * P}px ${ay * P}px;background:url(${SHEET}) ${-x * P}px ${-y * P}px/${C.size[0] * P}px auto;image-rendering:pixelated`; return f; };
-    f.draw = () => { el.style.transform = `translate(${f.x}px,${f.y}px)`; skin.style.transform = `rotate(${f.r}deg) scale(${f.flip * f.sx},${f.sy})`; return f; };
+    f.draw = () => { if (f.mate) Object.assign(f.mate, { x: f.x + f.mate.dx, y: f.y + f.mate.dy }).draw(); el.style.transform = `translate(${f.x}px,${f.y}px)`; skin.style.transform = `rotate(${f.r}deg) scale(${f.flip * f.sx},${f.sy})`; return f; };
     f.to = h => { h.append(el); return f; };
     skin.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { e.preventDefault(); tapped(f); } });
     skin.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (e.pointerType !== 'mouse') tapped(f); });
@@ -74,9 +74,10 @@
   const said = new Map(), began = Date.now();
   function line(from) {
     const secs = Math.round((Date.now() - began) / 1000), seen = [...document.querySelectorAll('main .art')].filter(e => e.offsetWidth && e.getBoundingClientRect().bottom < 0).length;
-    const time = secs < 90 ? `${secs} seconds` : `${Math.round(secs / 60)} minutes`, fits = s => !(s.includes('{seen}') && seen < 3) && !(s.includes('{time}') && secs < 25) && !(s.includes('mouse') && pointer.hand !== 'mouse');
+    const hour = new Date().getHours(), late = hour > 21 || hour < 5, clock = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const time = secs < 90 ? `${secs} seconds` : `${Math.round(secs / 60)} minutes`, fits = s => !(s.includes('{seen}') && seen < 3) && !(s.includes('{time}') && secs < 25) && !(s.includes('{clock}') && !late) && !(s.includes('mouse') && pointer.hand !== 'mouse');
     const pool = from.filter(fits), least = Math.min(...pool.map(s => said.get(s) || 0)), s = any(pool.filter(s => (said.get(s) || 0) === least)); said.set(s, least + 1);
-    return s.replace('{total}', facts.total).replace('{seen}', seen).replace('{time}', time).replace('{hand}', pointer.hand);
+    return s.replace('{total}', facts.total).replace('{seen}', seen).replace('{time}', time).replace('{clock}', clock).replace('{hand}', pointer.hand);
   }
   // A bubble goes beside his head, wherever it covers the least writing.
   function say(host, text, f, link) {
@@ -163,6 +164,7 @@
   let deck = ['spy', 'me'];
   const deal = () => { if (!deck.length) deck = [...NAMES].sort(() => Math.random() - .5); return deck.shift(); };
   function act(t, who) {
+    if (who === 'awake') return rise(t, who);
     if (who === 'think') { const s = spot(58, 64); return s && s.rows > 60 ? sit(t, s) : null; }
     const s = spot(who === 'school' ? 74 : who === 'me' ? 44 : C[who][2] + 2, REACH[who]); return s && hide(t, who, s);
   }
@@ -215,7 +217,7 @@
     await t.over(.5, k => { f.r = -f.flip * 9 * k * k; }); w.w.classList.remove('over'); f.to(w.clip); await t.over(.4, k => { f.r = -f.flip * (9 + 60 * k); f.y = seat + k * k * 150 * P; }); thump(s.box, 4);
   }
   async function rise(t, who, text) { // from the bottom of the window
-    const f = now = figure(low, who).show(who === 'me' ? 'stand' : who), full = who === 'me' ? 66 : who === 'think' ? 98 : REACH[who] + 14, y = v => (f.ay - v) * P; f.x = 0; f.y = y(0);
+    const f = now = figure(low, who).show(who === 'me' ? 'stand' : who), full = who === 'me' ? 66 : who === 'think' ? 98 : who === 'awake' ? 104 : REACH[who] + 14, y = v => (f.ay - v) * P; f.x = 0; f.y = y(0); if (who === 'awake') { f.x = -28 * P; f.mate = figure(low, who).show('wall'); f.mate.dx = 50 * P; f.mate.dy = 0; } // he leans on the wall he corrected
     await t.over(.34, k => { f.y = y(full * back(k)); }); const ms = say(low, text || line(words(who)), f); await t.over(ms / 1000 + .5, k => { f.r = 2 * Math.sin(k * 12) * (1 - k); }); hush(low); await t.over(.2, k => { f.y = y(full * (1 - k * k)); });
   }
 
@@ -232,8 +234,8 @@
 
   }
   async function party(t) {
-    clean(); const gap = Math.min(64 * P, innerWidth / 7.4), all = NAMES.map((n, i) => { const f = figure(low, n).show(n === 'me' ? 'stand' : n); f.x = (i - 3) * gap; f.y = 130 * P; return f; }); now = all[3]; let s = 0, told = false;
-    while (s < 5.2) { s += await t.tick(); all.forEach((f, i) => { const k = clamp((s - i * .09) * 3, 0, 1), e = clamp((s - 4.6) * 2.6, 0, 1); f.y = (f.ay - 62 * back(k) * (1 - e)) * P - Math.abs(Math.sin(s * 6 + i * .7)) * 9 * P * (k === 1); f.draw(); }); if (!told && s > 1) { told = true; say(low, L.party, all[3]); } if (s > 4.5) hush(low); }
+    clean(); const gap = Math.min(64 * P, innerWidth / (NAMES.length + .4)), all = NAMES.map((n, i) => { const f = figure(low, n).show(n === 'me' ? 'stand' : n); f.x = (i - (NAMES.length - 1) / 2) * gap; f.y = 130 * P; return f; }); now = all[4]; let s = 0, told = false;
+    while (s < 5.2) { s += await t.tick(); all.forEach((f, i) => { const k = clamp((s - i * .09) * 3, 0, 1), e = clamp((s - 4.6) * 2.6, 0, 1); f.y = (f.ay - 62 * back(k) * (1 - e)) * P - Math.abs(Math.sin(s * 6 + i * .7)) * 9 * P * (k === 1); f.draw(); }); if (!told && s > 1) { told = true; say(low, L.party, all[4]); } if (s > 4.5) hush(low); }
   }
 
   /* the row of faces in the footer */
@@ -241,11 +243,11 @@
     const box = $('caught'); if (!box) return; const n = caught.size;
     if (!box.children.length) {
       const row = make('faces'), p = make('tally', 'p'), b = $('hide'); b.hidden = false;
-      for (const who of NAMES) { const f = make('face', 'button'), [x, y, w] = C[who === 'me' ? 'stand' : who], c = C.faces[who]; f.type = 'button'; f.dataset.who = who; const i = make(''); i.style.cssText = `background:url(${SHEET}) ${16 - x - c[0]}px ${14 - y - c[1]}px/${C.size[0]}px auto;image-rendering:pixelated`; f.append(i); f.addEventListener('click', () => { if (caught.has(who) && !hidden) play(t => rise(t, who)); }); row.append(f); }
+      for (const who of NAMES) { const f = make('face', 'button'), [x, y, w] = C[who === 'me' ? 'stand' : who], c = C.faces[who]; f.type = 'button'; f.dataset.who = who; const i = make(''); i.style.cssText = `background:url(${SHEET}) ${15 - x - c[0]}px ${14 - y - c[1]}px/${C.size[0]}px auto;image-rendering:pixelated`; f.append(i); f.addEventListener('click', () => { if (caught.has(who) && !hidden) play(t => rise(t, who)); }); row.append(f); }
       b.addEventListener('click', () => { hidden = !hidden; store.set('me-off', hidden ? '1' : '0'); ++run; clean(); holding = null; faces(); if (!hidden) play(t => rise(t, 'me', 'I’m back.')); }); box.append(row, p);
     }
     box.querySelectorAll('.face').forEach(f => { const on = caught.has(f.dataset.who); f.classList.toggle('on', on); f.disabled = !on; f.setAttribute('aria-label', on ? 'Call this one back' : 'Not caught yet'); if (f.dataset.who === fresh) thump(f, -8); });
-    box.querySelector('.tally').textContent = n === NAMES.length ? 'You caught all seven of me.' : n ? `${n} of 7 of me caught.` : 'Seven of me live here. Catch me.';
+    box.querySelector('.tally').textContent = n === NAMES.length ? 'You caught all eight of me.' : n ? `${n} of 8 of me caught.` : 'Eight of me live here. Catch me.';
     $('hide').textContent = hidden ? 'Show me' : 'Hide me';
   }
 

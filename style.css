@@ -173,12 +173,12 @@ body:not(.about){display:flex;flex-direction:column}
 @keyframes pop{from{scale:.5;opacity:0}}
 #caught{margin-bottom:.25rem}
 .faces{display:flex;margin-left:-4px}
-.face{width:32px;height:28px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer}
-.face div{width:32px;height:28px;filter:brightness(0);opacity:.2}
+.face{width:30px;height:28px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer}
+.face div{width:30px;height:28px;filter:brightness(0);opacity:.2}
 .face.on div{filter:none;opacity:1}
 .face:disabled{cursor:default}
 .tally{margin:.35rem 0 .1rem}
 #hide{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 #side button:focus-visible{outline:3px solid #000;outline-offset:3px}
-@media (max-width:899px){.faces{justify-content:center;gap:.5rem;margin:0}#caught{margin-bottom:.8rem}}
+@media (max-width:899px){.faces{justify-content:center;gap:.4rem;margin:0}#caught{margin-bottom:.8rem}}
 @media (min-width:900px) and (max-height:690px){.tally{display:none}}

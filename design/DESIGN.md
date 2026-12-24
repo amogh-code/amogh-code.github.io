@@ -7,7 +7,7 @@ See it and play with it: https://amogh-code.github.io/design/
 ## The five marks
 
 1. **The dot.** Solid `#FF5A1F`, 26 px wide, 18 px from the bottom and left edges. It can be grabbed and thrown. It bounces and comes home. No glow, gradient or highlight.
-2. **The name.** Beside the dot: "Built by Amogh Sai Krishnan" and the link "All my cool projects" to https://amogh-code.github.io/
+2. **The name.** Beside the dot: a small white door, "All my cool projects", to https://amogh-code.github.io/ with a pixel Amogh who looks over it, and "Built by Amogh Sai Krishnan" under it
 3. **One big sentence.** Inside the project, the first screen is one sentence that invites a touch: "Pull the moon." "Flip a switch." The thing it names is right there and works.
 4. **Weight.** Whatever you touch lags, overshoots and settles. Heavy things are slower.
 5. **The ending.** "Now you know:" and three plain lines.

@@ -84,6 +84,9 @@
 
   // ---------- the dot and the credit ----------
 
+  // The small pixel person behind the door to All my cool projects: eyes open, eyes shut, talking.
+  const ME = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI0AAAAkCAMAAACDk0mxAAAAeFBMVEUAAAAhIB0PDRPkonb///8XFhTXjGKdPCq9ZkczLyyOYkhiST2y0Kk2SGB0mnuKtpKhxKBCV3EoOFBcEiMbJzxSaoVKYX1bco68qKFogJwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACh3GQSAAAAKHRSTlMA/////////////////////////////////wAAAAAAAAAAAAAAAAAAuBbp4gAAAmBJREFUeNrF1w17ojAMAGABW9rUlm/c/f8/eknaIjep+NyZW6ZD2Js8IVQnl8tTXLe4vBOSHFW9xXmGKGesclRnGcK8ritkOWLGz/FkVeKUW06Q59bSI+bEeapSgixHz9ZWu2Fi+6UEaa6YU+wvbiFBllPz1c7bk/5lOfsYzNNUiwnSXOX3H29szFFxzT0lyPLk0wdTPAkblz4VKJSX4uQfsSVUjnf+N995CwAIwWpXVdqp0igFefQ0NttoAN00oDVl6apcXoyz5zUGhqboMIPn6A6vqzCPHn8sQg3OGdzgbw2HvQvz7dICjRIQojf4CtRPcPIOKvQG8F89zVI73E5nPIbmR9NMn6lO3phJ4fL6WiuneaTK3tpy+cgdB5fHOOXvVafPbtCATwwqTufqXFMunzhwEKftKX+vOic0eqL1pZnzCWh40b0gpwTXcN9xJRjOghfdS/L4XdFkns7h1Sz/nuesQ57ubvB7tGp16v3ri9o3if9x//PPvDEYzTHnO4trbj8maNO26E1sfhMf4qmbQ17XbcvH0eNdRq6P55om+RCf4vvr9I23RmuTEq716luTVv3GH0KY4x4vrZyw+nmapgimQyHL0+zS3nD3Ew4On856/yRk+ffkeV0611JA14/jWNONfKn8xzlftryk8E+z94MfKSPcvP+1eFztOyHMczvM6zqEYViGYXAGm1+GeVzXgG+/LMQ5rSL6sMC9OnRd3wU/+/sIXcAX88JH0EchzuOaprdbHfobRh/m8e5D34dhXNKRlr8d5fKC/OEjv906Pyxj6HB77+KRPhyUl+C/ATBoS5u3mPNJAAAAAElFTkSuQmCC', MW = 47, MH = 36;
+
   const host = document.createElement('div');
   host.id = 'amogh-signature';
   host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:block';
@@ -98,16 +101,44 @@
     .dot:active{cursor:grabbing}
     .ring .dot{box-shadow:0 0 0 2px var(--ink)}
     .credit{${right ? 'right' : 'left'}:calc(${EDGE + R * 2 + 10}px + env(safe-area-inset-${right ? 'right' : 'left'}, 0px));bottom:calc(${EDGE + R}px + env(safe-area-inset-bottom, 0px));transform:translateY(50%);text-align:${right ? 'right' : 'left'};font:600 13px/1.3 AmoghSign,system-ui,sans-serif;color:var(--ink);white-space:nowrap;pointer-events:auto;transition:opacity .18s,visibility .18s}
-    .plate .credit{background:var(--paper);padding:5px 10px;border-radius:9px;margin-${right ? 'right' : 'left'}:-4px}
+    .by{display:inline-block}
+    .plate .by{background:var(--paper);padding:2px 7px;border-radius:7px;margin:0 -4px}
+    .plate .guide{background:var(--paper);padding:3px 7px;border-radius:7px}
     .credit a{color:inherit;text-underline-offset:.18em}
+    .way{position:relative;display:inline-block;margin-bottom:5px}
+    .credit .door{position:relative;z-index:1;display:block;padding:4px 10px 5px;border:2px solid #000;border-radius:9px;background:#fff;color:#000;font-weight:700;letter-spacing:-.01em;text-decoration:none;box-shadow:0 0 0 1.5px #fff;transition:transform .09s linear,box-shadow .09s linear;-webkit-tap-highlight-color:transparent}
+    .door i{display:inline-block;width:.56em;height:.56em;margin:0 .03em;border-radius:50%;background:${ORANGE}}
+    .door:active{transform:none!important}
+    .who{position:absolute;${right ? 'left' : 'right'}:8px;bottom:100%;width:${MW}px;height:${MH + 4}px;margin-bottom:-4px;overflow:hidden;pointer-events:none}
+    .who b{position:absolute;left:0;top:4px;width:${MW}px;height:${MH}px;background:url(${ME}) 0 0;image-rendering:pixelated;transform:translateY(${MH}px);transition:transform .16s ease-in}
+    .who.up b{transform:none;transition:transform .34s cubic-bezier(.3,1.5,.5,1)}
+    .who.half:not(.up) b{transform:translateY(${MH - 27}px);transition:transform .4s cubic-bezier(.3,1.2,.5,1)}
+    @media (hover:hover){.door:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px #fff,0 4px 0 1px #000}}
+    @media (prefers-reduced-motion:reduce){.who b,.who.up b,.who.half b,.door{transition:none!important}}
     .tucked .credit:not(:focus-within){opacity:0;visibility:hidden}
     .tucked.peek .credit{opacity:1;visibility:visible}
     :focus{outline:none}
     :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
     .dot:focus-visible{border-radius:50%}
     @media print{:host{display:none!important}}
-  </style><div class="box"><i class="spot"></i>${opts.credit === 'off' ? '' : `<div class="credit">Built by Amogh Sai Krishnan<br><a href="${HOME}" target="_top">All my cool projects</a>${playing ? ' &nbsp;<a href="./" target="_top">Guide</a>' : ''}</div>`}<button class="dot" type="button" aria-label="Throw the orange dot"></button></div>`;
+  </style><div class="box"><i class="spot"></i>${opts.credit === 'off' ? '' : `<div class="credit"><span class="way"><span class="who"><b></b></span><a class="door" href="${HOME}" target="_top" aria-label="All my cool projects">All my c<i></i>ol projects</a></span>${playing ? ' &nbsp;<a class="guide" href="./" target="_top">Guide</a>' : ''}<br><span class="by">Built by Amogh Sai Krishnan</span></div>`}<button class="dot" type="button" aria-label="Throw the orange dot"></button></div>`;
   const box = root.querySelector('.box'), dot = root.querySelector('.dot'), spot = root.querySelector('.spot'), credit = root.querySelector('.credit');
+
+  // He looks over the door when you come near it, and once in a while on his own. Never during play.
+  const door = root.querySelector('.door'), who = root.querySelector('.who');
+  if (door) {
+    const face = n => { who.firstChild.style.backgroundPosition = `${-n * MW}px 0`; }; let timer = 0;
+    const talk = n => { clearTimeout(timer); face(n % 2 ? 2 : 0); if (n) timer = setTimeout(talk, 130, n - 1); };
+    const up = () => { who.classList.add('up'); talk(6); }, down = () => { who.classList.remove('up', 'half'); clearTimeout(timer); };
+    door.addEventListener('pointerenter', up); door.addEventListener('focus', up); door.addEventListener('pointerdown', up); door.addEventListener('pointerleave', down); door.addEventListener('blur', down);
+    const glance = () => {
+      if (!playing && !document.hidden && !box.classList.contains('tucked') && !who.classList.contains('up')) {
+        who.classList.add('half'); setTimeout(face, 900, 1); setTimeout(face, 1020, 0); setTimeout(() => { if (!who.classList.contains('up')) down(); }, 2200);
+      }
+      setTimeout(glance, 24000 + Math.random() * 20000);
+    };
+    if (!calm.matches) setTimeout(glance, 2600);
+  }
 
   // Reads what is behind the credit, so the text can always be read.
   const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

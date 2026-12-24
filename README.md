@@ -70,8 +70,9 @@ Topics work too: `in-sound` and `wow-2`. With neither, the description decides, 
 | File | Job |
 | --- | --- |
 | `sections.js` | What is featured, the topics, who each is for, and the order. Move a row to move a project |
-| `page.js` | The front page and the topic pages |
-| `in/`, `make-pages.mjs` | One small page per topic. After adding or renaming a topic, run `node make-pages.mjs` |
+| `page.js` | The front page, the topic pages and A to Z. Moving between them never reloads |
+| `me/` | The small pixel person: `me.js` moves it, `lines.js` holds the jokes, `me.png` the drawings and `cast.js` where each one sits |
+| `index.html`, `a-to-z/`, `in/` | Written by `make-pages.mjs`. After changing a topic or the page frame, run `node make-pages.mjs` |
 | `find.js` | Search over every project. Forgives a typo |
 | `repos.js` | Which repos appear, their words and line, and where a new one lands |
 | `data.js` | Fetches the repo list, `project.json` and README, and remembers them in the browser |
