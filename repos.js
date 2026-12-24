@@ -86,7 +86,7 @@
   }
 
   const first = text => (text.match(/^.*?[.!?](?=\s+["“‘(]?\p{Lu}|\s*$)/u) || [text])[0].trim();
-  const same = (a, b) => a.trim().toLowerCase() === b.toLowerCase(); // two words that only repeat the name say nothing new
+  const bare = s => s.trim().toLowerCase().replace(/^the /, ''), same = (a, b) => bare(a) === bare(b); // two words that only repeat the name say nothing new
   const text = v => (typeof v === 'string' && v.trim() && !CREDIT.test(v) ? v.trim() : '');
 
   // One sentence that says what the thing is.

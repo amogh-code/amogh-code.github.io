@@ -17,11 +17,15 @@
     { id: 'earth', name: 'Earth and life', who: 'For people who want to push nature and see what gives.', guess: /\b(climate|weather|monsoon|rain|ocean|cells?|species|animals?|evolution|ecosystem|food web|forest|biology|geology|body)\b/i, rows: [
       ['cell-city', 'Cell city', 'Living town', 'One of your cells, running as a town you can walk into. Cut its power.'],
       ['monsoon-machine', 'Monsoon machine', 'Moving rain', 'Paint heat onto the ocean and watch India’s rain move.'],
+      ['ocean-drift', 'Ocean Drift', 'Bottle voyages', 'Drop a bottle anywhere in the sea and real currents carry it.'],
       ['climate-steering-wheel', 'Climate steering wheel', 'Climate wheel', 'Steer the world’s climate policies and see where the road is in 2100.'],
       ['extinction-web', 'Extinction Web', 'Falling species', 'Take one species out of a real food web and watch what falls with it.'],
     ] },
     { id: 'space', name: 'Space', who: 'For people who look up.', guess: /\b(space|planets?|exoplanets?|stars?|satellites?|asteroids?|orbits?|moon|mars|saturn|universe|telescope|galax(y|ies)|rockets?)\b/i, rows: [
       ['mission-architect', 'Mission Architect', 'Planetary slingshots', 'Plan a real trip to Saturn by stealing speed from other planets.'],
+      ['exoplanet-hunter', 'Exoplanet hunter', 'Planet finder', 'Find real planets in real starlight by hand, then search 207,617 stars live.'],
+      ['near-miss', 'Near Miss', 'Dodge asteroids', 'Find an asteroid, work out if it will hit, and push it away.'],
+      ['sky-tonight', 'Sky tonight', 'Satellites overhead', 'See every satellite above you right now, on the sky you would really see.'],
       ['panchang', 'Panchang', 'Sky calendar', 'Drag the Moon and watch it decide when Diwali falls.'],
     ] },
     { id: 'india', name: 'How India works', short: 'India', who: 'For people who live here, and people who wonder how it all holds together.', guess: /\b(india|indian|indias|bengaluru|bangalore|hindi|railways?|cricket|village)\b/i, rows: [
@@ -33,6 +37,7 @@
     { id: 'power', name: 'Money and power', who: 'For people who think they’d run it better.', guess: /\b(econom(y|ic|ics)|money|bank|trade|tariffs?|elections?|votes?|voting|govern(ment)?|policy|markets?|prices?|negotiat\w*|pandemic|war)\b/i, rows: [
       ['pandemic-room', 'Pandemic Room', 'Govern outbreaks', 'A new virus lands in India, and you decide what happens next.'],
       ['money-from-nothing', 'Money from nothing', 'Print money', 'Run a central bank until something breaks.'],
+      ['trade-war-board', 'Trade War Board', 'Tariff ripples', 'Put a tariff on any country and watch whose bill it lands on.'],
       ['same-votes', 'Election Engine', 'Rerun elections', 'Real votes from seven countries, counted twelve different ways.'],
       ['negotiation-gym', 'Negotiation Gym', 'Haggling gym', 'Haggle with seven opponents who play by game theory.', 'tug'],
     ] },
@@ -53,6 +58,7 @@
       ['teach-the-novice', 'Teach the Novice', 'Mind changing', 'Ira gets fractions wrong. Look inside her head and change her mind.'],
       ['forgetting-map', 'Forgetting Map', 'Hidden countries', 'Answer 14 questions and it draws every country it thinks you know.'],
       ['one-student-textbook', 'One-Student Textbook', 'Self-cutting book', 'A pop-up book about chance that adds and tears out pages as you answer.'],
+      ['learning-passport', 'Learning Passport', 'Earned ink', 'A passport you fill by showing what you can do, one stamp at a time.'],
       ['ebb', 'Ebb', 'Sinking memories', 'Seven experiments on your own memory, and a tool to study with.', 'cards'],
       ['viva-machine', 'Viva Machine', 'Asking why', 'A wooden doll asks how everyday things work, and keeps asking why.'],
       ['misconception-atlas', 'Misconception Atlas', 'Wrong ideas', 'Get a sum wrong and see which wrong idea sent you there.'],
@@ -62,8 +68,10 @@
     ] },
     { id: 'maths', name: 'Maths and science', short: 'Maths', who: 'For people who were told they’re bad at it.', guess: /\b(maths?|mathematics|proofs?|physics|chemistry|numbers?|geometry|algebra|experiments?|chips?|computers?|circuits?|quantum)\b/i, rows: [
       ['proof-universe', 'Proof universe', 'Graspable maths', 'Pull, cut and turn your way from counting to unsolved maths, in one afternoon.'],
+      ['chip-from-sand', 'Chip from sand', 'Handmade computer', 'Flip two switches, then zoom out until they are a whole computer playing a game.'],
       ['science-sandbox', 'Science Sandbox', 'Living sentences', 'Write an experiment in plain words and it happens in a tray of sand.'],
       ['slide-stretch-turn', 'Slide, Stretch, Turn', 'Playable maths', 'Reach a famous proof in one afternoon, just by moving things.'],
+      ['offline-village-tutor', 'The Village Quilt', 'Sewn maths', 'Learn everyday maths by sewing a village year, one cloth patch a month.'],
     ] },
     { id: 'sound', name: 'Music, talk and history', short: 'Music', who: 'For people who’d rather listen.', guess: /\b(music|songs?|sounds?|ragas?|voice|speech|languages?|words?|histor(y|ic|ical)|stor(y|ies)|art|films?|poetry)\b/i, rows: [
       ['raga-engine', 'Raga Mahal', 'Singing palace', 'A palace where every window is a note and every raga has its rules.'],
@@ -73,6 +81,7 @@
     ] },
     { id: 'new', name: 'Just landed', short: 'New', who: 'Too new for a section.', rows: [] },
     { id: 'tools', name: 'Real-world help', short: 'Help', who: 'For people with a problem to fix today.', guess: /\b(plugin|legal|consumer|privacy|compliance|business(es)?|calculator|tool for)\b/i, rows: [
+      ['paintable', 'Paintable', 'Paint tracer', 'Turn any picture into a numbered sheet you can trace and paint.'],
       ['dpdp-desk', 'DPDP Desk', 'Data consent', 'A free WordPress plugin that makes a site’s trackers wait for a yes.'],
       ['destroyherbalifeindia', 'Destroy Herbalife India', 'Proof first', 'Evidence, law and legal help for India.'],
     ] },

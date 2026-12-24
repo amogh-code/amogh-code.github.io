@@ -49,7 +49,7 @@ test('wow decides how high a new project stands, newest first among equals', () 
   const d = { old: { section: 'space' }, mid: { section: 'space', wow: 1 }, big: { section: 'space', wow: 3 }, new: { section: 'space' } };
   assert.deepEqual(R.tiles(list, d).filter(own).map(t => t.id), ['big', 'new', 'old', 'mid']);
   const s = R.tiles([...R.FALLBACK, ...list], d).filter(t => t.section === 'space').map(t => t.id);
-  assert.deepEqual(s, ['mission-architect', 'big', 'panchang', 'new', 'old', 'mid']);
+  assert.deepEqual(s, ['mission-architect', 'exoplanet-hunter', 'big', 'near-miss', 'sky-tonight', 'new', 'old', 'panchang', 'mid']);
 });
 test('the line: project.json first, then ours, then the first sentence, then the description', () => {
   const line = (r, d) => R.tiles([r], { [r.name]: d }).find(t => t.id === r.name).line;
