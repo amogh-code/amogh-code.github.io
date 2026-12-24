@@ -36,22 +36,24 @@ The page opens with the project running in a small window. Only first sentences 
 
 `words` must be exactly two words. If it's missing, two words are picked from the repo's description. A topic such as `is-exam-countdown` also sets them.
 
-## Sections and order
+## Topics and order
 
-`section` is one of these. Pick the one a visitor would look in first.
+`section` is one of these. Pick the one a visitor would look in first. Each has its own page, such as https://amogh-code.github.io/in/psychology/, with the best three on top.
 
 | `section` | Heading | Goes here |
 | --- | --- | --- |
+| `mind` | Psychology | biases, habits, attention, feelings, decisions |
+| `philosophy` | Philosophy | big questions, ethics, meaning, how we know things |
 | `earth` | Earth and life | nature, climate, animals, the body |
 | `space` | Space | planets, stars, satellites, the sky |
 | `india` | How India works | trains, rivers, food, scripts, anything about how the country runs |
 | `power` | Money and power | economics, elections, governing, bargaining |
-| `mind` | Psychology | biases, habits, attention, feelings, decisions |
 | `tests` | Tests of you | the visitor finds out something about themselves |
 | `learn` | Memory and learning | remembering, studying, teaching |
 | `maths` | Maths and science | proofs, physics, experiments, computers |
 | `sound` | Music, talk and history | music, voice, language, stories, the past |
-| `tools` | Real-world help | useful for a real problem today |
+| `tools` | Tools | something you'd use for a real problem |
+| `startups` | Startups | a real product or company |
 
 `wow` is how high the project stands in its section. Be strict, most things are a 2.
 
@@ -61,13 +63,16 @@ The page opens with the project running in a small window. Only first sentences 
 
 `line` is one sentence, under 90 characters, that tells a stranger what the thing is and what they do in it. "Take one species out of a real food web and watch what falls with it." Not a slogan, and not the name again.
 
-Topics work too: `in-sound` and `wow-2`. With neither, the description decides, and if that says nothing the project waits in "Just landed". The three at the top of the page, and the order of everything listed so far, are set by hand in `sections.js`.
+Topics work too: `in-sound` and `wow-2`. With neither, the description decides, and if that says nothing the project waits in "Just landed". What is featured on the front page, and the order of everything listed so far, are set by hand in `sections.js`.
 
 ## Files
 
 | File | Job |
 | --- | --- |
-| `sections.js` | The sections, who each is for, and the order. Move a row to move a project |
+| `sections.js` | What is featured, the topics, who each is for, and the order. Move a row to move a project |
+| `page.js` | The front page and the topic pages |
+| `in/`, `make-pages.mjs` | One small page per topic. After adding or renaming a topic, run `node make-pages.mjs` |
+| `find.js` | Search over every project. Forgives a typo |
 | `repos.js` | Which repos appear, their words and line, and where a new one lands |
 | `data.js` | Fetches the repo list, `project.json` and README, and remembers them in the browser |
 | `toys.js` | The drawings. Each is a small canvas toy that reacts to the pointer |
@@ -76,14 +81,14 @@ Topics work too: `in-sound` and `wow-2`. With neither, the description decides, 
 | `sites/` | Write-ups for projects that live on their own address (listed in `SITES` in `repos.js`) |
 | `signature.js` | The orange dot, the name and the ending that every project shares. One script tag adds it |
 | `design/` | Shows the shared marks on six different worlds. The written guide is `design/DESIGN.md` |
-| `home.js`, `about/` | The main page, and the page for one project |
+| `about/` | The page for one project |
 
-No build step, no dependencies, no server. GitHub allows 60 list requests an hour from one network without signing in. Past that, visitors see the list their browser saved, or the built-in one.
+No build step, no dependencies, no server. GitHub allows 60 list requests an hour from one network without signing in, so the list is kept for ten minutes and only new or changed repos are asked for their `project.json`. Past the limit, visitors see the list their browser saved, or the built-in one.
 
 ## Tests
 
 ```
-node --test test/repos.test.js
+node --test test/repos.test.js test/find.test.js
 NODE_PATH=$(npm root -g) node test/browser.test.js   # needs playwright
 ```
 

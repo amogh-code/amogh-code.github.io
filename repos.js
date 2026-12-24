@@ -17,15 +17,16 @@
     { name: 'destroyherbalifeindia', homepage: 'https://destroyherbalifeindia.online/' },
   ];
 
-  const SECTIONS = typeof module !== 'undefined' ? require('./sections.js') : root.SECTIONS;
+  const { SECTIONS, FEATURED, CHECKED } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
   const LISTED = new Map(SECTIONS.flatMap(s => s.rows.map(([name, title, words, line, art], i) => [name, { section: s.id, i, of: s.rows.length, title, words, line, art }])));
 
   // Art for everything else, dealt down the page.
   const ART = ['dots', 'echo', 'bricks', 'slices', 'needles', 'tug', 'cards', 'seesaw'];
+  const SHORT = ['dots', 'needles', 'cards']; // hard to read with a long name in them
 
   // Shown at once, and kept if GitHub can't be reached: everything in sections.js.
   const FALLBACK = [...LISTED.keys()].filter(n => !SITES.some(s => s.name === n)).map(name => ({
-    name, description: '', homepage: `https://${USER}.github.io/${name}/`, has_pages: true, created_at: PAGES_COUNT_FROM, topics: [],
+    name, description: '', homepage: `https://${USER}.github.io/${name}/`, has_pages: true, created_at: PAGES_COUNT_FROM, pushed_at: '', topics: [],
   }));
 
   const STOP = new Set(('a an the and or but of for to in on at by with from into onto your you my our their his her its it i we they ' +
@@ -98,7 +99,7 @@
   // Which section, and how high in it. A repo says so itself with "section" and "wow" (1 to 3) in project.json,
   // or with topics such as `in-space` and `wow-3`. If it says nothing, its description decides.
   function placed(repo, d, k) {
-    const topics = repo.topics || [], pick = id => SECTIONS.find(s => s.id === id && s.id !== 'top');
+    const topics = repo.topics || [], pick = id => SECTIONS.find(s => s.id === id);
     const asked = pick(text(d.section).toLowerCase()) || pick((topics.find(t => /^in-/.test(t)) || '').slice(3));
     const about = [repo.name.replace(/[-_]/g, ' '), repo.description, d.words, text([].concat(d.what)[0])].filter(Boolean).join(' ');
     const section = k ? k.section : (asked || SECTIONS.find(s => s.guess && s.guess.test(about)) || pick('new')).id;
@@ -128,15 +129,21 @@
       };
     }).sort((a, b) => at(a.section) - at(b.section) || b.wow - a.wow || a.i - b.i || (a.born < b.born ? 1 : -1))
       .map(({ id, url, section, title, words, line, art }, i, all) => {
-        const near = [...dealt.slice(-3), ...all.slice(i + 1, i + 3).map(t => t.art)], next = art || ART.find(x => !near.includes(x) && !dealt.slice(-ART.length + 1).includes(x)) || ART.find(x => !near.includes(x));
+        const near = [...dealt.slice(-3), ...all.slice(i + 1, i + 3).map(t => t.art)], long = title.length > 14 || /\S{10}/.test(title);
+        const fits = ART.filter(x => !near.includes(x) && !(long && SHORT.includes(x)));
+        const next = art || fits.sort((a, b) => dealt.lastIndexOf(a) - dealt.lastIndexOf(b))[0]; // the one seen longest ago
         dealt.push(next);
         return { id, url, section, title, words, line, art: next };
       });
   }
 
-  // The same tiles, grouped for the page. Empty sections stay away.
+  // Which repos to ask for their project.json: new ones, and listed ones that changed after CHECKED.
+  // `have` says when each saved one was fetched, so a second visit asks for almost nothing.
+  const stale = (repos, have = {}) => repos.filter(r => link(r) && !(have[r.name] >= r.pushed_at) && (!LISTED.has(r.name) || r.pushed_at > CHECKED)).map(r => r.name);
+
+  // The same tiles, grouped by topic. Empty topics stay away.
   const grouped = list => SECTIONS.map(s => ({ ...s, tiles: list.filter(t => t.section === s.id) })).filter(s => s.tiles.length);
 
-  const api = { USER, SITES, SECTIONS, CREDIT, FALLBACK, tiles, grouped, twoWords, title, link, first };
+  const api = { USER, SITES, SECTIONS, CREDIT, FALLBACK, FEATURED, tiles, grouped, stale, twoWords, title, link, first };
   if (typeof module !== 'undefined') module.exports = api; else root.Repos = api;
 })(this);

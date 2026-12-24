@@ -41,7 +41,7 @@
 
   const watch = new IntersectionObserver(es => es.forEach(e => { const o = live.find(o => o.box === e.target); if (o) o.seen = e.isIntersecting; }), { rootMargin: '80px' });
   function add(p) { const o = build(p); live.push(o); return o; }
-  function start() { live.forEach(o => { o.frame(0); watch.observe(o.box); }); }
+  const start = (some = live) => some.forEach(o => { o.frame(0); watch.observe(o.box); });
   function clear() { watch.disconnect(); live.length = 0; }
 
   let before = performance.now();

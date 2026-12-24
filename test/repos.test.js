@@ -28,10 +28,11 @@ test('without GitHub every listed project still shows, each with two words and o
   const t = R.tiles(R.FALLBACK), rows = R.SECTIONS.flatMap(s => s.rows);
   assert.deepEqual(t.map(x => x.id), rows.map(r => r[0])); assert.equal(new Set(t.map(x => x.id)).size, t.length);
   for (const x of t) { assert.equal(x.words.split(' ').length, 2, x.id); assert.notEqual(x.words.toLowerCase(), x.title.toLowerCase()); assert.ok(x.line.length > 20 && x.line.length <= 90, x.id + ' ' + x.line.length); assert.match(x.line, /[.?]$/); }
-  assert.deepEqual(t.slice(0, 3).map(x => x.id), ['reddy-anna-is-coming', 'miyog', 'theask']); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
+  assert.equal(t[0].section, 'mind'); assert.equal(t.find(x => x.section === 'philosophy').id, 'theask'); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
+  for (const id of R.FEATURED.flat()) assert.ok(t.some(x => x.id === id), id);
 });
 test('sites with their own address are always listed, and only once', () => {
-  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['miyog', 'Inventing invention'], ['theask', 'Question everything'], ['destroyherbalifeindia', 'Proof first']]);
+  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['theask', 'Question everything'], ['miyog', 'Inventing invention'], ['destroyherbalifeindia', 'Proof first']]);
   assert.equal(R.tiles([repo('miyog', { homepage: 'miyog.si' })]).filter(t => /miyog/.test(t.url)).length, 1);
 });
 const x = { homepage: 'https://x.com' }, where = (r, d) => R.tiles([r], d ? { [r.name]: d } : {}).find(t => t.id === r.name).section;
@@ -41,7 +42,8 @@ test('a new project picks its section: project.json, then a topic, then its desc
   assert.equal(where(repo('a', { ...x, topics: ['in-maths'] }), { section: 'sound' }), 'sound');
   assert.equal(where(repo('a', { ...x }), { what: 'Tariffs ripple through trade.' }), 'power');
   assert.equal(where(repo('a', { ...x, description: 'Zzz' })), 'new');
-  assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'top' }), 'new', 'only this site decides the top');
+  assert.equal(where(repo('a', { ...x, description: 'An ethics puzzle about free will' })), 'philosophy');
+  assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'startups' }), 'startups');
   assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'nonsense' }), 'new');
 });
 test('wow decides how high a new project stands, newest first among equals', () => {
@@ -72,4 +74,16 @@ test('project.json sets the title and words, but only if there are exactly two',
   const get = d => { const { title, words } = R.tiles(r, { gym: d }).find(t => t.id === 'gym'); return [title, words]; };
   assert.deepEqual(get({ title: 'Haggle', words: 'talk tough' }), ['Haggle', 'Talk tough']);
   assert.equal(get({ words: 'far too many words' })[1].split(' ').length, 2);
+});
+
+test('only new and changed repos are asked for their project.json', () => {
+  const p = { ...x, pushed_at: '2027-03-01T00:00:00Z' };
+  assert.deepEqual(R.stale(R.FALLBACK), []);
+  assert.deepEqual(R.stale([repo('a', p), repo('foley', p), repo('ebb', { ...x, pushed_at: '2026-01-01T00:00:00Z' }), repo('nolink', { pushed_at: p.pushed_at })]), ['a', 'foley']);
+  assert.deepEqual(R.stale([repo('a', p)], { a: p.pushed_at }), []);
+});
+test('every topic has its own page, and it is up to date', async () => {
+  const { topicPage } = await import('../make-pages.mjs'), fs = require('node:fs'), slugs = R.SECTIONS.map(s => s.slug);
+  assert.equal(new Set(slugs).size, slugs.length); assert.deepEqual(fs.readdirSync(__dirname + '/../in').sort(), [...slugs].sort());
+  for (const s of R.SECTIONS) assert.equal(fs.readFileSync(`${__dirname}/../in/${s.slug}/index.html`, 'utf8'), topicPage(s), s.slug + ': run node make-pages.mjs');
 });

@@ -19,9 +19,12 @@
 <header>
 <h1 aria-label="All my cool projects"><span aria-hidden="true">All my c<span id="o"></span>ol<br>projects</span></h1>
 <p>Built by Amogh Sai Krishnan</p>
+<form id="find" role="search"><input id="q" type="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search every project" aria-label="Search every project"></form>
 </header>
-<nav id="jump" aria-label="Sections"></nav>
-<main id="sections"></main>
+<nav id="topics" aria-label="Topics"></nav>
+<p id="said" aria-live="polite" hidden></p>
+<div id="found" class="grid small" hidden></div>
+<main id="page"></main>
 <footer><a href="design/">The orange dot</a> <a href="https://github.com/amogh-code">My GitHub</a></footer>
 <button id="ball" type="button" aria-label="Throw ball"></button>
 <noscript><p style="text-align:center">Needs JavaScript. Everything is also on <a href="https://github.com/amogh-code?tab=repositories">GitHub</a>.</p></noscript>
@@ -31,6 +34,7 @@
 <script src="toys.js"></script>
 <script src="tile.js"></script>
 <script src="ball.js"></script>
-<script src="home.js"></script>
+<script src="find.js"></script>
+<script src="page.js"></script>
 </body>
 </html>
