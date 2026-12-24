@@ -1,0 +1,15 @@
+export default {
+  name: 'Language time machine', tag: 'pull a word through 2,000 years', icon: 'icon.svg',
+  line: 'Pull a word down like a ribbon. Its sounds bend, split and vanish until it’s five modern words.',
+  start: 'Pull a word', card: 'shots/card.jpg',
+  facts: [['time', '10 minutes'], ['phone', 'Phone or laptop'], ['sound', 'Better with sound']],
+  theme: { sign: 'dark', fw: .5, preload: ['fonts/gentium-bold.woff2'],
+    fonts: `@font-face{font-family:Gentium;src:url(fonts/gentium-bold.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Andika;src:url(fonts/andika.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Andika;src:url(fonts/andika-bold.woff2) format("woff2");font-weight:700;font-display:swap}`,
+    vars: { bg: '#CFE0D8', ink: '#10302B', head: 'Gentium,serif', body: 'Andika,sans-serif', hw: 700, bw: 700, track: '-.035em', pop: '#10302B', popink: '#ffffff', r: '3px 3px 20px 3px', band: '#F0BE2E', bandink: '#10302B', card: '#F6FBF8', truth: '#C81D45', pr: '3px 3px 24px 3px', br: '3px', focus: '42% 30%', focusp: '50% 40%' },
+    css: 'h1,h2{line-height:.92}' },
+  idea: ['Why do languages change?', 'Nobody decides to change a word. One generation says a sound a little softer, or a little further forward, and the children copy it.', 'The surprise is that it happens to every word at once. When Kannada’s p turned into h, it did so in milk, tiger, ten and village.', 'So a change is a law, and you can run laws like a machine.'],
+  guess: { type: 'picks', ask: 'Tamil says puli for tiger and pāl for milk. Kannada says huli for tiger. What is milk in Kannada?', truth: 2, picks: [['pālu', '<path d="M22 8h48v44l-24 12-24-12z" fill="#C81D45" stroke="none"/>'], ['bāl', '<path d="M22 8h48v44l-24 12-24-12z" fill="#1F55C4" stroke="none"/>'], ['hālu', '<path d="M22 8h48v44l-24 12-24-12z" fill="#7B2E9E" stroke="none"/>']], why: 'Hālu. You just used a sound law. The p at the front of old Kannada words became h about a thousand years ago.' },
+  take: ['A word is a ribbon, and time is what frays it.', 'Dictionaries show you the two ends, noctem and nuit. We wanted you to feel everything in between with your own hand.'],
+  steps: [['Pull it down', 'Drag, scroll or press play. Every ribbon is one sound. Watch it change colour when the mouth moves somewhere new, and listen to each century.'], ['Learn nine tricks', 'Guess Kannada from Tamil, tune English back to 1450, or rebuild a lost Latin word from its five children.'], ['Send your name to 3000', 'Past today the ribbon frays into 100 possible futures. Type your name and see what might be left.']],
+  know: [['real', 'Real laws, tested', 'On 6,218 words it had never seen, it gets 78 to 97% of the sounds right, depending on the language.'], ['limit', 'The future is a guess', 'We tested it from ancient Rome. At picking which sounds survive, it barely beat a coin. It shows what could happen.'], ['sound', 'A made-up voice', 'Nobody recorded Latin. The voice is computed from how a mouth shapes sound, so it’s a little robotic.']],
+  end: 'Pull the word for night.' };
