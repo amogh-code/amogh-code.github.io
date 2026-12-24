@@ -1,0 +1,15 @@
+export default {
+  name: 'Universe Tuner', tag: 'change gravity and see if stars form', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231fa39b'/%3E%3Crect x='4' y='9' width='24' height='14' rx='2' fill='%230e1716'/%3E%3Crect x='7' y='14.5' width='18' height='3' fill='%23ffe2bd'/%3E%3Crect x='17' y='10.5' width='2' height='11' fill='%23ff2f55'/%3E%3C/svg%3E",
+  line: 'Turn gravity up. Make electrons heavier. See if the stars still come on.',
+  start: 'Tune it', card: 'shots/cloud.jpg',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['heart', 'No physics needed']],
+  theme: { sign: 'dark', fw: .5, preload: ['fonts/radio-canada.woff2'],
+    fonts: `@font-face{font-family:Radio;src:url(fonts/radio-canada.woff2) format("woff2");font-weight:300 700;font-stretch:75% 100%;font-display:swap}`,
+    vars: { bg: '#1fa39b', ink: '#04211f', weight: 500, head: 'Radio,sans-serif', body: 'Radio,sans-serif', hw: 700, track: '-.04em', pop: '#04211f', popink: '#e9ead9', r: '12px', band: '#e9ead9', bandink: '#04211f', card: '#0e1716', cardink: '#e9ead9', truth: '#ff2f55', truthink: '#fff', pr: '12px', br: '8px', focus: '0% 50%', focusp: '50% 50%' },
+    css: 'h1,h2{font-stretch:80%;line-height:.94}h3{font-stretch:88%}' },
+  idea: ['Why are there stars at all?', 'Our universe runs on a handful of numbers. How hard gravity pulls. How heavy an electron is. Nobody knows why they are what they are.', 'Think of an old radio. Turn the dial and most of it is hiss. Here and there, a station comes in.', 'Here each dial is one of those numbers, and the station is starlight.'],
+  guess: { type: 'picks', ask: 'How much stronger could gravity be before the stars go out?', picks: [['Twice', '<circle cx="46" cy="36" r="5"/>'], ['A hundred times', '<circle cx="46" cy="36" r="14"/>'], ['Over 100,000 times', '<circle cx="46" cy="36" r="31"/>']], truth: 2, why: 'Over 100,000 times. Those stars are tiny, blue and brief. The electron is the touchy one: two and a half times heavier and it’s all over.' },
+  take: ['Ours isn’t the only universe that shines.', 'People say every number had to be exactly right. Turn the dials and you’ll find some hardly matter, and a few can’t be touched.'],
+  steps: [['Turn one dial', 'The lit part has stars, in the colour they’d really be. The dark part doesn’t.'], ['Lose the stars', 'It tells you what went wrong. Maybe there were no atoms, or it all fell into black holes.'], ['Turn two at once', 'The map shows every mix of two dials. Touch any spot and go there. Then try the nine puzzles.']],
+  know: [['real', 'Real physics', 'Set to our own numbers, it gives real stars, from red dwarfs to giants a hundred times the Sun.'], ['limit', 'Soft edges', 'Nobody has seen another universe. Scientists disagree on where some limits sit, and we say where.'], ['sound', 'Sound helps', 'Turn it on and dead universes hiss.']],
+  end: 'Somewhere on that dial, there’s light.' };
