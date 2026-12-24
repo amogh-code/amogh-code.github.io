@@ -83,7 +83,13 @@ test('only new and changed repos are asked for their project.json', () => {
   assert.deepEqual(R.stale([repo('a', p)], { a: p.pushed_at }), []);
 });
 test('every topic has its own page, and it is up to date', async () => {
-  const { topicPage } = await import('../make-pages.mjs'), fs = require('node:fs'), slugs = R.SECTIONS.map(s => s.slug);
+  const { page, path } = await import('../make-pages.mjs'), fs = require('node:fs'), slugs = R.SECTIONS.map(s => s.slug);
   assert.equal(new Set(slugs).size, slugs.length); assert.deepEqual(fs.readdirSync(__dirname + '/../in').sort(), [...slugs].sort());
-  for (const s of R.SECTIONS) assert.equal(fs.readFileSync(`${__dirname}/../in/${s.slug}/index.html`, 'utf8'), topicPage(s), s.slug + ': run node make-pages.mjs');
+  for (const s of [R.AZ, ...R.SECTIONS]) assert.equal(fs.readFileSync(`${__dirname}/../${path(s)}index.html`, 'utf8'), page(s), s.slug + ': run node make-pages.mjs');
+});
+
+test('A to Z lists every project once, in order, and forgets a leading "The"', () => {
+  const list = R.tiles(R.FALLBACK, {}), all = R.catalogue(list), flat = all.flatMap(([, t]) => t);
+  assert.equal(flat.length, list.length); assert.equal(new Set(flat.map(t => t.id)).size, list.length);
+  assert.deepEqual(all.map(([l]) => l), all.map(([l]) => l).sort()); assert.ok(all[0][0] === 'A' && all[0][1].some(t => t.id === 'theask')); assert.ok(flat.every(t => t.line || t.words));
 });

@@ -17,7 +17,7 @@
     { name: 'destroyherbalifeindia', homepage: 'https://destroyherbalifeindia.online/' },
   ];
 
-  const { SECTIONS, FEATURED, CHECKED } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
+  const { SECTIONS, FEATURED, CHECKED, AZ } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
   const LISTED = new Map(SECTIONS.flatMap(s => s.rows.map(([name, title, words, line, art], i) => [name, { section: s.id, i, of: s.rows.length, title, words, line, art }])));
 
   // Art for everything else, dealt down the page.
@@ -144,6 +144,15 @@
   // The same tiles, grouped by topic. Empty topics stay away.
   const grouped = list => SECTIONS.map(s => ({ ...s, tiles: list.filter(t => t.section === s.id) })).filter(s => s.tiles.length);
 
-  const api = { USER, SITES, SECTIONS, CREDIT, FALLBACK, FEATURED, tiles, grouped, stale, twoWords, title, link, first };
+  // [['A', [tiles]], ['B', ...]]. "The Ask" is under A, and names that start with a digit share "0-9".
+  function catalogue(list) {
+    const key = t => t.title.replace(/^the /i, ''), by = new Map();
+    for (const t of [...list].sort((a, b) => key(a).localeCompare(key(b), 'en', { sensitivity: 'base', numeric: true }))) {
+      const c = key(t)[0].toUpperCase(), l = /[A-Z]/.test(c) ? c : '0-9'; if (!by.has(l)) by.set(l, []); by.get(l).push(t);
+    }
+    return [...by];
+  }
+
+  const api = { USER, SITES, SECTIONS, AZ, catalogue, CREDIT, FALLBACK, FEATURED, tiles, grouped, stale, twoWords, title, link, first };
   if (typeof module !== 'undefined') module.exports = api; else root.Repos = api;
 })(this);

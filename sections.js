@@ -93,6 +93,8 @@
     ] },
     { id: 'new', slug: 'new', name: 'Just landed', short: 'New', who: 'Too new for a section.', art: 'cards', tags: 'recent latest', rows: [] },
   ];
-  const all = { FEATURED, CHECKED, SECTIONS };
+  // The page that lists everything by name.
+  const AZ = { id: 'az', slug: 'a-to-z', name: 'A to Z', who: 'Every project, and what it is in one line.' };
+  const all = { FEATURED, CHECKED, SECTIONS, AZ };
   if (typeof module !== 'undefined') module.exports = all; else root.Sections = all;
 })(this);
