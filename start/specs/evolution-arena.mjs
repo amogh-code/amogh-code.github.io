@@ -1,0 +1,15 @@
+export default {
+  name: 'Evolution Arena', tag: 'nobody designed them', icon: 'icon.svg',
+  line: 'Eight random bodies wake up on a racetrack. Watch their descendants learn to run.',
+  start: 'Wake them up', card: 'start/card.webp',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['real', 'New animals every visit']],
+  theme: { sign: 'dark', fw: .68, preload: ['fonts/anybody.woff2'],
+    fonts: `@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}`,
+    vars: { bg: '#ffb3ba', ink: '#17204f', weight: 550, bw: 800, head: 'Anybody,system-ui,sans-serif', body: 'Anybody,system-ui,sans-serif', hw: 900, track: '-.02em', pop: '#17204f', popink: '#ffffff', r: '10px', band: '#2f5bd0', bandink: '#ffffff', card: '#17204f', cardink: '#ffffff', truth: '#ffb52e', truthink: '#17204f', focus: '50% 50%', focusp: '50% 50%', takesize: 'clamp(38px,5.6vw,96px)' },
+    css: 'h1,h2,.take p:first-child{font-stretch:128%}h3{font-stretch:112%}@media(max-width:820px){h1{font-stretch:112%}}' },
+  idea: ['Can a body design itself?', 'Take a random animal. Give it children, each copied with a few small mistakes. Let them race, and keep the ones that got farthest.', 'Do that again and again. Nobody draws a leg or teaches a step. After a few dozen rounds, something is galloping.', 'It is the same recipe that made you.'],
+  guess: { type: 'dots', ask: 'A champion runner has 100 children. Each is a copy with a few mistakes. How many outrun their parent?', max: 100, rows: 5, start: 50, truth: 1, wide: .8, glyph: '<path d="M3 5h11a4 4 0 0 1 4 4v9h-3v-6H7v6H4v-7a3 3 0 0 1-1-2z"/>', why: 'About 1. A champion is easy to break and hard to improve. One is enough, if you keep it and do it all again.' },
+  take: ['Evolution isn’t clever. It is stubborn.', 'The fastest animal in our tests ran 32 metres in ten seconds. It took 26,380 tries to find it, and nobody told it how.'],
+  steps: [['Wake them up', 'Eight strangers get ten seconds each. Most fall over. That is generation zero.'], ['Watch the families learn', 'Every race shows the newest generation. Tap an animal to see its footsteps, or a point on the chart to go back in time.'], ['Then break the rules', 'Make one giant. Send one to Jupiter. Build your own body and let evolution teach it to walk.']],
+  know: [['real', 'What is real', 'Gravity, weight, grip and muscles about as strong as yours. Ten times longer really is a thousand times heavier.'], ['limit', 'What it leaves out', 'No food, no fear, no growing up. Distance in ten seconds is all that counts here.'], ['laptop', 'Every visit differs', 'New strangers each time, so your champion has probably never existed before.']],
+  end: 'Who will win yours?' };
