@@ -8,8 +8,8 @@
 
     const spot = () => { const b = home.getBoundingClientRect(); return { x: b.left + scrollX + b.width / 2, y: b.top + scrollY + b.height / 2, r: b.width / 2 }; };
     const paint = () => { el.style.transform = `translate(${x - r}px, ${y - r}px) rotate(${spin}rad)`; };
-    const settle = () => { const h = spot(); x = h.x; y = h.y; r = h.r; spin = vx = vy = 0; state = 'home'; el.style.width = el.style.height = r * 2 + 'px'; paint(); };
-    const wake = () => { if (!last) { last = performance.now(); requestAnimationFrame(step); } };
+    const settle = () => { el.classList.add('home'); home.classList.remove('gone'); const h = spot(); x = h.x; y = h.y; r = h.r; spin = vx = vy = 0; state = 'home'; el.style.width = el.style.height = r * 2 + 'px'; paint(); };
+    const wake = () => { el.classList.remove('home'); home.classList.add('gone'); if (!last) { last = performance.now(); requestAnimationFrame(step); } };
 
     function launch(a, b) { vx = a; vy = b; still = 0; state = 'free'; wake(); }
     function goHome() { const h = spot(); trip = { x0: x, y0: y, t: 0, d: Math.min(1.1, 0.45 + Math.hypot(h.x - x, h.y - y) / 1800) }; state = 'trip'; wake(); }
@@ -75,7 +75,7 @@
     el.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!calm.matches) launch(Math.random() * 1000 - 500, -760); }
     });
-    addEventListener('resize', () => { if (state === 'home') settle(); });
+    for (const e of ['resize', 'scroll']) addEventListener(e, () => { if (state === 'home') settle(); }, { passive: true });
     settle();
     return { settle: () => { if (state === 'home') settle(); } };
   };

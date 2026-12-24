@@ -34,17 +34,17 @@
   const rects = (el, text) => { if (!text) return [el.getBoundingClientRect()]; const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()]; };
   function around() {
     const text = [], art = [], see = r => r.width && r.bottom > -60 && r.top < innerHeight + 60;
-    document.querySelectorAll('main h2:not([data-wall]),main header p,.say h3,.say p,.say>a,.names li a,.names li p').forEach(e => { if (e.offsetWidth && see(e.getBoundingClientRect())) text.push(...rects(e, true)); });
-    document.querySelectorAll('#topics a').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth) text.push(r); });
-    document.querySelectorAll('.art,[data-wall],.letters a').forEach(e => { const r = e.getBoundingClientRect(); if (see(r)) art.push({ e, r }); });
+    document.querySelectorAll('.head h1,.head p,main h2,.say h3,.say p,.say>a,.names p').forEach(e => { if (e.offsetWidth && see(e.getBoundingClientRect())) text.push(...rects(e, true)); });
+    document.querySelectorAll('#topics a,#find').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth) text.push(r); });
+    document.querySelectorAll('.art').forEach(e => { const r = e.getBoundingClientRect(); if (see(r)) art.push({ e, r }); });
     return { text, art };
   }
   const cross = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
   // A top edge with nothing written in the space above it.
   function spots(wide, tall, not) {
-    const { text, art } = around(), top = $('rail').getBoundingClientRect().bottom, out = [];
+    const { text, art } = around(), top = wide.matches ? 0 : $('rail').getBoundingClientRect().bottom, out = [];
     for (const { e, r } of art) {
-      if (e === not || !e.matches('.art,[data-wall]') || r.top - tall < top || r.top > innerHeight - 24 || r.width < wide + 8 || (e.closest('.swipe') && innerWidth < 640)) continue;
+      if (e === not || r.top - tall < top || r.top > innerHeight - 24 || r.width < wide + 8 || (e.closest('.swipe') && innerWidth < 640)) continue;
       const n = Math.max(1, Math.min(9, Math.floor((r.width - wide) / 24)));
       for (let i = 0; i <= n; i++) {
         const x = 4 + wide / 2 + (r.width - wide - 8) * i / n, me = { left: r.left + x - wide / 2, right: r.left + x + wide / 2, top: r.top - tall, bottom: r.top - 1 };
@@ -97,7 +97,8 @@
   const topic = () => document.body.dataset.topic || '', floaty = () => topic() === 'space';
 
   /* swinging along the topics */
-  const REST = 62, grip = a => { const r = a.getBoundingClientRect(), o = $('rail').getBoundingClientRect(); return { x: clamp(r.left + r.width / 2, 24, innerWidth - 24) - o.left, y: Math.min(r.bottom, o.bottom) - o.top - 3 }; };
+  const REST = 62, wide = matchMedia('(min-width:900px)'); // wide: the topics run down the side and their edge is a pole
+  const grip = a => { const r = a.getBoundingClientRect(), o = $('rail').getBoundingClientRect(); return wide.matches ? { x: o.width - 1.5, y: r.bottom - o.top - 2 } : { x: clamp(r.left + r.width / 2, 24, innerWidth - 24) - o.left, y: Math.min(r.bottom, o.bottom) - o.top - 3 }; };
   let holding = null;
   const turn = (f, a, dir) => { f.flip = dir; return f.show('swing' + clamp(Math.round((70 - a) / 7), 0, 20)); };
   const dangle = (f, a, face = '') => f.show('hang' + clamp(Math.round((a + 10) / 5), 0, 4) + face);
@@ -111,11 +112,22 @@
       await t.over(clamp(D / 700, .1, .2) * quick, k => { const a = grip(A), b = grip(B); f.x = a.x + (b.x - a.x) * k; f.y = a.y + (b.y - a.y) * k - wave(k) * (6 + D * .1) * P; turn(f, -top + top * 1.85 * k, dir); });
       holding = B; thump(B, 4); f.last = [top * .85, dir];
     }
+    await settle(t, f, path[path.length - 1]);
+  }
+  async function settle(t, f, tab) {
     const [a0, dir] = f.last || [24, 1]; f.last = null;
-    let s = 0; while (s < 2.1) { s += await t.tick(); const a = a0 * Math.cos(s * 6.2) * Math.exp(-1.7 * s), p = grip(path[path.length - 1]); f.x = p.x; f.y = p.y; f.flip = dir; Math.abs(a) > 13 ? turn(f, a, dir) : dangle(f, a); f.draw(); }
+    let s = 0; while (s < 2.1) { s += await t.tick(); const a = a0 * Math.cos(s * 6.2) * Math.exp(-1.7 * s), p = grip(tab); f.x = p.x; f.y = p.y; f.flip = dir; Math.abs(a) > 13 ? turn(f, a, dir) : dangle(f, a); f.draw(); }
+  }
+  // Down the pole in a spin, or up it hand over hand.
+  async function pole(t, f, from, tab) {
+    const to = grip(tab).y, dy = to - from, tabs = [...tab.parentNode.children]; let passed = new Set(); f.x = grip(tab).x;
+    const touch = () => tabs.forEach(a => { if (!passed.has(a) && a !== tab && Math.abs(grip(a).y - f.y) < 14) { passed.add(a); thump(a, dy > 0 ? 3 : -3); } });
+    if (dy > 0) { const T = clamp(.22 + dy / 1100, .28, .75); f.show('slide'); await t.over(T, k => { f.y = from + dy * (k * k * .55 + k * .45); f.flip = Math.floor(k * T / .1) % 2 ? -1 : 1; f.show(k > .5 ? 'slidem' : 'slide'); touch(); }); f.last = [clamp(26 + dy / 9, 34, 66), -1]; }
+    else { const n = Math.max(2, Math.round(-dy / 30)), T = clamp(n * .085, .22, .9); f.flip = 1; await t.over(T, k => { const s = k * n, i = Math.floor(s), u = s - i; f.y = from + dy * Math.min(1, (i + u * u * (3 - 2 * u)) / n); f.show('climb' + i % 4); touch(); }); f.last = [32, -1]; }
+    holding = tab; thump(tab, dy > 0 ? 6 : -4); await settle(t, f, tab);
   }
   async function loiter(t, f, a) {
-    const talk = Math.random() < .75, words = topic() && Math.random() < .45 ? L.topics[topic()] || L.hang : L.hang; let s = 0, until = talk ? say(hang, line(words), f) / 1000 : 1.6;
+    const small = !wide.matches, talk = Math.random() < (small ? .35 : .75), words = topic() && Math.random() < .45 ? L.topics[topic()] || L.hang : L.hang; let s = 0, until = talk ? say(hang, line(words), f) / 1000 : small ? .1 : 1.6;
     while (s < until) { s += await t.tick(); const p = grip(a); f.x = p.x; f.y = p.y; if (s > 2.2 && s < 3.2) f.show('hail' + Math.floor(s * 6) % 2); else dangle(f, 6 * Math.sin(s * 2.2), s % 1.9 > 1.78 ? 'b' : talk && s < 1.3 && s * 7 % 2 < 1 ? 'm' : ''); f.draw(); }
     hush(hang);
   }
@@ -140,6 +152,7 @@
     const path = [near]; for (let i = 1; i <= n; i++) path.push(tabs[Math.round(a + (b - a) * i / n)]);
     play(async t => {
       const f = now = figure(hang, 'me'), g = grip(near); f.x = g.x; f.y = g.y; if (kept) dangle(f, 0).draw();
+      if (wide.matches) { await pole(t, f, start ? grip(near).y : -$('rail').getBoundingClientRect().top - 60, to); await loiter(t, f, to); return away(t, f); }
       if (!start) { f.show('fall'); f.flip = b < a ? -1 : 1; await t.over(.3, k => { f.x = g.x; f.y = g.y + 60 * P - (1 - k * k) * 330; }); thump(near, 6); }
       else if (!kept) { f.show('hang2'); await t.over(.09, k => { f.y = grip(near).y - (1 - k) * 34 * P; }); }
       holding = near; await swing(t, f, path); await loiter(t, f, to); await away(t, f);
@@ -227,13 +240,13 @@
   function faces(fresh) {
     const box = $('caught'); if (!box) return; const n = caught.size;
     if (!box.children.length) {
-      const row = make('faces'), p = make('tally', 'p'), b = make('', 'button'); b.type = 'button';
-      for (const who of NAMES) { const f = make('face', 'button'), [x, y, w] = C[who === 'me' ? 'stand' : who], c = C.faces[who]; f.type = 'button'; f.dataset.who = who; const i = make(''); i.style.cssText = `background:url(${SHEET}) ${-(x + c[0] - 16) * 1.5}px ${-(y + c[1] - 14) * 1.5}px/${C.size[0] * 1.5}px auto;image-rendering:pixelated`; f.append(i); f.addEventListener('click', () => { if (caught.has(who) && !hidden) play(t => rise(t, who)); }); row.append(f); }
-      b.addEventListener('click', () => { hidden = !hidden; store.set('me-off', hidden ? '1' : '0'); ++run; clean(); holding = null; faces(); if (!hidden) play(t => rise(t, 'me', 'I’m back.')); }); box.append(row, p, b);
+      const row = make('faces'), p = make('tally', 'p'), b = $('hide'); b.hidden = false;
+      for (const who of NAMES) { const f = make('face', 'button'), [x, y, w] = C[who === 'me' ? 'stand' : who], c = C.faces[who]; f.type = 'button'; f.dataset.who = who; const i = make(''); i.style.cssText = `background:url(${SHEET}) ${16 - x - c[0]}px ${14 - y - c[1]}px/${C.size[0]}px auto;image-rendering:pixelated`; f.append(i); f.addEventListener('click', () => { if (caught.has(who) && !hidden) play(t => rise(t, who)); }); row.append(f); }
+      b.addEventListener('click', () => { hidden = !hidden; store.set('me-off', hidden ? '1' : '0'); ++run; clean(); holding = null; faces(); if (!hidden) play(t => rise(t, 'me', 'I’m back.')); }); box.append(row, p);
     }
     box.querySelectorAll('.face').forEach(f => { const on = caught.has(f.dataset.who); f.classList.toggle('on', on); f.disabled = !on; f.setAttribute('aria-label', on ? 'Call this one back' : 'Not caught yet'); if (f.dataset.who === fresh) thump(f, -8); });
-    box.querySelector('.tally').textContent = n === NAMES.length ? 'You caught all seven of me.' : n ? `You caught ${n} of 7 of me.` : 'There are seven of me on this site. Tap one to catch it.';
-    box.lastChild.textContent = hidden ? 'Bring me back' : 'Hide me';
+    box.querySelector('.tally').textContent = n === NAMES.length ? 'You caught all seven of me.' : n ? `${n} of 7 of me caught.` : 'Seven of me live here. Catch me.';
+    $('hide').textContent = hidden ? 'Show me' : 'Hide me';
   }
 
   addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.hand = e.pointerType === 'mouse' ? 'mouse' : 'thumb'; }, { passive: true });

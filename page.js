@@ -7,9 +7,9 @@
   let topic = body.dataset.topic || '', list = [], groups = [], shown = '', cards = new Map(), ball;
 
   function item(p, tag) {
-    const el = make('article'), about = make('div', '', 'say'), h = make('h3'), a = make('a', 'Full story');
+    const el = make('article'), about = make('div', '', 'say'), h = make('h3'), a = make('a', 'More');
     h.append(make('span', p.title + ': ', 'hidden'), p.words);
-    a.href = `${home}about/?${encodeURIComponent(p.id)}`; a.append(make('span', ' of ' + p.title, 'hidden'));
+    a.href = `${home}about/?${encodeURIComponent(p.id)}`; a.append(make('span', ' about ' + p.title, 'hidden'));
     about.append(h); if (p.line) about.append(make('p', p.line)); about.append(a);
     const o = Tiles.add(p); o.box.dataset.name = p.title; el.append(o.box, about); return el;
   }
@@ -24,28 +24,26 @@
 
   function front() {
     const [big, small] = Repos.FEATURED.map(ids => ids.map(id => list.find(t => t.id === id)).filter(Boolean));
-    const head = (name, who) => { const h = make('header'); h.append(make('h2', name), make('p', who)); return h; };
-    const a = make('section', '', 'featured'), b = make('section'), doors = make('div', '', 'grid doors');
-    if (big.length) a.append(head('Start with yourself', 'Tests you haven’t taken before.'), grid(big, 'swipe'));
+    const a = make('section', '', 'featured'), b = make('section', '', 'rooms'), doors = make('div', '', 'grid doors');
+    if (big.length) a.append(grid(big, 'swipe'));
     if (small.length) a.append(grid(small, 'small'));
-    doors.append(...groups.map(door)); b.append(head('Pick a topic', `${list.length} projects so far.`), doors);
+    doors.append(...groups.map(door)); b.append(make('h2', 'Pick a topic'), doors);
     return a.children.length ? [a, b] : [b];
   }
 
   function inside() {
     const s = groups.find(s => s.id === topic); if (!s) return [make('p', 'Nothing here yet. Pick another topic.', 'none')];
-    const best = s.tiles.length < 5 ? s.tiles.length : 3, out = [grid(s.tiles.slice(0, best), 'best')];
-    if (s.tiles.length > best) out.push(grid(s.tiles.slice(best), 'small'));
-    const el = make('section'); el.append(...out); return [el];
+    // The best few first. A short topic gets one big tile with two beside it, a long one a row of three.
+    const n = s.tiles.length, best = n < 5 ? n : 3, out = [grid(s.tiles.slice(0, best), `best ${n === 3 || n > 4 && n < 8 ? 'hero' : 'n' + best}`)];
+    if (n > best) out.push(grid(s.tiles.slice(best), 'small'));
+    const el = make('section', '', 'topic'); /* never one left over alone */ const rest = n - best, cols = rest % 4 === 1 || rest > 12 ? 5 : 4; el.style.setProperty('--rows', Math.ceil(rest / cols)); el.style.setProperty('--cols', cols); el.append(...out); return [el];
   }
 
+  // Set like a dictionary: the name, then what it is.
   function catalogue() {
-    const el = make('section', '', 'names'), jump = make('nav', '', 'letters'), all = Repos.catalogue(list); jump.setAttribute('aria-label', 'Letters');
-    jump.append(...all.map(([l]) => { const a = make('a', l); a.href = '#' + l; return a; })); el.append(jump);
-    for (const [l, tiles] of all) {
-      const box = make('div', '', 'letter'), h = make('h2', l), ul = make('ul'); box.id = l; h.dataset.wall = '';
-      ul.append(...tiles.map(t => { const li = make('li'), a = make('a', t.title), s = groups.find(s => s.id === t.section), w = make('a', s.short || s.name, 'where'); a.href = t.url; w.href = way(s); li.append(a, make('p', t.line || t.words), w); return li; }));
-      box.append(h, ul); el.append(box);
+    const el = make('section', '', 'names');
+    for (const [l, tiles] of Repos.catalogue(list)) {
+      const ul = make('ul'); ul.append(...tiles.map((t, i) => { const li = make('li'), a = make('a', t.title), p = make('p'); a.href = t.url; if (!i) li.append(make('h2', l)); p.append(a, ' ' + (t.line || t.words)); li.append(p); return li; })); el.append(ul);
     }
     return [el];
   }
@@ -53,7 +51,7 @@
   // Everything that depends on which page this is.
   function draw() {
     const s = places.find(s => s.id === topic);
-    body.classList.toggle('inside', !!topic); body.dataset.topic = topic; $('name').textContent = s ? s.name : ''; $('who').textContent = s ? s.who : '';
+    body.dataset.topic = topic; $('name').textContent = s ? s.name : 'Start with yourself'; $('who').textContent = s ? s.who : 'Tests you haven’t taken before.';
     document.title = s ? `${s.name}: all my cool projects` : 'All my cool projects';
     Tiles.clear(); cards = new Map(); main.replaceChildren(...(!topic ? front() : topic === AZ.id ? catalogue() : inside()));
     for (const a of bar.children) a.pathname === way(s) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
@@ -67,7 +65,7 @@
     if (key === shown) return;
     shown = key; list = next; groups = Repos.grouped(list); Me.know({ total: list.length, list });
     bar.replaceChildren(...[...groups, AZ].map(s => { const a = make('a', s.short || s.name); a.href = way(s); return a; }));
-    q.placeholder = innerWidth < 640 ? 'Search' : `Search ${list.length} projects`; q.setAttribute('aria-label', `Search all ${list.length} projects`);
+    q.placeholder = innerWidth < 900 ? 'Search' : `Search ${list.length} projects`; q.setAttribute('aria-label', `Search all ${list.length} projects`);
     draw(); if (tab()) middle(tab(), 'instant');
   }
 
@@ -76,17 +74,17 @@
   async function go(s, back) {
     const was = tab(), id = s ? s.id : '', mine = ++moving; if (id === topic && !q.value) return scrollTo({ top: 0 });
     const tabs = [...bar.children], to = tabs.find(a => a.pathname === way(s)), dir = !was || !to ? 0 : Math.sign(tabs.indexOf(to) - tabs.indexOf(was));
-    const rail = $('rail'), room = $('who').parentNode, natural = () => room.offsetTop + room.offsetHeight, stuck = rail.getBoundingClientRect().top < 2, soft = !calm.matches && !back;
+    const by = document.querySelector('.by'), wide = matchMedia('(min-width:900px)').matches, natural = by.offsetTop + by.offsetHeight, y = scrollY, soft = !calm.matches && !back;
     q.value = ''; if (!back) { history.replaceState({ y: scrollY }, ''); history.pushState({ y: 0 }, '', way(s)); }
     if (to && was) { was.removeAttribute('aria-current'); to.setAttribute('aria-current', 'page'); middle(to, soft ? 'smooth' : 'instant'); }
     if (soft) Me.travel(was, to); else Me.travel(null, to, true);
-    const parts = [$('name'), $('who'), main], x = dir * 70;
-    if (soft && main.offsetWidth) await Promise.all(parts.map(e => e.animate([{}, { transform: `translateX(${-x}px)`, opacity: 0 }], { duration: 110, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
+    const parts = [$('name'), $('who'), main], off = (d, far) => wide || !d ? `translateY(${(d || 1) * far * .6}px)` : `translateX(${d * far}px)`;
+    if (soft && main.offsetWidth) await Promise.all(parts.map(e => e.animate([{}, { transform: off(-dir, 70), opacity: 0 }], { duration: 110, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
     if (mine !== moving) return;
-    const y = rail.getBoundingClientRect().top; topic = id; draw(); if (to && !was) middle(to, 'instant');
+    topic = id; draw(); if (to && !was) middle(to, 'instant');
     if (back) scrollTo({ top: (history.state && history.state.y) || 0, behavior: 'instant' });
-    else scrollTo({ top: was && to ? Math.max(0, natural() - (stuck ? 0 : y)) : 0, behavior: 'instant' });
-    for (const e of parts) { e.getAnimations().forEach(a => a.cancel()); if (soft) e.animate([{ transform: `translate(${x}px, ${dir ? 0 : 24}px)`, opacity: 0 }, {}], { duration: 420, easing: 'cubic-bezier(.16,1.12,.3,1)' }); }
+    else scrollTo({ top: wide || !was || !to ? 0 : Math.min(y, natural), behavior: 'instant' });
+    for (const e of parts) { e.getAnimations().forEach(a => a.cancel()); if (soft) e.animate([{ transform: off(dir, 70), opacity: 0 }, {}], { duration: 420, easing: 'cubic-bezier(.16,1.12,.3,1)' }); }
     if (!back && !was) $('name').setAttribute('tabindex', '-1'), $('name').focus({ preventScroll: true });
   }
   const placeOf = url => url.origin !== location.origin ? undefined : url.pathname === home ? null : places.find(s => way(s) === url.pathname);
@@ -107,7 +105,7 @@
     const hits = window.find(list, Repos.SECTIONS, text).slice(0, 24), fresh = [];
     found.replaceChildren(...hits.map(t => { if (!cards.has(t.id)) { const n = live.length; cards.set(t.id, item(t)); fresh.push(live[n]); } return cards.get(t.id); }));
     Tiles.start(fresh); said.textContent = hits.length ? `${hits.length} project${hits.length > 1 ? 's' : ''}` : 'Nothing by that name yet. Try one word, like “memory”.';
-    if (!was) scrollTo({ top: 0, behavior: 'instant' }); Me.search(hits.length);
+    Me.search(hits.length);
   }
   const keep = () => history.replaceState(history.state, '', location.pathname + (q.value.trim() ? '?q=' + encodeURIComponent(q.value.trim()) : ''));
   q.addEventListener('input', () => { search(); keep(); });
