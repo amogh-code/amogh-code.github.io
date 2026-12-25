@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#101a1c">
 <meta property="og:title" content="50 hours">
-<meta property="og:description" content="I'm sorry.">
+<meta property="og:description" content="I’m asking for an apology.">
 <title>50 hours</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a1c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f0b978'/%3E%3C/svg%3E">
 <link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,13 +54,13 @@ h1{font-weight:400;font-size:clamp(3.5rem,19vw,5.75rem);line-height:.95;letter-s
   <p class="until" id="until">left, until Monday 28 December, 4:17 AM IST</p>
   <div class="hours" id="hours" aria-hidden="true"></div>
 
-  <!-- ===== THE APOLOGY: change the words between the <p> tags ===== -->
+  <!-- ===== THE MESSAGE: change the words between the <p> tags ===== -->
   <div class="sorry">
-    <p>I’m sorry.</p>
-    <p>I got this wrong, and I’m not going to explain it away or ask you to make it easier for me.</p>
-    <p>You don’t owe me an answer. I just wanted to say it to you plainly.</p>
+    <p>I’m asking for an apology.</p>
+    <p>Not a long one, and not a perfect one. Just an honest one, in your own words.</p>
+    <p>You have 50 hours. I’d like to hear it from you.</p>
   </div>
-  <!-- ===== END OF THE APOLOGY ===== -->
+  <!-- ===== END OF THE MESSAGE ===== -->
 </main>
 <script>
 const END = Date.parse("2026-12-28T04:17:00+05:30"), HOURS = 50, H = 3600000;
@@ -75,7 +75,7 @@ function tick() {
   const gone = Math.min(HOURS, Math.max(0, HOURS - left / H));
   [...grid.children].forEach((b, i) => b.style.setProperty("--f", Math.min(1, Math.max(0, gone - i)).toFixed(3)));
   document.documentElement.style.setProperty("--gone", (gone / HOURS).toFixed(4));
-  if (!left) { document.getElementById("until").textContent = "The 50 hours are over. I’m still sorry."; return; }
+  if (!left) { document.getElementById("until").textContent = "The 50 hours are over."; return; }
   setTimeout(tick, left % 1000 || 1000);
 }
 // start the heartbeat on the same moment the seconds change
