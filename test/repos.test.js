@@ -28,11 +28,11 @@ test('without GitHub every listed project still shows, each with two words and o
   const t = R.tiles(R.FALLBACK), rows = R.SECTIONS.flatMap(s => s.rows);
   assert.deepEqual(t.map(x => x.id), rows.map(r => r[0])); assert.equal(new Set(t.map(x => x.id)).size, t.length);
   for (const x of t) { assert.equal(x.words.split(' ').length, 2, x.id); assert.notEqual(x.words.toLowerCase(), x.title.toLowerCase()); assert.ok(x.line.length > 20 && x.line.length <= 90, x.id + ' ' + x.line.length); assert.match(x.line, /[.?]$/); }
-  assert.equal(t[0].section, 'mind'); assert.equal(t.find(x => x.section === 'philosophy').id, 'theask'); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
+  assert.deepEqual([...new Set(t.map(x => x.section))].slice(0, 4), ['tests', 'mind', 'philosophy', 'maths']); assert.equal(t.find(x => x.section === 'philosophy').id, 'theask'); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
   for (const id of R.FEATURED.flat()) assert.ok(t.some(x => x.id === id), id);
 });
 test('sites with their own address are always listed, and only once', () => {
-  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['theask', 'Question everything'], ['miyog', 'Inventing invention'], ['destroyherbalifeindia', 'Proof first']]);
+  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['theask', 'Ideas library'], ['miyog', 'Invention research'], ['destroyherbalifeindia', 'Legal help']]);
   assert.equal(R.tiles([repo('miyog', { homepage: 'miyog.si' })]).filter(t => /miyog/.test(t.url)).length, 1);
 });
 const x = { homepage: 'https://x.com' }, where = (r, d) => R.tiles([r], d ? { [r.name]: d } : {}).find(t => t.id === r.name).section;
@@ -46,6 +46,17 @@ test('a new project picks its section: project.json, then a topic, then its desc
   assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'startups' }), 'startups');
   assert.equal(where(repo('a', { ...x, description: 'Zzz' }), { section: 'nonsense' }), 'new');
 });
+test('a description lands in the topic it says most about', () => {
+  const said = { 'A virtual chemistry lab: mix chemicals and watch the reaction': 'lab', 'Design a drug molecule that fits a protein': 'lab', 'Bring your own data and train a machine learning model on it': 'computers', 'Randomness is a lie: chance, dice and random numbers': 'maths', 'Describe an experiment and run it': 'lab', 'Two devices talk using only sound': 'sound' };
+  for (const [description, section] of Object.entries(said)) assert.equal(where(repo('a', { ...x, description })), section, description);
+});
+test('the newest projects are picked by date, and never one that is already featured', () => {
+  const list = R.tiles([...R.FALLBACK, repo('a', x), repo('novum', { ...x, created_at: '2028-01-01T00:00:00Z' })]), five = R.newest(list, 5);
+  assert.equal(five[0].id, 'a'); assert.equal(five[1].id, 'one-strip'); assert.equal(five.length, 5); assert.ok(five.every(t => !R.FEATURED.flat().includes(t.id)));
+});
+test('topics that belong together stand together, and none is too long for a screen', () => {
+  const sets = R.SECTIONS.map(s => s.set); assert.deepEqual(sets, [...sets].sort()); for (const s of R.SECTIONS) assert.ok(s.rows.length <= 12, s.name + ': time to split it');
+});
 test('wow decides how high a new project stands, newest first among equals', () => {
   const list = ['old', 'mid', 'big', 'new'].map((n, i) => repo(n, { ...x, created_at: `2027-01-0${i + 1}T00:00:00Z` }));
   const d = { old: { section: 'space' }, mid: { section: 'space', wow: 1 }, big: { section: 'space', wow: 3 }, new: { section: 'space' } };
@@ -53,10 +64,10 @@ test('wow decides how high a new project stands, newest first among equals', () 
   const s = R.tiles([...R.FALLBACK, ...list], d).filter(t => t.section === 'space').map(t => t.id);
   assert.deepEqual(s, ['mission-architect', 'arcadia', 'exoplanet-hunter', 'big', 'universe-tuner', 'near-miss', 'new', 'old', 'sky-tonight', 'panchang', 'mid']);
 });
-test('the line: project.json first, then ours, then the first sentence, then the description', () => {
+test('the line: ours for a listed project, else project.json, then the first sentence, then the description', () => {
   const line = (r, d) => R.tiles([r], { [r.name]: d }).find(t => t.id === r.name).line;
-  assert.equal(line(repo('foley', x), { line: 'Mine.', what: 'No. Not this.' }), 'Mine.');
-  assert.match(line(repo('foley', x), { what: 'No. Not this.' }), /^Record any sound/);
+  assert.match(line(repo('foley', x), { line: 'Mine.', what: 'No. Not this.' }), /^Record any sound/);
+  assert.equal(line(repo('a', x), { line: 'Mine.', what: 'No. Not this.' }), 'Mine.');
   assert.equal(line(repo('a', x), { what: ['First bit. Second bit.'] }), 'First bit.');
   assert.equal(line(repo('a', { ...x, description: 'Said on GitHub' }), {}), 'Said on GitHub');
 });

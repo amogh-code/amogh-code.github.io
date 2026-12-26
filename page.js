@@ -17,16 +17,17 @@
 
   // A topic is a black door. Behind it is its own page.
   function door(s) {
-    const el = make('article', '', 'door'), o = Tiles.add({ url: way(s), title: s.short || s.name, art: s.art }), about = make('div', '', 'say'), n = s.tiles.length;
+    const el = make('article', '', 'door'), o = Tiles.add({ url: way(s), title: s.name, art: s.art }), about = make('div', '', 'say'), n = s.tiles.length;
     o.box.setAttribute('aria-label', `${s.name}, ${n} project${n > 1 ? 's' : ''}`);
     about.append(make('p', s.who), make('p', `${n} project${n > 1 ? 's' : ''}`, 'count')); el.append(o.box, about); return el;
   }
 
   function front() {
     const [big, small] = Repos.FEATURED.map(ids => ids.map(id => list.find(t => t.id === id)).filter(Boolean));
-    const a = make('section', '', 'featured'), b = make('section', '', 'rooms'), doors = make('div', '', 'grid doors');
+    const a = make('section', '', 'featured'), fresh = make('section', '', 'landed'), latest = Repos.newest(list, 5), b = make('section', '', 'rooms'), doors = make('div', '', 'grid doors');
     if (big.length) a.append(grid(big, 'swipe'));
     if (small.length) a.append(grid(small, 'small'));
+    if (latest.length) { fresh.append(make('h2', 'Just landed'), grid(latest, '')); a.append(fresh); }
     doors.append(...groups.map(door)); b.append(make('h2', 'Pick a topic'), doors);
     return a.children.length ? [a, b] : [b];
   }
@@ -36,7 +37,7 @@
     // The best few first. A short topic gets one big tile with two beside it, a long one a row of three.
     const n = s.tiles.length, best = n < 5 ? n : 3, out = [grid(s.tiles.slice(0, best), `best ${n === 3 || n > 4 && n < 8 ? 'hero' : 'n' + best}`)];
     if (n > best) out.push(grid(s.tiles.slice(best), 'small'));
-    const el = make('section', '', 'topic'); /* never one left over alone */ const rest = n - best, cols = rest % 4 === 1 || rest > 12 ? 5 : 4; el.style.setProperty('--rows', Math.ceil(rest / cols)); el.style.setProperty('--cols', cols); el.append(...out); return [el];
+    const el = make('section', '', 'topic'); /* never one left over alone */ const rest = n - best, cols = rest % 4 === 1 || rest > 12 ? 5 : 4; el.style.setProperty('--rows', Math.ceil(rest / cols)); el.style.setProperty('--cols', cols); el.style.setProperty('--few', rest % 3 === 1 ? 4 : 3); el.append(...out); return [el];
   }
 
   // Set like a dictionary: the name, then what it is.
@@ -64,7 +65,7 @@
     const next = Repos.tiles(repos, details), key = JSON.stringify(next);
     if (key === shown) return;
     shown = key; list = next; groups = Repos.grouped(list); Me.know({ total: list.length, list });
-    bar.replaceChildren(...[...groups, AZ].map(s => { const a = make('a', s.short || s.name); a.href = way(s); return a; }));
+    bar.replaceChildren(...[...groups, AZ].map((s, i, all) => { const a = make('a', s.name, i && all[i - 1].set !== s.set ? 'gap' : ''); a.href = way(s); return a; })); bar.style.setProperty('--n', groups.length + 1);
     q.placeholder = innerWidth < 1180 ? 'Search' : `Search ${list.length} projects`; q.setAttribute('aria-label', `Search all ${list.length} projects`);
     draw(); if (tab()) middle(tab(), 'instant');
   }

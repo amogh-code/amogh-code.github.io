@@ -16,7 +16,7 @@ window.LINES = {
   topics: {
     mind: ['I know why you clicked this.', 'How does that make you feel?'], philosophy: ['Is it a tile, or my idea of a tile?', 'Why? No, really. Why?'], maths: ['I can count to {total}. Want to see?', 'Let x be me.'],
     learn: ['We’ve met. You forgot.', 'I had a line for this. I forgot it.'], tests: ['There are no wrong answers. Some are funny.', 'No copying.'], earth: ['I’m also a force of nature.', 'Technically I’m wildlife.'],
-    space: ['Low gravity here. Watch.', 'One small jump for me.'], power: ['Vote for me.', 'Tariff on every click.'], india: ['Reddy Anna said five minutes.', 'Adjust, please.'], sound: ['Finally, a use for these headphones.', 'Shh. Good part.'],
+    space: ['Low gravity here. Watch.', 'One small jump for me.'], power: ['Vote for me.', 'Tariff on every click.'], india: ['Reddy Anna said five minutes.', 'Adjust, please.'], computers: ['It’s just switches. So many switches.', 'I’m made of pixels. Be nice to them.'], lab: ['Safety goggles? I’m two-dimensional.', 'Don’t mix those two. Or do.'], sound: ['Finally, a use for these headphones.', 'Shh. Good part.'],
     startups: ['Please hold. I’m pivoting.'], tools: ['I’m also a tool. Wait.', 'Have you tried turning me off and on?'], new: ['Still warm.'], az: ['A is for Amogh.', 'I read it all. I liked the letters.'],
   },
 };

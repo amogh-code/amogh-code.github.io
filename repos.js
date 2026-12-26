@@ -17,7 +17,7 @@
     { name: 'destroyherbalifeindia', homepage: 'https://destroyherbalifeindia.online/' },
   ];
 
-  const { SECTIONS, FEATURED, CHECKED, AZ } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
+  const { SECTIONS, FEATURED, CHECKED, BORN, AZ } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
   const LISTED = new Map(SECTIONS.flatMap(s => s.rows.map(([name, title, words, line, art], i) => [name, { section: s.id, i, of: s.rows.length, title, words, line, art }])));
 
   // Art for everything else, dealt down the page.
@@ -26,7 +26,7 @@
 
   // Shown at once, and kept if GitHub can't be reached: everything in sections.js.
   const FALLBACK = [...LISTED.keys()].filter(n => !SITES.some(s => s.name === n)).map(name => ({
-    name, description: '', homepage: `https://${USER}.github.io/${name}/`, has_pages: true, created_at: PAGES_COUNT_FROM, pushed_at: '', topics: [],
+    name, description: '', homepage: `https://${USER}.github.io/${name}/`, has_pages: true, created_at: BORN[name] || PAGES_COUNT_FROM, pushed_at: '', topics: [],
   }));
 
   const STOP = new Set(('a an the and or but of for to in on at by with from into onto your you my our their his her its it i we they ' +
@@ -92,8 +92,8 @@
 
   // One sentence that says what the thing is.
   function oneLine(repo, d, k) {
-    const own = text(d.line); if (own) return own.slice(0, 140);
-    return (k && k.line) || first(text([].concat(d.what)[0]) || text(repo.description));
+    if (k) return k.line;
+    return text(d.line).slice(0, 140) || first(text([].concat(d.what)[0]) || text(repo.description));
   }
 
   // Which section, and how high in it. A repo says so itself with "section" and "wow" (1 to 3) in project.json,
@@ -102,7 +102,9 @@
     const topics = repo.topics || [], pick = id => SECTIONS.find(s => s.id === id);
     const asked = pick(text(d.section).toLowerCase()) || pick((topics.find(t => /^in-/.test(t)) || '').slice(3));
     const about = [repo.name.replace(/[-_]/g, ' '), repo.description, d.words, text([].concat(d.what)[0])].filter(Boolean).join(' ');
-    const section = k ? k.section : (asked || SECTIONS.find(s => s.guess && s.guess.test(about)) || pick('new')).id;
+    // Of the topics whose words turn up in it, the one with the most. The earlier topic wins a tie.
+    const guess = () => SECTIONS.map(s => ({ s, n: s.guess ? new Set((about.match(s.guess) || []).map(w => w.toLowerCase())).size : 0 })).reduce((a, b) => (b.n > a.n ? b : a), { n: 0 }).s;
+    const section = k ? k.section : (asked || guess() || pick('new')).id;
     // Listed projects count as 3, 2 or 1 by where they stand, so a new one can slot in between.
     const says = Number(d.wow) || Number((topics.find(t => /^wow-[123]$/.test(t)) || '').slice(4)) || 2;
     return { section, wow: k ? 3 - Math.floor(k.i * 3 / k.of) : Math.min(3, Math.max(1, Math.round(says))), i: k ? k.i : Infinity };
@@ -120,20 +122,20 @@
 
     const at = id => SECTIONS.findIndex(s => s.id === id), dealt = [];
     return live.map(({ repo, url }) => {
-      const d = details[repo.name] || {}, k = LISTED.get(repo.name), chosen = (repo.topics || []).some(t => /^is-/.test(t));
+      const d = details[repo.name] || {}, k = LISTED.get(repo.name);
       return {
         id: repo.name, url, born: repo.created_at, ...placed(repo, d, k),
-        title: text(d.title).slice(0, 40) || (k ? k.title : title(repo.name)),
-        words: isTwo(d.words) && !(k && same(d.words, k.title)) ? cap(d.words.trim()) : k && !chosen ? k.words : twoWords(repo),
+        title: k ? k.title : text(d.title).slice(0, 40) || title(repo.name),
+        words: k ? k.words : isTwo(d.words) && !same(d.words, text(d.title) || title(repo.name)) ? cap(d.words.trim()) : twoWords(repo),
         line: oneLine(repo, d, k), art: k && k.art,
       };
     }).sort((a, b) => at(a.section) - at(b.section) || b.wow - a.wow || a.i - b.i || (a.born < b.born ? 1 : -1))
-      .map(({ id, url, section, title, words, line, art }, i, all) => {
+      .map(({ id, url, section, title, words, line, art, born }, i, all) => {
         const near = [...dealt.slice(-3), ...all.slice(i + 1, i + 3).map(t => t.art)], long = title.length > 14 || /\S{10}/.test(title);
         const fits = ART.filter(x => !near.includes(x) && !(long && SHORT.includes(x)));
         const next = art || fits.sort((a, b) => dealt.lastIndexOf(a) - dealt.lastIndexOf(b))[0]; // the one seen longest ago
         dealt.push(next);
-        return { id, url, section, title, words, line, art: next };
+        return { id, url, section, title, words, line, art: next, born };
       });
   }
 
@@ -144,6 +146,9 @@
   // The same tiles, grouped by topic. Empty topics stay away.
   const grouped = list => SECTIONS.map(s => ({ ...s, tiles: list.filter(t => t.section === s.id) })).filter(s => s.tiles.length);
 
+  // The newest few that aren't already featured.
+  const newest = (list, n) => list.filter(t => t.born && !FEATURED.flat().includes(t.id)).sort((a, b) => (a.born < b.born ? 1 : a.born > b.born ? -1 : 0)).slice(0, n);
+
   // [['A', [tiles]], ['B', ...]]. "The Ask" is under A, and names that start with a digit share "0-9".
   function catalogue(list) {
     const key = t => t.title.replace(/^the /i, ''), by = new Map();
@@ -153,6 +158,6 @@
     return [...by];
   }
 
-  const api = { USER, SITES, SECTIONS, AZ, catalogue, CREDIT, FALLBACK, FEATURED, tiles, grouped, stale, twoWords, title, link, first };
+  const api = { USER, SITES, SECTIONS, AZ, catalogue, CREDIT, FALLBACK, FEATURED, tiles, grouped, newest, stale, twoWords, title, link, first };
   if (typeof module !== 'undefined') module.exports = api; else root.Repos = api;
 })(this);

@@ -42,18 +42,20 @@ The page opens with the project running in a small window. Only first sentences 
 
 | `section` | Heading | Goes here |
 | --- | --- | --- |
+| `tests` | Tests of you | the visitor finds out something about themselves |
 | `mind` | Psychology | biases, habits, attention, feelings, decisions |
 | `philosophy` | Philosophy | big questions, ethics, meaning, how we know things |
-| `earth` | Earth and life | nature, climate, animals, the body |
+| `maths` | Maths | proofs, numbers, chance, randomness, everyday maths |
+| `learn` | Learning and memory | remembering, studying, teaching, history |
+| `computers` | Computers | chips, algorithms, files, privacy and proofs, models trained on data, generated worlds |
+| `lab` | Science lab | chemistry, medicine, drug design, physics, experiments you run |
+| `earth` | Life and Earth | cells, evolution, animals, the body, climate, oceans |
 | `space` | Space | planets, stars, satellites, the sky |
-| `india` | How India works | trains, rivers, food, scripts, anything about how the country runs |
 | `power` | Money and power | economics, elections, governing, bargaining |
-| `tests` | Tests of you | the visitor finds out something about themselves |
-| `learn` | Memory and learning | remembering, studying, teaching |
-| `maths` | Maths and science | proofs, physics, experiments, computers |
-| `sound` | Music, talk and history | music, voice, language, stories, the past |
-| `tools` | Tools | something you'd use for a real problem |
+| `india` | India | trains, rivers, food, scripts, anything about how the country runs |
+| `sound` | Sound and language | music, voice, messages by sound, words |
 | `startups` | Startups | a real product or company |
+| `tools` | Tools | something you'd use for a real problem |
 
 `wow` is how high the project stands in its section. Be strict, most things are a 2.
 
@@ -61,9 +63,13 @@ The page opens with the project running in a small window. Only first sentences 
 - `2`: a strong, polished thing with one great idea
 - `1`: small, quick or plain
 
+`words` are exactly two words that say what the thing is: "Mars colony", "Voting systems", "Asteroid defence". A stranger should get it without opening it. Not a riddle, and not the name again.
+
 `line` is one sentence, under 90 characters, that tells a stranger what the thing is and what they do in it. "Take one species out of a real food web and watch what falls with it." Not a slogan, and not the name again.
 
-Topics work too: `in-sound` and `wow-2`. With neither, the description decides, and if that says nothing the project waits in "Just landed". What is featured on the front page, and the order of everything listed so far, are set by hand in `sections.js`.
+Topics work too: `in-sound` and `wow-2`. With neither, the description decides, and if that says nothing the project waits in "Everything else". "Just landed" on the front page is the newest five by date and needs no editing.
+
+What is featured, and the order, words and line of everything listed so far, are set by hand in `sections.js`, and win over a project's own `project.json` on this page. A topic fits one laptop screen up to about 12 projects. A test fails past that: split the topic.
 
 ## Files
 

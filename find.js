@@ -14,7 +14,7 @@
 
   const kept = new WeakMap();
   function words(t, topic) {
-    if (!kept.has(t)) kept.set(t, [[plain(t.title), 10], [plain(t.words), 6], [[...plain(topic.name), ...plain(topic.short)], 5], [plain(t.line), 4], [plain(topic.tags), 3], [plain(t.id + ' ' + (t.more || '')), 2]]);
+    if (!kept.has(t)) kept.set(t, [[plain(t.title), 10], [plain(t.words), 6], [plain(topic.name), 5], [plain(t.line), 4], [plain(topic.tags), 3], [plain(t.id + ' ' + (t.more || '')), 2]]);
     return kept.get(t);
   }
 

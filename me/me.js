@@ -169,7 +169,7 @@
     const s = spot(who === 'school' ? 74 : who === 'me' ? 44 : C[who][2] + 2, REACH[who]); return s && hide(t, who, s);
   }
   async function cameo(t) {
-    const deep = scrollY + innerHeight > document.documentElement.scrollHeight - 90;
+    const deep = scrollY > 60 && scrollY + innerHeight > document.documentElement.scrollHeight - 90;
     if (deep && !said.has('floor')) { said.set('floor', 1); return rise(t, 'clean', L.clean[2]); }
     for (let i = 0; i < 4; i++) { const show = act(t, deal()); if (show) return show; }
     if (Math.random() < .5) return rise(t, deal());
@@ -216,7 +216,13 @@
     await t.rest(900); const ms = say(w.w, line(words('think')), f); await t.over(ms / 1000, k => { f.sy = 1 + .008 * Math.sin(k * ms / 300); }); hush(w.w); await t.rest(700);
     await t.over(.5, k => { f.r = -f.flip * 9 * k * k; }); w.w.classList.remove('over'); f.to(w.clip); await t.over(.4, k => { f.r = -f.flip * (9 + 60 * k); f.y = seat + k * k * 150 * P; }); thump(s.box, 4);
   }
+  function gap() { // where along the bottom of the window he covers the least
+    const { text, art } = around(), all = [...text, ...art.map(a => a.r)], from = wide.matches ? $('rail').getBoundingClientRect().right + 90 : 70, at = [];
+    for (let x = from; x < innerWidth - 90; x += 24) { const me = { left: x - 62, right: x + 62, top: innerHeight - 150, bottom: innerHeight }; at.push({ x, cost: all.reduce((n, r) => n + cross(me, r), 0) + Math.abs(x - innerWidth / 2) }); }
+    return at.sort((a, b) => a.cost - b.cost)[0];
+  }
   async function rise(t, who, text) { // from the bottom of the window
+    const g = gap(); low.style.left = g ? g.x + 'px' : '';
     const f = now = figure(low, who).show(who === 'me' ? 'stand' : who), full = who === 'me' ? 66 : who === 'think' ? 98 : who === 'awake' ? 104 : REACH[who] + 14, y = v => (f.ay - v) * P; f.x = 0; f.y = y(0); if (who === 'awake') { f.x = -28 * P; f.mate = figure(low, who).show('wall'); f.mate.dx = 50 * P; f.mate.dy = 0; } // he leans on the wall he corrected
     await t.over(.34, k => { f.y = y(full * back(k)); }); const ms = say(low, text || line(words(who)), f); await t.over(ms / 1000 + .5, k => { f.r = 2 * Math.sin(k * 12) * (1 - k); }); hush(low); await t.over(.2, k => { f.y = y(full * (1 - k * k)); });
   }
@@ -234,7 +240,7 @@
 
   }
   async function party(t) {
-    clean(); const gap = Math.min(64 * P, innerWidth / (NAMES.length + .4)), all = NAMES.map((n, i) => { const f = figure(low, n).show(n === 'me' ? 'stand' : n); f.x = (i - (NAMES.length - 1) / 2) * gap; f.y = 130 * P; return f; }); now = all[4]; let s = 0, told = false;
+    clean(); low.style.left = ''; const gap = Math.min(64 * P, innerWidth / (NAMES.length + .4)), all = NAMES.map((n, i) => { const f = figure(low, n).show(n === 'me' ? 'stand' : n); f.x = (i - (NAMES.length - 1) / 2) * gap; f.y = 130 * P; return f; }); now = all[4]; let s = 0, told = false;
     while (s < 5.2) { s += await t.tick(); all.forEach((f, i) => { const k = clamp((s - i * .09) * 3, 0, 1), e = clamp((s - 4.6) * 2.6, 0, 1); f.y = (f.ay - 62 * back(k) * (1 - e)) * P - Math.abs(Math.sin(s * 6 + i * .7)) * 9 * P * (k === 1); f.draw(); }); if (!told && s > 1) { told = true; say(low, L.party, all[4]); } if (s > 4.5) hush(low); }
   }
 
