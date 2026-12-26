@@ -31,7 +31,7 @@ function guess(g) {
 }
 
 async function make(name) {
-  const s = (await import(new URL(`specs/${name}.mjs`, here))).default, root = `${base}/${name}/${s.dir || ''}`;
+  const s = (await import(new URL(`specs/${name}.mjs`, here))).default, at = s.at || name, root = `${base}/${at}/${s.dir || ''}`; // `at`: a folder inside another repo
   const pic = (id, alt, eager) => {
     const f = x => ['webp', 'jpg'].map(e => `start/${id}${x}.${e}`).find(p => existsSync(`${root}/${p}`)), d = f(''), p = f('-p');
     if (!d) throw new Error(`${name}: no picture start/${id}`);
@@ -42,7 +42,7 @@ async function make(name) {
   const t = s.theme, long = Math.max(...(s.h1 || s.name).replace(/<[^>]+>/g, ' ').split(/[\s-]+/).map(w => [...w].length)), fw = t.fw || .6;
   t.vars.h1 ??= `clamp(40px,${Math.min(7.2, 29 / (long * fw)).toFixed(2)}vw,124px)`; t.vars.h1p ??= `min(${Math.min(16, 88 / (long * fw)).toFixed(1)}vw,72px)`;
   const vars = Object.entries(t.vars).map(([k, v]) => `--${k}:${v}`).join(';');
-  const url = `https://amogh-code.github.io/${name}/`;
+  const url = `https://amogh-code.github.io/${at}/`;
   const html = `<!doctype html>
 <html lang="en">
 <head>

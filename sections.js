@@ -14,9 +14,10 @@
   const BORN = { 'one-strip': '2026-12-25T13:39', 'tiny-counter': '2026-12-24T13:59:16', 'unbreakable-file': '2026-12-24T13:59:02', 'offline-merge': '2026-12-24T13:58:45', evolver: '2026-12-24T13:58:31', 'unfakeable-record': '2026-12-24T11:13', 'world-from-a-seed': '2026-12-24T11:11' };
 
   const SECTIONS = [
-    { id: 'tests', slug: 'tests', set: 1, name: 'Tests of you', who: 'For people who are curious about themselves.', art: 'eyes', tags: 'test quiz iq eq personality psychology creative creativity emotional', guess: /\b(iq|eq|personality|creativity|handwriting|intelligence test|test of)\b/gi, rows: [
+    { id: 'tests', slug: 'tests', set: 1, name: 'Tests of you', who: 'For people who are curious about themselves.', art: 'eyes', tags: 'test quiz iq eq learning ability personality psychology creative creativity emotional', guess: /\b(iq|eq|personality|creativity|handwriting|intelligence test|test of)\b/gi, rows: [
       ['novum', 'Novum', 'Intelligence test', 'Novum is an intelligence test with no questions.', 'angle'],
       ['fulgurite', 'Fulgurite', 'Creativity test', 'A test where you hide the pattern instead of finding it.', 'circles'],
+      ['crease', 'Crease', 'Learning test', 'Seven short tests fold a sheet of paper, and it opens to show how you learned.', 'slices'],
       ['unsaid', 'Unsaid', 'Emotions test', 'Read other people’s feelings, drawn as moving air.', 'eyes'],
       ['longhand', 'Longhand', 'Handwriting reader', 'Put your handwriting on a light table and see what it gives away.', 'slant'],
     ] },

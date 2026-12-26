@@ -10,11 +10,12 @@
   // Never shown. (3dprintsindia: its link was dead on 2026-12-23.)
   const HIDDEN = [USER + '.github.io', '3dprintsindia'];
 
-  // Projects that live on their own address. Their write-ups are in sites/.
+  // Projects that live on their own address, or in a folder of another repo. Their write-ups are in sites/.
   const SITES = [
     { name: 'theask', homepage: 'https://www.theask.club/' },
     { name: 'miyog', homepage: 'https://miyog.si/' },
     { name: 'destroyherbalifeindia', homepage: 'https://destroyherbalifeindia.online/' },
+    { name: 'crease', homepage: 'https://amogh-code.github.io/ask-university/crease/', created_at: '2026-12-26T14:20:00Z' },
   ];
 
   const { SECTIONS, FEATURED, CHECKED, BORN, AZ } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
@@ -117,7 +118,7 @@
       .filter(r => !r.fork && !r.archived && !r.private && !HIDDEN.includes(r.name) && !(r.topics || []).includes('hide'))
       .map(r => ({ repo: r, url: link(r) }))
       .filter(x => x.url);
-    const host = u => new URL(u).hostname.replace(/^www\./, '');
+    const host = u => { const { hostname: h, pathname } = new URL(u); return h === `${USER}.github.io` ? h + pathname : h.replace(/^www\./, ''); }; // everything on our own Pages shares one hostname
     for (const s of SITES) if (!live.some(x => x.repo.name === s.name || host(x.url) === host(s.homepage))) live.push({ repo: { created_at: '', ...s }, url: s.homepage });
 
     const at = id => SECTIONS.findIndex(s => s.id === id), dealt = [];

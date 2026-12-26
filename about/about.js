@@ -152,6 +152,7 @@
     h.append(name, t.words); open.className = 'open';
     go.append(open);
     if (repos.some(r => r.name === id && r.homepage !== '') || !Repos.SITES.some(s => s.name === id)) go.append(anchor('See code', `https://github.com/${Repos.USER}/${encodeURIComponent(id)}`));
+    else if (d && web(d.code)) go.append(anchor('See code', web(d.code)));
     main.replaceChildren(h, live(t, d), go);
     Tiles.start();
     if (d) fromJson(d, t);

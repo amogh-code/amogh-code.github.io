@@ -32,8 +32,9 @@ test('without GitHub every listed project still shows, each with two words and o
   for (const id of R.FEATURED.flat()) assert.ok(t.some(x => x.id === id), id);
 });
 test('sites with their own address are always listed, and only once', () => {
-  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['theask', 'Ideas library'], ['miyog', 'Invention research'], ['destroyherbalifeindia', 'Legal help']]);
+  assert.deepEqual(R.tiles([]).map(t => [t.id, t.words]), [['crease', 'Learning test'], ['theask', 'Ideas library'], ['miyog', 'Invention research'], ['destroyherbalifeindia', 'Legal help']]);
   assert.equal(R.tiles([repo('miyog', { homepage: 'miyog.si' })]).filter(t => /miyog/.test(t.url)).length, 1);
+  assert.ok(R.tiles([repo('foley', { has_pages: true })]).some(t => t.id === 'crease'), 'another project on our own Pages does not hide it');
 });
 const x = { homepage: 'https://x.com' }, where = (r, d) => R.tiles([r], d ? { [r.name]: d } : {}).find(t => t.id === r.name).section;
 test('a new project picks its section: project.json, then a topic, then its description', () => {
@@ -52,7 +53,7 @@ test('a description lands in the topic it says most about', () => {
 });
 test('the newest projects are picked by date, and never one that is already featured', () => {
   const list = R.tiles([...R.FALLBACK, repo('a', x), repo('novum', { ...x, created_at: '2028-01-01T00:00:00Z' })]), five = R.newest(list, 5);
-  assert.equal(five[0].id, 'a'); assert.equal(five[1].id, 'one-strip'); assert.equal(five.length, 5); assert.ok(five.every(t => !R.FEATURED.flat().includes(t.id)));
+  assert.equal(five[0].id, 'a'); assert.equal(five[1].id, 'crease'); assert.equal(five.length, 5); assert.ok(five.every(t => !R.FEATURED.flat().includes(t.id)));
 });
 test('topics that belong together stand together, and none is too long for a screen', () => {
   const sets = R.SECTIONS.map(s => s.set); assert.deepEqual(sets, [...sets].sort()); for (const s of R.SECTIONS) assert.ok(s.rows.length <= 12, s.name + ': time to split it');

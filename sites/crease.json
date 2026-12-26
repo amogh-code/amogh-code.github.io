@@ -1,0 +1,57 @@
+{
+  "title": "Crease",
+  "words": "Learning test",
+  "line": "Seven short tests fold a sheet of paper, and it opens to show how you learned.",
+  "section": "tests",
+  "play": "play.html",
+  "code": "https://github.com/amogh-code/ask-university/tree/main/crease",
+  "what": [
+    "Crease is a test of how you learn: how fast, how much, and what is still there afterwards.",
+    "You are a sheet of paper. Seven short tests each fold it once, and how deep depends on what you did. At the end it opens into your own crease pattern.",
+    "It is also the front door of ASK University. Results set the reading times, the size of a lesson step and the first review. Your taste sets what opens first and how the pages look. You can skip the test and just choose."
+  ],
+  "pictures": [
+    { "src": "shots/sheet.webp", "say": "Your results, and how sure each one is" },
+    { "src": "shots/words.webp", "say": "Twelve words of Basque" },
+    { "src": "shots/holes.webp", "say": "Unfold it in your head" },
+    { "src": "shots/worms.webp", "say": "Darwin, on worms" },
+    { "src": "shots/ways.webp", "say": "Six ways to learn, tasted" },
+    { "src": "shots/choose.webp", "say": "Or just choose" }
+  ],
+  "use": [
+    "Grab a corner and fold the paper. Then press Start.",
+    "Do the seven tests. About 20 minutes, and it keeps your place if you stop.",
+    "Guess how much you kept, then find out.",
+    "Open your sheet, and pick how the university opens for you.",
+    "Come back tomorrow. It asks for the words once more."
+  ],
+  "built": [
+    "The paper is really folded. Every fold splits the sheet along a line and flips one side, so the pattern you see at the end is the one those folds would leave.",
+    "Reading speed is only counted if you understood the text, and it is compared with what is usual for words of that length.",
+    "The words are Basque because it has no known relative, so almost nobody arrives with a head start.",
+    "Every school reads one small file, so a choice made here follows you into all of them. It never leaves your browser."
+  ],
+  "stack": [
+    { "name": "Canvas 2D", "why": "folds, creases and shadows of the paper" },
+    { "name": "SVG", "why": "the eighteen paper figures" },
+    { "name": "Web Audio", "why": "the rustle, made from noise" },
+    { "name": "Plain JavaScript modules", "why": "no framework, no build step, no server" }
+  ],
+  "research": [
+    { "text": "Learning styles worked as promised in about a quarter of the measurements, so nobody is given a type.", "source": "Clinton-Lisell and Litzinger, 2024", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11270031/" },
+    { "text": "People who learn a list in fewer rounds also keep more of it two days later.", "source": "Zerr, 2017", "url": "https://core.ac.uk/download/233212271.pdf" },
+    { "text": "Most adults read 175 to 300 words a minute.", "source": "Brysbaert, 2019", "url": "https://doi.org/10.1016/j.jml.2019.104047" },
+    { "text": "Most adults can follow five to seven blocks.", "source": "Kessels and colleagues, 2000", "url": "https://www.psytoolkit.org/experiment-library/corsi.html" },
+    { "text": "The reading text, 1881.", "source": "Charles Darwin, The Formation of Vegetable Mould", "url": "https://archive.org/details/formationofveget01darw" }
+  ],
+  "limits": [
+    "It is not an IQ and not a diagnosis. One sitting is a snapshot.",
+    "Only memory span and reading speed have published averages to stand beside.",
+    "It has been played by automatic players, not yet by a group of people."
+  ],
+  "know": [
+    "Being tested on something teaches it better than reading it again.",
+    "Fold a sheet of paper 42 times and it would reach the Moon.",
+    "Darwin gave worms 303 paper triangles to see if they could think."
+  ]
+}

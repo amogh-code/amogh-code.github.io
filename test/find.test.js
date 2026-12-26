@@ -9,7 +9,7 @@ test('every project is found by its name, by its two words, and with a letter wr
   }
 });
 test('it understands what people would type', () => {
-  assert.deepEqual(ids('iq').slice().sort(), ['fulgurite', 'longhand', 'novum', 'unsaid']);
+  assert.deepEqual(ids('iq').slice().sort(), ['crease', 'fulgurite', 'longhand', 'novum', 'unsaid']);
   assert.equal(ids('saturn')[0], 'mission-architect'); assert.equal(ids('diwali')[0], 'panchang'); assert.ok(ids('trains').includes('rail-pulse'));
   assert.ok(ids('psychology').length >= 8); assert.equal(ids('the ask')[0], 'theask'); assert.ok(ids('habit').includes('keystone-habits')); assert.equal(ids('godel').length, 0);
 });

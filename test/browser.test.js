@@ -30,8 +30,8 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c
     let p = await open({ viewport: { width: 1280, height: 900 } });
   const words = () => p.$$eval('article h3', e => e.map(x => x.lastChild.textContent));
     const search = async t => { await p.fill('#q', t); await p.waitForTimeout(150); return p.$$eval('#found article', e => e.map(x => x.querySelector('.hidden').textContent.replace(': ', ''))); };
-  ok((await p.$$eval('#topics a', e => e.map(x => x.textContent).join())) === 'Philosophy,Sound and language,Tools,A to Z', 'the bar lists the topics that have something in them');
-  ok((await p.$$('.door')).length === 3 && (await p.getAttribute('#q', 'placeholder')) === 'Search 5 projects', 'two repos and three sites, behind three doors');
+  ok((await p.$$eval('#topics a', e => e.map(x => x.textContent).join())) === 'Tests of you,Philosophy,Sound and language,Tools,A to Z', 'the bar lists the topics that have something in them');
+  ok((await p.$$('.door')).length === 4 && (await p.getAttribute('#q', 'placeholder')) === 'Search 6 projects', 'two repos and four sites, behind four doors');
   ok((await words()).every(w => w.split(' ').length === 2), 'every caption is two words: ' + (await words()).join(', '));
   await shot(p, 'desktop.png', { fullPage: true });
   for (const [i, n] of [[0, 'curves'], [1, 'questions']]) { const t = (await p.$$('.art'))[i]; await t.scrollIntoViewIfNeeded(); const r = await t.boundingBox(); await p.mouse.move(r.x + r.width * .3, r.y + r.height * .5); await p.mouse.move(r.x + r.width * .62, r.y + r.height * .55, { steps: 12 }); await p.waitForTimeout(500); if (out) await t.screenshot({ path: path.join(out, 'hover-' + n + '.png') }); }
@@ -44,7 +44,7 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c
 
   p.repos = [...repos, ...more];
   await p.reload(); await p.waitForTimeout(3600);
-  ok((await p.getAttribute('#q', 'placeholder')) === 'Search 9 projects', 'new repos appear on reload'); await shot(p, 'new.png', { fullPage: true });
+  ok((await p.getAttribute('#q', 'placeholder')) === 'Search 10 projects', 'new repos appear on reload'); await shot(p, 'new.png', { fullPage: true });
   ok((await search('onion')).join() === 'Onion watch', 'search finds a repo that was never listed'); ok(await p.isHidden('main'), 'results take the place of the page'); ok(/\?q=onion$/.test(p.url()), 'a search has its own address');
   ok((await search('fooley'))[0] === 'Foley', 'search forgives a typo'); ok(!(await search('zzzz')).length && (await p.innerText('#said')).includes('Nothing'), 'and says when there is nothing');
   await p.keyboard.press('Escape'); ok(await p.isVisible('main') && !(await p.inputValue('#q')), 'Escape brings the page back');
