@@ -1,0 +1,15 @@
+export default {
+  name: 'Each Tablet Contains', tag: 'learn a medicine from a photo of its pack', icon: 'icon.svg',
+  line: 'Photograph the back of a medicine pack. See what’s in it, how it’s made and what it does in your body.',
+  start: 'Open the leaflet', card: 'shots/antibiotic.webp',
+  facts: [['time', '5 minutes'], ['phone', 'Phone or laptop'], ['lock', 'Your photo stays with you']],
+  theme: { sign: 'dark', fw: .54, preload: ['fonts/extra.woff2'],
+    fonts: `@font-face{font-family:Extra;src:url(fonts/extra.woff2) format("woff2");font-weight:100 1000;font-display:swap}@font-face{font-family:Semi;src:url(fonts/semi.woff2) format("woff2");font-weight:100 1000;font-display:swap}`,
+    vars: { bg: '#A9C4B8', ink: '#14302A', weight: 500, bw: 650, head: 'Extra,Impact,sans-serif', body: 'Semi,Arial,sans-serif', hw: 800, track: '-.005em', pop: '#5B2A9D', popink: '#fff', r: '4px', br: '4px', pr: '4px', band: '#5B2A9D', bandink: '#fff', card: '#F7F9FB', cardink: '#14302A', truth: '#5B2A9D', truthink: '#fff', focus: '30% 60%', focusp: '40% 60%' },
+    css: '.hero .view{margin:0}.go:hover{background:#4A1F86}.take .go{background:#fff;color:#5B2A9D}.end{background:#F7F9FB;color:#14302A}' },
+  idea: ['What is actually in the tablet?', 'It’s printed on the back, under the words “each tablet contains”. It’s tiny, it’s in Latin-sounding words, and the leaflet inside is worse.', 'So this reads those lines for you and opens a leaflet made of pictures. The molecule, where it comes from, the part of you it fits, and how long it stays.'],
+  guess: { type: 'dots', ask: 'You swallow a medicine that halves every 6 hours. Out of 100 parts at the peak, how many are left after a whole day?', max: 100, rows: 5, start: 50, truth: 6, wide: .8, glyph: '<path d="M2 10a6 6 0 0 1 6-6h4a6 6 0 0 1 0 12H8a6 6 0 0 1-6-6z"/>', why: 'About 6. A day is four halvings: 50, 25, 12, 6. That is why some tablets are taken three times a day and others once.' },
+  take: ['The most useful words on a pack are the smallest.', 'The brand name is big. The medicine is tiny. So people take the same one twice, from two boxes with two names, and never know. Learn to read the small line and you can’t be fooled by the big one.'],
+  steps: [['Photograph the back', 'It shows you each name it found, cut from your own photo. You say yes or no. When it isn’t sure, it asks.'], ['Put the medicine in', 'Drag it into the body and watch what changes. Then turn the molecule, follow the factory line and slide through the day.'], ['Add your other packs', 'If two of them hold the same medicine, it tells you.']],
+  know: [['lock', 'It works with the internet off', 'After the first visit, everything runs on your device. The photo is never sent anywhere.'], ['limit', 'It can’t read handwriting', 'We tried it on 400 names written by doctors. It read 2. For a handwritten prescription, type the name, or use the pack.'], ['heart', 'It isn’t medical advice', 'No pharmacist has reviewed it, and it never says how much to take. Don’t stop or change a medicine because of it. Ask first.']],
+  end: 'Turn the pack over.' };

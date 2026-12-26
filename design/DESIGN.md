@@ -97,6 +97,7 @@ Take the look from the subject, never from a web template. Ask what the thing is
 | Language time machine | Dyed silk ribbons on a celadon wall |
 | Lattu | Lacquered wood on marigold, bands of red, green and blue |
 | Retort | Lit white lab wall over a black stone bench, reagent-bottle labels. No colour except what belongs to a substance |
+| Each Tablet Contains | Folded paper leaflet on a eucalyptus-green counter. The medicine itself is always gentian violet, and nothing else is |
 | Samples on /design/ | Night sea print, Bauhaus, truck art, banknote, handheld LCD, blood vessel |
 
 ## Don't
