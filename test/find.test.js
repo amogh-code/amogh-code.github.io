@@ -11,7 +11,7 @@ test('every project is found by its name, by its two words, and with a letter wr
 test('it understands what people would type', () => {
   assert.deepEqual(ids('iq').slice().sort(), ['crease', 'fulgurite', 'longhand', 'novum', 'unsaid']);
   assert.equal(ids('saturn')[0], 'mission-architect'); assert.equal(ids('diwali')[0], 'panchang'); assert.ok(ids('trains').includes('rail-pulse'));
-  assert.ok(ids('psychology').length >= 8); assert.equal(ids('the ask')[0], 'theask'); assert.ok(ids('habit').includes('keystone-habits')); assert.equal(ids('godel').length, 0);
+  assert.ok(ids('psychology').length >= 8); assert.equal(ids('the ask')[0], 'theask'); assert.ok(ids('habit').includes('keystone-habits')); assert.equal(ids('escher').length, 0);
 });
 test('nothing typed, or nonsense, finds nothing', () => { for (const q of ['', '  ', '?!', 'zzqqx', 'memory zzqqx']) assert.deepEqual(ids(q), []); });
 test('200 projects are searched in a blink', () => {

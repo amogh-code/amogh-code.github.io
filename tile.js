@@ -4,8 +4,8 @@
   const live = [];
 
   function build(p) {
-    const box = document.createElement('a'), canvas = document.createElement('canvas');
-    box.className = 'art'; box.href = p.url; box.setAttribute('aria-label', `Open ${p.title}`);
+    const box = document.createElement(p.url ? 'a' : 'div'), canvas = document.createElement('canvas');
+    box.className = 'art'; if (p.url) { box.href = p.url; box.setAttribute('aria-label', `Open ${p.title}`); }
     canvas.setAttribute('aria-hidden', 'true');
     box.append(canvas);
 
@@ -42,6 +42,7 @@
   const watch = new IntersectionObserver(es => es.forEach(e => { const o = live.find(o => o.box === e.target); if (o) o.seen = e.isIntersecting; }), { rootMargin: '80px' });
   function add(p) { const o = build(p); live.push(o); return o; }
   const start = (some = live) => some.forEach(o => { o.frame(0); watch.observe(o.box); });
+  function drop(o) { watch.unobserve(o.box); const i = live.indexOf(o); if (i >= 0) live.splice(i, 1); }
   function clear() { watch.disconnect(); live.length = 0; }
 
   let before = performance.now();
@@ -54,5 +55,5 @@
 
   const faces = ['600 20px ui', '700 20px ui', ...['anton', 'kalam', 'aurore', 'modak', 'shrikhand', 'dela', 'bowlby'].map(f => `20px ${f}`)];
   const ready = Promise.all(faces.map(f => document.fonts.load(f).catch(() => {})));
-  window.Tiles = { live, add, start, clear, ready };
+  window.Tiles = { live, add, start, drop, clear, ready };
 })();

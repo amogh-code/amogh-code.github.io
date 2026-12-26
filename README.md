@@ -36,9 +36,31 @@ The page opens with the project running in a small window. Only first sentences 
 
 `words` must be exactly two words. If it's missing, two words are picked from the repo's description. A topic such as `is-exam-countdown` also sets them.
 
+## Titles
+
+The menu shows five titles and A to Z. Each title has a page with one row for each topic inside it. They are `GROUPS` in `sections.js`, and every topic says which one it belongs to with `group`, so a new project that finds its topic is already under a title.
+
+| Title | On a phone | Topics |
+| --- | --- | --- |
+| Know yourself | You | Tests of you, Psychology, Philosophy, Learning and memory |
+| Universities | Universities | ASK University and its finished schools, nothing else |
+| Maths and science | Science | Maths, Science lab, Computers |
+| The world | World | Life and Earth, Space, Money and power, India |
+| Make and play | Make | Sound and language, Tools, Startups, Everything else |
+
+A topic with nothing in it stays away.
+
+## Universities
+
+Only whole universities stand here. The page reads https://amogh-code.github.io/ask-university/js/schools.js on each visit and shows the schools with `open: true` whose own page answers. So opening a school there puts it here, with nothing to edit. No project can place itself under Universities, whatever its `project.json` says. Tools that go with a subject stand apart, beside them, and come from `js/live-projects.js` in the same place. If neither file can be read, the last saved copy is used, and without one only ASK University shows.
+
+## I'm bored
+
+`bored/` is a deck of cards to swipe: right for yes, left for no. After 10 to 20 cards it suggests one project or university and says why. It runs on the visitor's device and sends nothing anywhere. `bored/pick.js` holds the cards and the scoring. A new project needs nothing: its topic, its words and its line decide which cards point to it. To add a card, add a row to `CARDS`.
+
 ## Topics and order
 
-`section` is one of these. Pick the one a visitor would look in first. Each has its own page, such as https://amogh-code.github.io/in/psychology/, with the best three on top.
+`section` is one of these. Pick the one a visitor would look in first. Each has its own page, such as https://amogh-code.github.io/in/psychology/, with the best three on top. The best five show on its title's page.
 
 | `section` | Heading | Goes here |
 | --- | --- | --- |
@@ -75,10 +97,11 @@ What is featured, and the order, words and line of everything listed so far, are
 
 | File | Job |
 | --- | --- |
-| `sections.js` | What is featured, the topics, who each is for, and the order. Move a row to move a project |
-| `page.js` | The front page, the topic pages and A to Z. Moving between them never reloads |
+| `sections.js` | What is featured, the titles, the topics, who each is for, and the order. Move a row to move a project |
+| `page.js` | The front page, the title and topic pages, Universities and A to Z. Moving between them never reloads |
 | `me/` | The small pixel person: `me.js` moves it, `lines.js` holds the jokes, `me.png` the drawings and `cast.js` where each one sits |
 | `index.html`, `a-to-z/`, `in/` | Written by `make-pages.mjs`. After changing a topic or the page frame, run `node make-pages.mjs` |
+| `bored/` | The swipe deck: `pick.js` decides, `bored.js` moves the cards |
 | `find.js` | Search over every project. Forgives a typo |
 | `repos.js` | Which repos appear, their words and line, and where a new one lands |
 | `data.js` | Fetches the repo list, `project.json` and README, and remembers them in the browser |
@@ -95,8 +118,9 @@ No build step, no dependencies, no server. GitHub allows 60 list requests an hou
 ## Tests
 
 ```
-node --test test/repos.test.js test/find.test.js
-NODE_PATH=$(npm root -g) node test/browser.test.js   # needs playwright
+node --test test/repos.test.js test/find.test.js test/bored.test.js
+NODE_PATH=$(npm root -g) node test/browser.test.js            # needs playwright
+NODE_PATH=$(npm root -g) node test/browser.test.js bored move # only these parts, listed at the top of the file
 ```
 
 Typefaces: Familjen Grotesk, Anton, Kalam, La Belle Aurore, Modak, Shrikhand, Dela Gothic One and Bowlby One, plus Italiana, Jost, Rakkas, Rozha One, Silkscreen and Grandstander in `design/`, all under the SIL Open Font License.

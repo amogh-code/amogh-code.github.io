@@ -28,7 +28,7 @@ test('without GitHub every listed project still shows, each with two words and o
   const t = R.tiles(R.FALLBACK), rows = R.SECTIONS.flatMap(s => s.rows);
   assert.deepEqual(t.map(x => x.id), rows.map(r => r[0])); assert.equal(new Set(t.map(x => x.id)).size, t.length);
   for (const x of t) { assert.equal(x.words.split(' ').length, 2, x.id); assert.notEqual(x.words.toLowerCase(), x.title.toLowerCase()); assert.ok(x.line.length > 20 && x.line.length <= 90, x.id + ' ' + x.line.length); assert.match(x.line, /[.?]$/); }
-  assert.deepEqual([...new Set(t.map(x => x.section))].slice(0, 4), ['tests', 'mind', 'philosophy', 'maths']); assert.equal(t.find(x => x.section === 'philosophy').id, 'theask'); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
+  assert.deepEqual([...new Set(t.map(x => x.section))].slice(0, 4), ['tests', 'mind', 'philosophy', 'learn']); assert.equal(t.find(x => x.section === 'philosophy').id, 'theask'); assert.equal(t.at(-1).id, 'destroyherbalifeindia');
   for (const id of R.FEATURED.flat()) assert.ok(t.some(x => x.id === id), id);
 });
 test('sites with their own address are always listed, and only once', () => {
@@ -53,10 +53,25 @@ test('a description lands in the topic it says most about', () => {
 });
 test('the newest projects are picked by date, and never one that is already featured', () => {
   const list = R.tiles([...R.FALLBACK, repo('a', x), repo('novum', { ...x, created_at: '2028-01-01T00:00:00Z' })]), five = R.newest(list, 5);
-  assert.equal(five[0].id, 'a'); assert.equal(five[1].id, 'crease'); assert.equal(five.length, 5); assert.ok(five.every(t => !R.FEATURED.flat().includes(t.id)));
+  assert.equal(five[0].id, 'a'); assert.equal(five[1].id, 'retort'); assert.equal(five.length, 5); assert.ok(five.every(t => !R.FEATURED.flat().includes(t.id)));
 });
-test('topics that belong together stand together, and none is too long for a screen', () => {
-  const sets = R.SECTIONS.map(s => s.set); assert.deepEqual(sets, [...sets].sort()); for (const s of R.SECTIONS) assert.ok(s.rows.length <= 12, s.name + ': time to split it');
+test('every project stands under exactly one title, and there are five titles and A to Z', () => {
+  const list = R.tiles([...R.FALLBACK, repo('a', x), repo('b', { ...x, topics: ['in-space'] })]), titles = R.titles(list), under = titles.flatMap(g => g.topics.flatMap(s => s.tiles.map(t => t.id)));
+  assert.deepEqual(titles.map(g => g.name), ['Know yourself', 'Universities', 'Maths and science', 'The world', 'Make and play']); assert.deepEqual([...under].sort(), list.map(t => t.id).sort());
+  for (const s of R.SECTIONS) assert.equal(R.GROUPS.filter(g => g.id === s.group).length, 1, s.id);
+  assert.deepEqual(titles.at(-1).topics.map(s => s.id), ['sound', 'tools', 'new']); assert.ok(!R.titles(R.tiles(R.FALLBACK)).at(-1).topics.some(s => s.id === 'new' || s.id === 'startups'), 'empty topics stay away');
+});
+test('Universities holds ASK University and the open schools, and never a tool', () => {
+  const school = (id, o = {}) => ({ id, subject: 'Biology', name: 'Natural Selection University', line: 'Not one of your ancestors failed.', words: ['cell'], open: true, ...o });
+  const got = R.schools([school('biology'), school('law', { open: false }), school('art', { open: undefined }), school('maths', { open: 'soon' }), school('../x'), school('music', { name: '' }), null]);
+  assert.deepEqual(got.map(s => [s.id, s.url, s.words]), [['school-biology', 'https://amogh-code.github.io/ask-university/biology/', 'Biology university']]);
+  for (const bad of [null, undefined, {}, 'x']) assert.deepEqual(R.schools(bad), []);
+  const pushy = repo('pushy', { ...x, topics: ['in-schools'] }), all = [...R.tiles([...R.FALLBACK, pushy], { pushy: { section: 'schools' } }), ...got]; assert.deepEqual(all.filter(t => t.section === 'schools').map(t => t.id), ['ask-university', 'school-biology']);
+  assert.ok(!R.newest(all, 99).some(t => t.section === 'schools'));
+  assert.deepEqual(R.tools('art|paintable|Paintable|x\nlaw,history|same-votes|y\n\n'), [['art', 'paintable'], ['law', 'same-votes']]); assert.deepEqual(R.tools(undefined), []);
+});
+test('topics of one title stand together, and none is too long for a screen', () => {
+  const order = R.SECTIONS.map(s => R.GROUPS.findIndex(g => g.id === s.group)); assert.deepEqual(order, [...order].sort()); for (const s of R.SECTIONS) assert.ok(s.rows.length <= 12, s.name + ': time to split it');
 });
 test('wow decides how high a new project stands, newest first among equals', () => {
   const list = ['old', 'mid', 'big', 'new'].map((n, i) => repo(n, { ...x, created_at: `2027-01-0${i + 1}T00:00:00Z` }));
@@ -94,10 +109,10 @@ test('only new and changed repos are asked for their project.json', () => {
   assert.deepEqual(R.stale([repo('a', p), repo('foley', p), repo('ebb', { ...x, pushed_at: '2026-01-01T00:00:00Z' }), repo('nolink', { pushed_at: p.pushed_at })]), ['a', 'foley']);
   assert.deepEqual(R.stale([repo('a', p)], { a: p.pushed_at }), []);
 });
-test('every topic has its own page, and it is up to date', async () => {
-  const { page, path } = await import('../make-pages.mjs'), fs = require('node:fs'), slugs = R.SECTIONS.map(s => s.slug);
+test('every title and topic has its own page, and it is up to date', async () => {
+  const { page, path, PAGES } = await import('../make-pages.mjs'), fs = require('node:fs'), slugs = PAGES.filter(s => s !== R.AZ).map(s => s.slug);
   assert.equal(new Set(slugs).size, slugs.length); assert.deepEqual(fs.readdirSync(__dirname + '/../in').sort(), [...slugs].sort());
-  for (const s of [R.AZ, ...R.SECTIONS]) assert.equal(fs.readFileSync(`${__dirname}/../${path(s)}index.html`, 'utf8'), page(s), s.slug + ': run node make-pages.mjs');
+  for (const s of PAGES) assert.equal(fs.readFileSync(`${__dirname}/../${path(s)}index.html`, 'utf8'), page(s), s.slug + ': run node make-pages.mjs');
 });
 
 test('A to Z lists every project once, in order, and forgets a leading "The"', () => {

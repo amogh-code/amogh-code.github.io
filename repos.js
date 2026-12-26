@@ -18,7 +18,7 @@
     { name: 'crease', homepage: 'https://amogh-code.github.io/ask-university/crease/', created_at: '2026-12-26T14:20:00Z' },
   ];
 
-  const { SECTIONS, FEATURED, CHECKED, BORN, AZ } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
+  const { GROUPS, SECTIONS, FEATURED, CHECKED, BORN, AZ } = typeof module !== 'undefined' ? require('./sections.js') : root.Sections;
   const LISTED = new Map(SECTIONS.flatMap(s => s.rows.map(([name, title, words, line, art], i) => [name, { section: s.id, i, of: s.rows.length, title, words, line, art }])));
 
   // Art for everything else, dealt down the page.
@@ -97,15 +97,16 @@
     return text(d.line).slice(0, 140) || first(text([].concat(d.what)[0]) || text(repo.description));
   }
 
+  // Of the topics whose words turn up in a text, the one with the most. The earlier topic wins a tie.
+  const guess = about => SECTIONS.map(s => ({ s, n: s.guess ? new Set((about.match(s.guess) || []).map(w => w.toLowerCase())).size : 0 })).reduce((a, b) => (b.n > a.n ? b : a), { n: 0 }).s;
+
   // Which section, and how high in it. A repo says so itself with "section" and "wow" (1 to 3) in project.json,
   // or with topics such as `in-space` and `wow-3`. If it says nothing, its description decides.
   function placed(repo, d, k) {
-    const topics = repo.topics || [], pick = id => SECTIONS.find(s => s.id === id);
+    const topics = repo.topics || [], pick = id => SECTIONS.find(s => s.id === id && id !== 'schools'); // only a whole university stands under Universities, never a tool
     const asked = pick(text(d.section).toLowerCase()) || pick((topics.find(t => /^in-/.test(t)) || '').slice(3));
     const about = [repo.name.replace(/[-_]/g, ' '), repo.description, d.words, text([].concat(d.what)[0])].filter(Boolean).join(' ');
-    // Of the topics whose words turn up in it, the one with the most. The earlier topic wins a tie.
-    const guess = () => SECTIONS.map(s => ({ s, n: s.guess ? new Set((about.match(s.guess) || []).map(w => w.toLowerCase())).size : 0 })).reduce((a, b) => (b.n > a.n ? b : a), { n: 0 }).s;
-    const section = k ? k.section : (asked || guess() || pick('new')).id;
+    const section = k ? k.section : (asked || guess(about) || pick('new')).id;
     // Listed projects count as 3, 2 or 1 by where they stand, so a new one can slot in between.
     const says = Number(d.wow) || Number((topics.find(t => /^wow-[123]$/.test(t)) || '').slice(4)) || 2;
     return { section, wow: k ? 3 - Math.floor(k.i * 3 / k.of) : Math.min(3, Math.max(1, Math.round(says))), i: k ? k.i : Infinity };
@@ -131,12 +132,12 @@
         line: oneLine(repo, d, k), art: k && k.art,
       };
     }).sort((a, b) => at(a.section) - at(b.section) || b.wow - a.wow || a.i - b.i || (a.born < b.born ? 1 : -1))
-      .map(({ id, url, section, title, words, line, art, born }, i, all) => {
+      .map(({ id, url, section, title, words, line, art, born, wow }, i, all) => {
         const near = [...dealt.slice(-3), ...all.slice(i + 1, i + 3).map(t => t.art)], long = title.length > 14 || /\S{10}/.test(title);
         const fits = ART.filter(x => !near.includes(x) && !(long && SHORT.includes(x)));
         const next = art || fits.sort((a, b) => dealt.lastIndexOf(a) - dealt.lastIndexOf(b))[0]; // the one seen longest ago
         dealt.push(next);
-        return { id, url, section, title, words, line, art: next, born };
+        return { id, url, section, title, words, line, art: next, born, wow };
       });
   }
 
@@ -147,8 +148,21 @@
   // The same tiles, grouped by topic. Empty topics stay away.
   const grouped = list => SECTIONS.map(s => ({ ...s, tiles: list.filter(t => t.section === s.id) })).filter(s => s.tiles.length);
 
+  // The titles in the menu, each with the topics that have something in them.
+  const titles = list => { const full = grouped(list); return GROUPS.map(g => ({ ...g, topics: full.filter(s => s.group === g.id) })).filter(g => g.topics.length); };
+
+  // ASK University's own list in, tiles out: a finished school stands under Universities, an unfinished one nowhere.
+  const CAMPUS = `https://${USER}.github.io/ask-university/`;
+  const whole = s => s && s.open === true && /^[a-z0-9-]+$/.test(s.id) && !!text(s.name) && !!text(s.subject);
+  const schools = all => (Array.isArray(all) ? all : []).filter(whole).map((s, i) => ({
+    id: 'school-' + s.id, school: s.id, url: `${CAMPUS}${s.id}/`, section: 'schools', title: s.name.trim(), words: s.subject.trim() + ' university', line: text(s.line), art: ['echo', 'slices', 'bricks', 'tug', 'needles', 'seesaw'][i % 6], born: '', wow: 3,
+    more: [].concat(s.words || []).join(' '), near: (guess(s.subject + ' ' + [].concat(s.words || []).join(' ')) || { id: 'new' }).id,
+  }));
+  // Its list of tools by subject: rows that start with school|repo.
+  const tools = rows => (Array.isArray(rows) ? rows.map(r => (typeof r === 'string' ? r : [r.school, r.repo || r.id].join('|'))) : String(rows || '').split('\n')).map(r => r.split('|')).filter(r => r[0] && r[1]).map(([school, repo]) => [school.split(',')[0].trim(), repo.trim()]);
+
   // The newest few that aren't already featured.
-  const newest = (list, n) => list.filter(t => t.born && !FEATURED.flat().includes(t.id)).sort((a, b) => (a.born < b.born ? 1 : a.born > b.born ? -1 : 0)).slice(0, n);
+  const newest = (list, n) => list.filter(t => t.born && t.section !== 'schools' && !FEATURED.flat().includes(t.id)).sort((a, b) => (a.born < b.born ? 1 : a.born > b.born ? -1 : 0)).slice(0, n);
 
   // [['A', [tiles]], ['B', ...]]. "The Ask" is under A, and names that start with a digit share "0-9".
   function catalogue(list) {
@@ -159,6 +173,6 @@
     return [...by];
   }
 
-  const api = { USER, SITES, SECTIONS, AZ, catalogue, CREDIT, FALLBACK, FEATURED, tiles, grouped, newest, stale, twoWords, title, link, first };
+  const api = { USER, SITES, CAMPUS, GROUPS, titles, schools, tools, guess, SECTIONS, AZ, catalogue, CREDIT, FALLBACK, FEATURED, tiles, grouped, newest, stale, twoWords, title, link, first };
   if (typeof module !== 'undefined') module.exports = api; else root.Repos = api;
 })(this);

@@ -35,7 +35,7 @@
   function around() {
     const text = [], art = [], see = r => r.width && r.bottom > -60 && r.top < innerHeight + 60;
     document.querySelectorAll('.head h1,.head p,main h2,.say h3,.say p,.say>a,.names p').forEach(e => { if (e.offsetWidth && see(e.getBoundingClientRect())) text.push(...rects(e, true)); });
-    document.querySelectorAll('#topics a,#find').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth) text.push(r); });
+    document.querySelectorAll('#topics a,#find,#bored,#kin a').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth) text.push(r); });
     document.querySelectorAll('.art').forEach(e => { const r = e.getBoundingClientRect(); if (see(r)) art.push({ e, r }); });
     return { text, art };
   }
@@ -44,7 +44,7 @@
   function spots(wide, tall, not) {
     const { text, art } = around(), top = wide.matches ? 0 : $('rail').getBoundingClientRect().bottom, out = [];
     for (const { e, r } of art) {
-      if (e === not || r.top - tall < top || r.top > innerHeight - 24 || r.width < wide + 8 || (e.closest('.swipe') && innerWidth < 640)) continue;
+      if (e === not || r.top - tall < top || r.top > innerHeight - 24 || r.width < wide + 8 || (e.closest('.swipe,.row') && innerWidth < 900)) continue;
       const n = Math.max(1, Math.min(9, Math.floor((r.width - wide) / 24)));
       for (let i = 0; i <= n; i++) {
         const x = 4 + wide / 2 + (r.width - wide - 8) * i / n, me = { left: r.left + x - wide / 2, right: r.left + x + wide / 2, top: r.top - tall, bottom: r.top - 1 };
@@ -121,7 +121,7 @@
   }
   // Down the pole in a spin, or up it hand over hand.
   async function pole(t, f, from, tab) {
-    const to = grip(tab).y, dy = to - from, tabs = [...tab.parentNode.children]; let passed = new Set(); f.x = grip(tab).x;
+    const to = grip(tab).y, dy = to - from, tabs = [...tab.parentNode.children].filter(a => a.offsetWidth); let passed = new Set(); f.x = grip(tab).x;
     const touch = () => tabs.forEach(a => { if (!passed.has(a) && a !== tab && Math.abs(grip(a).y - f.y) < 14) { passed.add(a); thump(a, dy > 0 ? 3 : -3); } });
     if (dy > 0) { const T = clamp(.22 + dy / 1100, .28, .75); f.show('slide'); await t.over(T, k => { f.y = from + dy * (k * k * .55 + k * .45); f.flip = Math.floor(k * T / .1) % 2 ? -1 : 1; f.show(k > .5 ? 'slidem' : 'slide'); touch(); }); f.last = [clamp(26 + dy / 9, 34, 66), -1]; }
     else { const n = Math.max(2, Math.round(-dy / 30)), T = clamp(n * .085, .22, .9); f.flip = 1; await t.over(T, k => { const s = k * n, i = Math.floor(s), u = s - i; f.y = from + dy * Math.min(1, (i + u * u * (3 - 2 * u)) / n); f.show('climb' + i % 4); touch(); }); f.last = [32, -1]; }
@@ -149,7 +149,7 @@
   function travel(was, to, still) {
     if (hidden) return; if (!to) { holding = null; play(async t => { await t.rest(1200); await cameo(t); }); return; }
     if (still || calm.matches) { ++run; clean(); holding = null; if (!calm.matches) later(1500); return; }
-    const tabs = [...to.parentNode.children], start = holding && holding.isConnected && holding.offsetWidth ? holding : was, near = start || tabs[tabs.indexOf(to) - 1] || tabs[tabs.indexOf(to) + 1] || to, a = tabs.indexOf(near), b = tabs.indexOf(to), n = Math.min(4, Math.abs(b - a)), kept = holding === near;
+    const tabs = [...to.parentNode.children].filter(a => a.offsetWidth), start = holding && holding.isConnected && holding.offsetWidth ? holding : was && was.offsetWidth ? was : null, near = start || tabs[tabs.indexOf(to) - 1] || tabs[tabs.indexOf(to) + 1] || to, a = tabs.indexOf(near), b = tabs.indexOf(to), n = Math.min(4, Math.abs(b - a)), kept = holding === near;
     const path = [near]; for (let i = 1; i <= n; i++) path.push(tabs[Math.round(a + (b - a) * i / n)]);
     play(async t => {
       const f = now = figure(hang, 'me'), g = grip(near); f.x = g.x; f.y = g.y; if (kept) dangle(f, 0).draw();
@@ -262,7 +262,7 @@
 
   window.Me = {
     know: f => { facts = f; }, travel,
-    start(tab) { $('rail').append(hang); document.body.append(air, low); faces(); if (hidden || calm.matches) return; const go = () => tab && !document.body.classList.contains('searching') ? travel(null, tab) : later(1400); const i = new Image(); i.onload = go; i.src = SHEET; },
+    start(tab) { $('rail').append(hang); document.body.append(air, low); faces(); if (hidden || calm.matches) return; const go = () => { const a = tab(); a && !document.body.classList.contains('searching') ? travel(null, a) : later(1400); }; const i = new Image(); i.onload = go; i.src = SHEET; },
     search(n) { if (hidden || calm.matches) return; ++run; clean(); holding = null; if (n === 0) play(async t => { await t.rest(500); await rise(t, 'clean', line(L.nothing)); }); else later(n === null ? 2500 : 6000); },
     box() { if (!now || !now.el.isConnected || now.gone) return []; const b = now.skin.getBoundingClientRect(); return [{ i: -1, x: b.left + scrollX + b.width * .2, y: b.top + scrollY, w: b.width * .6, h: b.height }]; },
     ouch() { if (now && !now.gone) { const keep = L.ouch; L.ouch = L.ball; tapped(now); L.ouch = keep; } },
