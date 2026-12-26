@@ -95,6 +95,7 @@ Take the look from the subject, never from a web template. Ask what the thing is
 | Sky tonight | Night ribbon |
 | Bangalore | Realistic 3D city |
 | Language time machine | Dyed silk ribbons on a celadon wall |
+| Lattu | Lacquered wood on marigold, bands of red, green and blue |
 | Samples on /design/ | Night sea print, Bauhaus, truck art, banknote, handheld LCD, blood vessel |
 
 ## Don't
