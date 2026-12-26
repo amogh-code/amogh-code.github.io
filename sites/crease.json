@@ -8,7 +8,7 @@
   "what": [
     "Crease is a test of how you learn: how fast, how much, and what is still there afterwards.",
     "You are a sheet of paper. Seven short tests each fold it once, and how deep depends on what you did. At the end it opens into your own crease pattern.",
-    "It is also the front door of ASK University. Results set the reading times, the size of a lesson step and the first review. Your taste sets what opens first and how the pages look. You can skip the test and just choose."
+    "It is also the front door of ASK University. It turns your results into starting settings: reading times, the size of a lesson step and the first review. Your taste says what opens first and how pages look. You can skip the test and just choose."
   ],
   "pictures": [
     { "src": "shots/sheet.webp", "say": "Your results, and how sure each one is" },
@@ -29,7 +29,7 @@
     "The paper is really folded. Every fold splits the sheet along a line and flips one side, so the pattern you see at the end is the one those folds would leave.",
     "Reading speed is only counted if you understood the text, and it is compared with what is usual for words of that length.",
     "The words are Basque because it has no known relative, so almost nobody arrives with a head start.",
-    "Every school reads one small file, so a choice made here follows you into all of them. It never leaves your browser."
+    "One small file lets any school read your settings, so a choice made here can follow you into all of them. It never leaves your browser."
   ],
   "stack": [
     { "name": "Canvas 2D", "why": "folds, creases and shadows of the paper" },
@@ -45,6 +45,7 @@
     { "text": "The reading text, 1881.", "source": "Charles Darwin, The Formation of Vegetable Mould", "url": "https://archive.org/details/formationofveget01darw" }
   ],
   "limits": [
+    "The schools are still being built. Each one starts using your settings when it is ready.",
     "It is not an IQ and not a diagnosis. One sitting is a snapshot.",
     "Only memory span and reading speed have published averages to stand beside.",
     "It has been played by automatic players, not yet by a group of people."
