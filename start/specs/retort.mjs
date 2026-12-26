@@ -1,0 +1,15 @@
+export default {
+  name: 'Retort', tag: 'a chemistry lab', icon: 'icon.svg',
+  line: 'Build a molecule and pull it apart. Pour two bottles together and see what happens. The chemistry is worked out as you go.',
+  start: 'Enter the lab', card: 'shots/pink.jpg',
+  facts: [['time', 'A minute, or an evening'], ['phone', 'Phone or laptop'], ['heart', 'Nothing can go wrong']],
+  theme: { sign: 'dark', fw: .66, preload: ['fonts/encode.woff2'],
+    fonts: `@font-face{font-family:Encode;src:url(fonts/encode.woff2) format("woff2");font-weight:300 800;font-stretch:75% 125%;font-display:swap}`,
+    vars: { bg: '#e6eae9', ink: '#12181a', head: 'Encode,sans-serif', body: 'Encode,sans-serif', hw: 700, track: '-.03em', pop: '#12181a', popink: '#fff', r: '7px', band: '#22282a', bandink: '#e9eeed', card: '#fbfcfa', cardink: '#12181a', truth: '#a3208a', truthink: '#fff', pr: '6px', br: '8px', focus: '50% 40%', focusp: '50% 50%' },
+    css: 'h1,h2{font-stretch:116%}' },
+  idea: ['What is a chemical reaction?', 'Atoms hold on to each other with electrons. A reaction is the moment they let go and grab someone else.', 'Nobody tells them to. They slide to wherever holding on costs least, and give off the difference as heat, light or fizz.', 'Everything that burns, rusts, cooks or smells is that one move, over and over.'],
+  guess: { type: 'bars', ask: 'Water is 3 atoms. How many atoms make the smell of vanilla?', max: 60, start: 40, truth: 19, unit: ' atoms', ref: ['Water', 3], mine: 'Vanilla, your guess', real: 'Vanilla', why: 'Nineteen: eight carbons, eight hydrogens and three oxygens. It is the first thing waiting on your bench.' },
+  take: ['Chemistry class shows you the answer, then the experiment. We think it should be the other way round.', 'So this lab has no script. Mix what you like, and it works out what would happen.'],
+  steps: [['Build with atoms', 'Tap atoms to join them. Pull, heat or squeeze what you made. The label tells you its name and its smell.'], ['Pour, heat, stir', 'Thirty-five bottles, a hotplate and four metals. Grow silver on copper. Make golden rain. Cloud water with your breath.'], ['Look inside', 'Touch a dip in the light a molecule takes in, and watch the bond that takes it. Keep what you like, and name what nobody has named.']],
+  know: [['real', 'What is real', 'The forces between atoms and the balance in the beaker are calculated, using methods chemists use.'], ['limit', 'What isn’t', 'It is an approximation, and time in the beaker is sped up. Some reactions come out too easy, others too shy.'], ['heart', 'Keep it on the screen', 'Several of these bottles are poisonous or burn in real life. The label tells you which.']],
+  end: 'The bench is clean. Make a mess.' };
